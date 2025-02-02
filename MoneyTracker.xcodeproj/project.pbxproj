@@ -30,6 +30,21 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		8D6CBFDF2D4EECFF0066B652 /* Data */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Data;
+			sourceTree = "<group>";
+		};
+		8D6CBFE92D4EF5670066B652 /* ViewModels */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		8D6CBFEC2D4EF5EA0066B652 /* ViewComponents  */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ViewComponents ";
+			sourceTree = "<group>";
+		};
 		8DB7D87A2D4EE46C00311322 /* MoneyTracker */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = MoneyTracker;
@@ -75,10 +90,13 @@
 		8DB7D86F2D4EE46C00311322 = {
 			isa = PBXGroup;
 			children = (
+				8D6CBFE92D4EF5670066B652 /* ViewModels */,
 				8DB7D87A2D4EE46C00311322 /* MoneyTracker */,
 				8DB7D88B2D4EE46C00311322 /* MoneyTrackerTests */,
 				8DB7D8952D4EE46C00311322 /* MoneyTrackerUITests */,
 				8DB7D8792D4EE46C00311322 /* Products */,
+				8D6CBFDF2D4EECFF0066B652 /* Data */,
+				8D6CBFEC2D4EF5EA0066B652 /* ViewComponents  */,
 			);
 			sourceTree = "<group>";
 		};
@@ -108,6 +126,9 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				8D6CBFDF2D4EECFF0066B652 /* Data */,
+				8D6CBFE92D4EF5670066B652 /* ViewModels */,
+				8D6CBFEC2D4EF5EA0066B652 /* ViewComponents  */,
 				8DB7D87A2D4EE46C00311322 /* MoneyTracker */,
 			);
 			name = MoneyTracker;

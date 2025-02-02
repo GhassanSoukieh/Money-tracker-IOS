@@ -6,3 +6,65 @@
 //
 
 import Foundation
+
+class Expense: Identifiable {
+    var id: UUID = UUID()
+    private var name: String
+    private var amount: Double
+    private var data : Date = Date()
+    private var catrgories = Categories.other
+    
+    
+    
+    
+    
+    init(name: String, amount: Double) {
+        self.name = name
+        self.amount = amount
+    }
+    
+    func getName() -> String {
+        return name
+    }
+    
+    func getAmount() -> Double {
+        return self.amount
+    }
+    
+    func getData() -> Date {
+        return self.data
+    }
+    
+    func getCatrgories() -> Categories {
+        return self.catrgories
+    }
+    
+    func setName(_ name: String) {
+        self.name = name
+    }
+    
+    func setCatrgories(_ catrgories: Categories) {
+        self.catrgories = catrgories
+    }
+    
+    func setAmount(_ amount: Double) {
+        self.amount = amount
+    }
+    
+
+    
+    
+    enum Categories : String {
+        case food = "Food"
+        case transport = "Transport"
+        case entertainment = "Entertainment"
+        case clothing = "Clothing"
+        case other = "Other"
+    }
+}
+
+
+
+
+
+

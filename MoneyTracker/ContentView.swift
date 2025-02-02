@@ -7,14 +7,26 @@
 
 import SwiftUI
 
+
 struct ContentView: View {
+    
+    @State private var payment = Expense(name: "New Phone", amount: 12400)
+    
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Welcome to the app tracker.")
-            Text ("This is a test33333")
+            
+            var text = payment.getName()
+            Text(text)
+            
+            
+            
+        
+            
+            
+            
+            
+            
         }
         .padding()
     }
