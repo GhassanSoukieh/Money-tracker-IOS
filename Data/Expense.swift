@@ -51,18 +51,25 @@ class Expense: Identifiable {
         self.amount = amount
     }
     
+    func setData(_ data: Date) {
+        self.data = data
+    }
+    
 
     
     
-    enum Categories : String {
-        case food = "Food"
-        case transport = "Transport"
-        case entertainment = "Entertainment"
-        case clothing = "Clothing"
-        case other = "Other"
-    }
+   
 }
 
+enum Categories : String , CaseIterable , Identifiable {
+    
+    case food = "Food"
+    case transport = "Transport"
+    case entertainment = "Entertainment"
+    case clothing = "Clothing"
+    case other = "Other"
+    var id: String { self.rawValue }
+}
 
 
 

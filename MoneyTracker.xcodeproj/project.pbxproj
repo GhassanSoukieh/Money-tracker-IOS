@@ -29,6 +29,16 @@
 		8DB7D8922D4EE46C00311322 /* MoneyTrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MoneyTrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		8D0DF45A2D4FC31F00812E28 /* Exceptions for "MoneyTracker" folder in "MoneyTracker" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8DB7D8772D4EE46C00311322 /* MoneyTracker */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		8D6CBFDF2D4EECFF0066B652 /* Data */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -47,6 +57,9 @@
 		};
 		8DB7D87A2D4EE46C00311322 /* MoneyTracker */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8D0DF45A2D4FC31F00812E28 /* Exceptions for "MoneyTracker" folder in "MoneyTracker" target */,
+			);
 			path = MoneyTracker;
 			sourceTree = "<group>";
 		};
@@ -90,11 +103,11 @@
 		8DB7D86F2D4EE46C00311322 = {
 			isa = PBXGroup;
 			children = (
+				8DB7D8792D4EE46C00311322 /* Products */,
 				8D6CBFE92D4EF5670066B652 /* ViewModels */,
 				8DB7D87A2D4EE46C00311322 /* MoneyTracker */,
 				8DB7D88B2D4EE46C00311322 /* MoneyTrackerTests */,
 				8DB7D8952D4EE46C00311322 /* MoneyTrackerUITests */,
-				8DB7D8792D4EE46C00311322 /* Products */,
 				8D6CBFDF2D4EECFF0066B652 /* Data */,
 				8D6CBFEC2D4EF5EA0066B652 /* ViewComponents  */,
 			);
@@ -419,6 +432,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"MoneyTracker/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MoneyTracker/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -447,6 +461,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"MoneyTracker/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MoneyTracker/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

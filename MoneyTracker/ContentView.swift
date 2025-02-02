@@ -16,8 +16,9 @@ struct ContentView: View {
     var body: some View {
         VStack {
             
-            var text = payment.getName()
-            Text(text)
+            ExpenseInput()
+            
+            
             
             
             
