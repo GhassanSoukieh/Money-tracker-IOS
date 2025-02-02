@@ -40,21 +40,6 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		8D6CBFDF2D4EECFF0066B652 /* Data */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Data;
-			sourceTree = "<group>";
-		};
-		8D6CBFE92D4EF5670066B652 /* ViewModels */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ViewModels;
-			sourceTree = "<group>";
-		};
-		8D6CBFEC2D4EF5EA0066B652 /* ViewComponents  */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "ViewComponents ";
-			sourceTree = "<group>";
-		};
 		8DB7D87A2D4EE46C00311322 /* MoneyTracker */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -104,12 +89,9 @@
 			isa = PBXGroup;
 			children = (
 				8DB7D8792D4EE46C00311322 /* Products */,
-				8D6CBFE92D4EF5670066B652 /* ViewModels */,
 				8DB7D87A2D4EE46C00311322 /* MoneyTracker */,
 				8DB7D88B2D4EE46C00311322 /* MoneyTrackerTests */,
 				8DB7D8952D4EE46C00311322 /* MoneyTrackerUITests */,
-				8D6CBFDF2D4EECFF0066B652 /* Data */,
-				8D6CBFEC2D4EF5EA0066B652 /* ViewComponents  */,
 			);
 			sourceTree = "<group>";
 		};
@@ -139,9 +121,6 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				8D6CBFDF2D4EECFF0066B652 /* Data */,
-				8D6CBFE92D4EF5670066B652 /* ViewModels */,
-				8D6CBFEC2D4EF5EA0066B652 /* ViewComponents  */,
 				8DB7D87A2D4EE46C00311322 /* MoneyTracker */,
 			);
 			name = MoneyTracker;
@@ -438,6 +417,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -467,6 +447,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
