@@ -16,6 +16,7 @@ struct ExpenseInput: View {
     @State var selectedDate = Date()
     @State var category = Categories.other
     @State var hehe = false
+    let font = FontStyle()
     
     
     
@@ -28,9 +29,9 @@ struct ExpenseInput: View {
         
         HStack{
             Text ("Date")
-                //.font(Font.custom("Abel", size: 20))
+                .font(Font.custom(font.fontStyle, size: 18))
             DatePicker("" , selection : $selectedDate , displayedComponents: .date )
-                //.font(Font.custom("Abel", size: 20))
+                .font(Font.custom(font.fontStyle, size: 18))
                 
         }
         .padding()
@@ -40,12 +41,12 @@ struct ExpenseInput: View {
         
         HStack(){
             Text ("Catgory")
-                .font(Font.custom("Abel", size: 20))
+                .font(Font.custom(font.fontStyle, size: 18))
                 .frame(maxWidth: .infinity, alignment: .leading)
             Picker("", selection: $category) {
                 ForEach(Categories.allCases, id: \.self) { category in
                     Text(category.rawValue)
-                        .font(Font.custom("Abel", size: 20))
+                        .font(Font.custom(font.fontStyle, size: 18))
                 }
             }
             .frame (maxWidth: .infinity, alignment: .trailing)
@@ -54,11 +55,12 @@ struct ExpenseInput: View {
         .frame(width: UIScreen.main.bounds.width * 0.9)
         .background(Color.gray.opacity(0.2))
         .cornerRadius(20)
-        //.font(Font.custom("Abel", size: 20))
+        .font(Font.custom(font.fontStyle, size: 18))
         
         
-        
-        HStack {
+        Spacer()
+            .frame(maxHeight: 60)
+        HStack  {
             
             Button(action: {
                 if (name.isEmpty || amount == 0.0000) {
@@ -80,16 +82,31 @@ struct ExpenseInput: View {
                 
             }) {
                 Text("Add")
-                    .padding()
+                    .padding(.horizontal , 30)
+                    .padding(.vertical , 10)
                     .background(Color.blue)
                     .foregroundColor(.white)
                     .cornerRadius(10)
                     //.font(Font.custom("Abel", size: 20))
             }
+            Spacer()
+                .frame(width: 160)
+            Button {
+                
+            } label: {
+                Text("Done")
+                    .padding(.horizontal , 30)
+                    .padding(.vertical , 10)
+                    .background(Color.blue)
+                    .foregroundColor(.white)
+                    .cornerRadius(10)
+            }
+
         }
         .alert(isPresented: $hehe) {
                     Alert(title: Text("Missing information"), message: Text("Please make sure you fill all the information needed"), dismissButton: .default(Text("Got it")))
                 }
+        
     }
 }
 
