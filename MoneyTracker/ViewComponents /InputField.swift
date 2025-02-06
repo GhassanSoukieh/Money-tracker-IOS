@@ -23,7 +23,7 @@ struct InputField <T: LosslessStringConvertible>: View {
         
         HStack{
             Text (title)
-                .font(Font.custom("Abel", size: 20))
+                //.font(Font.custom("Abel", size: 20))
             
                 TextField("", text: Binding(
                     get: { String(value)},
@@ -34,7 +34,7 @@ struct InputField <T: LosslessStringConvertible>: View {
                     }
                 ))
                     .multilineTextAlignment(.center)
-                    .font(Font.custom("Abel", size: 20))
+                    //.font(Font.custom("Abel", size: 20))
                     
             
             

@@ -28,9 +28,9 @@ struct ExpenseInput: View {
         
         HStack{
             Text ("Date")
-                .font(Font.custom("Abel", size: 20))
+                //.font(Font.custom("Abel", size: 20))
             DatePicker("" , selection : $selectedDate , displayedComponents: .date )
-                .font(Font.custom("Abel", size: 20))
+                //.font(Font.custom("Abel", size: 20))
                 
         }
         .padding()
@@ -54,7 +54,7 @@ struct ExpenseInput: View {
         .frame(width: UIScreen.main.bounds.width * 0.9)
         .background(Color.gray.opacity(0.2))
         .cornerRadius(20)
-        .font(Font.custom("Abel", size: 20))
+        //.font(Font.custom("Abel", size: 20))
         
         
         
@@ -89,7 +89,7 @@ struct ExpenseInput: View {
                     .background(Color.blue)
                     .foregroundColor(.white)
                     .cornerRadius(10)
-                    .font(Font.custom("Abel", size: 20))
+                    //.font(Font.custom("Abel", size: 20))
             }
         }
         .alert(isPresented: $hehe) {
