@@ -15,9 +15,9 @@ struct ContentView: View {
     
     var body: some View {
         VStack {
-            ExpenseInput()
+            ListOfExpenses()
         }
-        .padding()
+        .modelContainer(for: Expense.self)
     }
 }
 

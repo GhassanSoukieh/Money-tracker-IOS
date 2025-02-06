@@ -6,22 +6,27 @@
 //
 
 import SwiftUI
+import SwiftData
 
 
 
 struct ExpenseInput: View {
-    @State private var NewExpense = Expense(name: "", amount: 0)
+    @Environment(\.modelContext) private var modelContext
+    
     @State var name = ""
     @State var amount = 0.0000
     @State var selectedDate = Date()
     @State var category = Categories.other
     @State var hehe = false
     let font = FontStyle()
+    @Query private var expenses: [Expense]
+    
     
     
     
     var body: some View {
         
+        let model = InputModel(model: modelContext)
         InputExpense(title: "Name", value: $name)
         
         InputExpense(title: "Cost", value: $amount)
@@ -32,7 +37,7 @@ struct ExpenseInput: View {
                 .font(Font.custom(font.fontStyle, size: 18))
             DatePicker("" , selection : $selectedDate , displayedComponents: .date )
                 .font(Font.custom(font.fontStyle, size: 18))
-                
+            
         }
         .padding()
         .frame(width: UIScreen.main.bounds.width * 0.9)
@@ -67,18 +72,18 @@ struct ExpenseInput: View {
                     hehe = true
                 }else {
                     print ("Button is clicked ")
-                    NewExpense.name = name
-                    NewExpense.amount = amount
-                    NewExpense.date = selectedDate
-                    //NewExpense.catrgories = category
+                    
+                    let newExpense = Expense(name: name, amount: amount, category: category)
+                    newExpense.date = selectedDate
+                    model.addExpense(expense: newExpense)
                     
                     name = ""
                     amount = 0.0000
                     selectedDate = Date()
                     category = .other
-                 
+                    
                 }
-              
+                
                 
             }) {
                 Text("Add")
@@ -87,7 +92,7 @@ struct ExpenseInput: View {
                     .background(Color.blue)
                     .foregroundColor(.white)
                     .cornerRadius(10)
-                    //.font(Font.custom("Abel", size: 20))
+                
             }
             Spacer()
                 .frame(width: 160)
@@ -101,11 +106,16 @@ struct ExpenseInput: View {
                     .foregroundColor(.white)
                     .cornerRadius(10)
             }
-
+            ForEach(expenses) { expense in
+                Text(expense.name)
+            }
+            
         }
         .alert(isPresented: $hehe) {
-                    Alert(title: Text("Missing information"), message: Text("Please make sure you fill all the information needed"), dismissButton: .default(Text("Got it")))
-                }
+            Alert(title: Text("Missing information"), message: Text("Please make sure you fill all the information needed"), dismissButton: .default(Text("Got it")))
+        }
+        
+        
         
     }
 }
