@@ -9,7 +9,7 @@ import SwiftUI
 
 
 //LosslessStringConvertible has to be used otherwise the compiler would start bitching
-struct InputField <T: LosslessStringConvertible>: View {
+struct InputExpense <T: LosslessStringConvertible>: View {
     var title: String
     @Binding var value: T
     
@@ -47,5 +47,5 @@ struct InputField <T: LosslessStringConvertible>: View {
 }
 
 #Preview {
-    InputField(title: "name:", value: .constant("test"))
+    InputExpense(title: "name:", value: .constant("test"))
 }

@@ -6,60 +6,30 @@
 //
 
 import Foundation
+import SwiftData
 
-class Expense: Identifiable {
+@Model
+final class Expense: Identifiable {
     var id: UUID = UUID()
-    private var name: String
-    private var amount: Double
-    private var data : Date = Date()
-    private var catrgories = Categories.other
+    var name: String
+    var amount: Double
+    var date : Date = Date()
+    var categoryRaw: String  // Store as String instead
     
+    var category: Categories {
+        get { Categories(rawValue: categoryRaw) ?? .other }
+        set { categoryRaw = newValue.rawValue }
+    }
     
-    
-    
-    
-    init(name: String, amount: Double) {
+    init(name: String, amount: Double, category: Categories = .other) {
         self.name = name
         self.amount = amount
+        self.categoryRaw = category.rawValue
     }
-    
-    func getName() -> String {
-        return name
-    }
-    
-    func getAmount() -> Double {
-        return self.amount
-    }
-    
-    func getData() -> Date {
-        return self.data
-    }
-    
-    func getCatrgories() -> Categories {
-        return self.catrgories
-    }
-    
-    func setName(_ name: String) {
-        self.name = name
-    }
-    
-    func setCatrgories(_ catrgories: Categories) {
-        self.catrgories = catrgories
-    }
-    
-    func setAmount(_ amount: Double) {
-        self.amount = amount
-    }
-    
-    func setData(_ data: Date) {
-        self.data = data
-    }
-    
-
-    
-    
-   
 }
+
+
+
 
 enum Categories : String , CaseIterable , Identifiable {
     

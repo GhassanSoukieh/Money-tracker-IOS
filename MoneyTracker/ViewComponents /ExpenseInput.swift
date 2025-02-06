@@ -21,9 +21,9 @@ struct ExpenseInput: View {
     
     var body: some View {
         
-        InputField(title: "Name", value: $name)
+        InputExpense(title: "Name", value: $name)
         
-        InputField(title: "Cost", value: $amount)
+        InputExpense(title: "Cost", value: $amount)
         
         
         HStack{
@@ -65,21 +65,16 @@ struct ExpenseInput: View {
                     hehe = true
                 }else {
                     print ("Button is clicked ")
-                    NewExpense.setName(name)
-                    NewExpense.setAmount(amount)
-                    NewExpense.setData(selectedDate)
-                    NewExpense.setCatrgories(category)
+                    NewExpense.name = name
+                    NewExpense.amount = amount
+                    NewExpense.date = selectedDate
+                    //NewExpense.catrgories = category
                     
                     name = ""
                     amount = 0.0000
                     selectedDate = Date()
                     category = .other
-                    
-                    print ("NewItem Created")
-                    print ("Name" , NewExpense.getName())
-                    print ("Cost : " , NewExpense.getAmount())
-                    print( "Date : " , NewExpense.getData())
-                    print ("Catgory : " , NewExpense.getCatrgories())
+                 
                 }
               
                 
