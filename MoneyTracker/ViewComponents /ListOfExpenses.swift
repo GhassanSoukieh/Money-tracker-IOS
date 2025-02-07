@@ -15,6 +15,8 @@ struct ListOfExpenses: View {
         
         List {
             ForEach(expenses) { expense in
+                ItemExpenseDisplay(expense: expense)
+                /*
                 HStack {
                     VStack(alignment: .leading) {
                         Text(expense.name)
@@ -23,6 +25,7 @@ struct ListOfExpenses: View {
                             .font(.subheadline)
                     }
                 }
+                 */
             }
         }
     }

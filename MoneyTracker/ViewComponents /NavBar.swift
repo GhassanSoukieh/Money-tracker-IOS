@@ -8,33 +8,35 @@
 import SwiftUI
 
 struct NavBar: View {
+    let font = FontStyle()
     var body: some View {
         
         
         
         NavigationStack{
-            HStack{
-                Text("Budget")
-                    .font(Font.custom("Abel", size: 20))
-                    .padding(.horizontal, 10)
-                    .padding()
-                
-                
-                
-                Text("Expenses")
-                    .font(Font.custom("Abel", size: 20))
-                    .padding(.horizontal, 10)
-                    .padding()
-                
-                Text("Details")
-                    .font(Font.custom("Abel", size: 20))
-                    .padding(.horizontal, 10)
-                    .padding()
-            }
             
-            .background(Color.gray.opacity(0.2))
-            .cornerRadius(20)
-            .padding()
+            Text("")
+            .toolbar {
+                ToolbarItemGroup(placement: .bottomBar) {
+                    NavigationLink(destination: ExpenseInput()) {
+                        Image(systemName: "gear" )
+                            .font(.system(size: 24))
+                            .foregroundColor(.blue)
+                    }
+                    Spacer()
+                    NavigationLink(destination: ExpenseInput()) {
+                        Image(systemName: "house.fill")
+                            .font(.system(size: 24))
+                            .foregroundColor(.blue)
+                    }
+                    Spacer()
+                    NavigationLink(destination: ExpenseInput()) {
+                        Image(systemName: "person.circle")
+                            .font(.system(size: 24))
+                            .foregroundColor(.blue)
+                    }
+                }
+            }
         }
     }
 }
