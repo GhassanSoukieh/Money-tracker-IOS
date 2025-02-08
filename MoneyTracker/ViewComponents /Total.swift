@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct Total: View {
-    @State var total : Float
+    @Binding var total : Float
     var body: some View {
         VStack{
             Text ("Total")
@@ -27,5 +27,5 @@ struct Total: View {
 }
 
 #Preview {
-    Total(total: 2000.00)
+    //Total(total: 2000.00)
 }

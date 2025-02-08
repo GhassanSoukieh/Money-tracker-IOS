@@ -71,9 +71,9 @@ struct ExpenseInput: View {
                 if (name.isEmpty || amount == 0.0000) {
                     hehe = true
                 }else {
-                    print ("Button is clicked ")
                     
                     let newExpense = Expense(name: name, amount: amount, category: category)
+                    print(newExpense.categoryRaw)
                     newExpense.date = selectedDate
                     model.addExpense(expense: newExpense)
                     

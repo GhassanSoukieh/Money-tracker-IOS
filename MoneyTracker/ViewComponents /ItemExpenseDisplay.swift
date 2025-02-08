@@ -36,11 +36,6 @@ struct ItemExpenseDisplay: View {
         
         .swipeActions {
             Button{
-                /*
-                if let index = todos.firstIndex(where: {$0.id == toDoItem.id }) {
-                    todos.remove(at: index)
-                }
-                 */
             return
             }label: {
                 Text ("Delete")

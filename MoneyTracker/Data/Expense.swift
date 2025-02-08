@@ -38,12 +38,10 @@ enum Categories : String , CaseIterable , Identifiable {
     case entertainment = "Entertainment"
     case clothing = "Clothing"
     case other = "Other"
+    case monthly = "Monthly"
     var id: String { self.rawValue }
 }
 
 
-func categoriesAreEqual (cat1: Categories, cat2: Categories) -> Bool {
-    return cat1 == cat2
-}
 
 

@@ -20,6 +20,7 @@ class InputModel  {
     
     func addExpense(expense:Expense) {
         model.insert(expense)
+        try? model.save()
     }
     
     func deleteExpense(expense:Expense){        
@@ -32,6 +33,24 @@ class InputModel  {
         addExpense(expense: expense)
     }
     
+    func filteredListings (category: Categories) -> [Expense] {
+        let categoryString = category.rawValue
+        print(categoryString)
+        let predicate = #Predicate<Expense> {expense in
+            
+            expense.categoryRaw == categoryString
+        }
+        
+        let descriptor = FetchDescriptor<Expense> (predicate: predicate)
+        do {
+            
+            return try model.fetch(descriptor)
+        }catch{
+            print ("Error fetching expenses: \(error)")
+            return []
+        }
+    }
+    
     func total (category: Categories) -> Float{
         var total : Float = 0
         let categoryString = category.rawValue
@@ -42,8 +61,12 @@ class InputModel  {
         let expenseArray = try? model.fetch(descriptor)
         
         expenseArray?.forEach{expense in
-            total += Float(expense.amount)
+        
+            let amount = Float(expense.amount)
+            print (amount)
+            total += amount
         }
+        print (total)
         return total
     }
 }
