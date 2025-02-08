@@ -106,9 +106,7 @@ struct ExpenseInput: View {
                     .foregroundColor(.white)
                     .cornerRadius(10)
             }
-            ForEach(expenses) { expense in
-                Text(expense.name)
-            }
+            
             
         }
         .alert(isPresented: $hehe) {
@@ -116,11 +114,18 @@ struct ExpenseInput: View {
         }
         
         
+        ForEach(expenses) { expense in
+            ItemExpenseDisplay(expense: expense)
+        }
+        
         
     }
+    
 }
 
 
 #Preview {
     ExpenseInput()
+        
+    
 }

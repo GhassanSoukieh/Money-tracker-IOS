@@ -10,7 +10,7 @@ import SwiftData
 
 @Model
 final class Expense: Identifiable {
-    var id: UUID = UUID()
+    @Attribute(.unique) var id: UUID = UUID()
     var name: String
     var amount: Double
     var date : Date = Date()
@@ -42,6 +42,8 @@ enum Categories : String , CaseIterable , Identifiable {
 }
 
 
-
+func categoriesAreEqual (cat1: Categories, cat2: Categories) -> Bool {
+    return cat1 == cat2
+}
 
 

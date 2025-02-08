@@ -21,19 +21,19 @@ struct NavBar: View {
                     NavigationLink(destination: ExpenseInput()) {
                         Image(systemName: "gear" )
                             .font(.system(size: 24))
-                            .foregroundColor(.blue)
+                            .foregroundColor(.black)
                     }
                     Spacer()
                     NavigationLink(destination: ExpenseInput()) {
                         Image(systemName: "house.fill")
                             .font(.system(size: 24))
-                            .foregroundColor(.blue)
+                            .foregroundColor(.black)
                     }
                     Spacer()
                     NavigationLink(destination: ExpenseInput()) {
                         Image(systemName: "person.circle")
                             .font(.system(size: 24))
-                            .foregroundColor(.blue)
+                            .foregroundColor(.black)
                     }
                 }
             }

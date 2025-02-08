@@ -16,16 +16,6 @@ struct ListOfExpenses: View {
         List {
             ForEach(expenses) { expense in
                 ItemExpenseDisplay(expense: expense)
-                /*
-                HStack {
-                    VStack(alignment: .leading) {
-                        Text(expense.name)
-                            .font(.headline)
-                        Text(expense.category.rawValue)
-                            .font(.subheadline)
-                    }
-                }
-                 */
             }
         }
     }

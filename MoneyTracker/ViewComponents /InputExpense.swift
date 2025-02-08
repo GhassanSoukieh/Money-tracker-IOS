@@ -49,4 +49,5 @@ struct InputExpense <T: LosslessStringConvertible>: View {
 
 #Preview {
     InputExpense(title: "name:", value: .constant("test"))
+    
 }
