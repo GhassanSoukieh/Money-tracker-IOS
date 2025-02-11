@@ -16,7 +16,6 @@ struct ContentView: View {
     var body: some View {
         VStack {
             FixedMonthlyDisplay()
-
         }
         .modelContainer(for: Expense.self)
     }

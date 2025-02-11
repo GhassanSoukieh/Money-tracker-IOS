@@ -38,7 +38,12 @@ struct ItemExpenseDisplay: View {
         
         .swipeActions {
             Button{
-                model.deleteExpense(expense: expense)
+                withAnimation{
+                    model.deleteExpense(expense: expense)
+                }
+                
+                
+                    
             }label: {
                 Text ("Delete")
             }.tint(.red)

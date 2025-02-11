@@ -8,6 +8,7 @@
 import Foundation
 import SwiftData
 
+
 @Observable
 class InputModel {
     private var model : ModelContext
@@ -51,7 +52,7 @@ class InputModel {
         
         let descriptor = FetchDescriptor<Expense> (predicate: predicate)
         do {
-            
+            self.expenses = try model.fetch(descriptor)
             return try model.fetch(descriptor)
         }catch{
             print ("Error fetching expenses: \(error)")

@@ -12,11 +12,11 @@ struct FixedMonthlyDisplay: View {
     @State private var addingElement = false
     @State private var total : Float = 0
     @State private var expenses : [Expense] = []
-    //@State var model : InputModel
+    @Query private var expenses2 : [Expense]
     let font = FontStyle()
     
     init () {
-        //model = InputModel(model: modelContext)
+        //_model = State(initialValue: InputModel(model: modelContext))
     }
     var body: some View {
         let model = InputModel(model: modelContext)
@@ -41,9 +41,6 @@ struct FixedMonthlyDisplay: View {
                 Image(systemName: "plus.circle.fill")
                     .font(.system(size: 50))
             }
-
-            
-            
             NavBar()
         }
             .overlay{
@@ -71,7 +68,7 @@ struct FixedMonthlyDisplay: View {
                 expenses = model.filteredListings(category: .monthly)
                 total = model.total(category: .monthly)
             }
-            .onChange(of: addingElement){
+            .onChange(of: expenses2){
                 expenses = model.filteredListings(category: .monthly)
                 total = model.total(category: .monthly)
                 print(expenses)
