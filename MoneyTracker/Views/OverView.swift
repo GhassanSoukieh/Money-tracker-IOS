@@ -1,0 +1,88 @@
+//
+//  OverView.swift
+//  MoneyTracker
+//
+//  Created by Ghaith Alsamrah on 2025-02-11.
+//
+
+import SwiftUI
+
+struct OverView: View {
+    var progression = 0.5
+    var expenses : [Expense] = []
+    var body: some View {
+        
+        Text("OverView")
+            .font(.system(size: 40))
+        Spacer()
+            .frame(height: 30)
+        Text ("Budget Name")
+            .font(.system(size: 20))
+        Text("June")
+            .foregroundColor(.gray)
+            .font(.system(size: 18))
+        Spacer()
+            .frame(height: 35)
+        HStack(spacing: 30) {
+            Image(systemName: "triangle.fill")
+                .rotationEffect(.degrees(270))
+                .font(.system(size: 20))
+            
+            Text ("1000$")
+                .font(.system(size: 40))
+            
+            Image(systemName: "triangle.fill")
+                .rotationEffect(.degrees(90))
+                .font(.system(size: 20))
+        }
+        GeometryReader {geometry in
+            ZStack(alignment: .leading){
+                Rectangle()
+                    .frame(height: 30)
+                    .cornerRadius(30)
+                    .padding()
+                    .foregroundColor(.gray)
+                    .overlay{
+                        HStack{
+                            Spacer()
+                                .frame(width: geometry.size.width * CGFloat(progression) * 0.9)
+                            Text("500")
+                                
+                        }
+                        
+                            
+                    }
+                Rectangle()
+                //Progression percentage to passed into this
+                    .frame(width: geometry.size.width*0.92*CGFloat(progression), height: 30)
+                    .cornerRadius(30)
+                    .padding()
+                    .foregroundColor(.black)
+                    .overlay{
+                        Text("500")
+                            .foregroundColor(.white)
+                    }
+            }
+        }
+        .frame(height: 40)
+        Spacer()
+            .frame(height: 50)
+        HStack(){
+            Text("Payments")
+                .padding()
+                .font(.system(size: 25))
+            Spacer()
+        }
+        
+        ListOfExpenses(expenses: expenses)
+        
+            
+        
+        
+        NavBar()
+    }
+}
+
+#Preview {
+    OverView()
+}

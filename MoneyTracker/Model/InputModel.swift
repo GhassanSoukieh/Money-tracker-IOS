@@ -49,8 +49,8 @@ class InputModel {
             
             expense.categoryRaw == categoryString
         }
-        
-        let descriptor = FetchDescriptor<Expense> (predicate: predicate)
+        let sortDescriptor = SortDescriptor<Expense>(\.date, order: .forward)
+        let descriptor = FetchDescriptor<Expense> (predicate: predicate, sortBy: [sortDescriptor])
         do {
             self.expenses = try model.fetch(descriptor)
             return try model.fetch(descriptor)
