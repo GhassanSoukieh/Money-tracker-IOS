@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ItemExpenseDisplay: View {
     @State var expense: Expense
+    @Environment(\.modelContext) private var modelContext
     let font = FontStyle()
     
     init (expense : Expense){
@@ -16,6 +17,7 @@ struct ItemExpenseDisplay: View {
     }
     
     var body: some View {
+        let model = InputModel(model: modelContext)
         HStack(){
             Text (expense.name)
                 .font(Font.custom(font.fontStyle, size: 16))
@@ -36,7 +38,7 @@ struct ItemExpenseDisplay: View {
         
         .swipeActions {
             Button{
-            return
+                model.deleteExpense(expense: expense)
             }label: {
                 Text ("Delete")
             }.tint(.red)

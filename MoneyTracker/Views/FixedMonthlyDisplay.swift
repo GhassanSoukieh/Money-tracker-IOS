@@ -6,14 +6,18 @@
 //
 
 import SwiftUI
-
+import SwiftData
 struct FixedMonthlyDisplay: View {
     @Environment(\.modelContext) private var modelContext
     @State private var addingElement = false
     @State private var total : Float = 0
     @State private var expenses : [Expense] = []
+    //@State var model : InputModel
     let font = FontStyle()
     
+    init () {
+        //model = InputModel(model: modelContext)
+    }
     var body: some View {
         let model = InputModel(model: modelContext)
         
@@ -23,13 +27,11 @@ struct FixedMonthlyDisplay: View {
                 .multilineTextAlignment(.center)
             
             ListOfExpenses(expenses: expenses)
-                .modelContainer(for: Expense.self)
-            //----------------------Had to cast a binding for this to work ;-;----------------------//
-            Spacer()
-                .frame(height: 100)
+                .frame(height: .infinity)
+            //----------------------  Had to cast a binding for this to work ;-;  ----------------------//
+            
             Total(total: $total)
-            Spacer()
-                .frame(height: 20)
+            
             Button {
                 withAnimation{
                     addingElement.toggle()
@@ -40,8 +42,8 @@ struct FixedMonthlyDisplay: View {
                     .font(.system(size: 50))
             }
 
-            Spacer()
-                .frame(height: 20)
+            
+            
             NavBar()
         }
             .overlay{
@@ -70,7 +72,6 @@ struct FixedMonthlyDisplay: View {
                 total = model.total(category: .monthly)
             }
             .onChange(of: addingElement){
-                
                 expenses = model.filteredListings(category: .monthly)
                 total = model.total(category: .monthly)
                 print(expenses)

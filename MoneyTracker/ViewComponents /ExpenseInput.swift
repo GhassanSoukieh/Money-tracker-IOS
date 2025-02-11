@@ -73,7 +73,7 @@ struct ExpenseInput: View {
                 }else {
                     
                     let newExpense = Expense(name: name, amount: amount, category: category)
-                    print(newExpense.categoryRaw)
+                    print(newExpense.category.rawValue)
                     newExpense.date = selectedDate
                     model.addExpense(expense: newExpense)
                     
@@ -113,10 +113,11 @@ struct ExpenseInput: View {
             Alert(title: Text("Missing information"), message: Text("Please make sure you fill all the information needed"), dismissButton: .default(Text("Got it")))
         }
         
-        
+        /*
         ForEach(expenses) { expense in
             ItemExpenseDisplay(expense: expense)
         }
+         */
         
         
     }
