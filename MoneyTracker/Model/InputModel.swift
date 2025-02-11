@@ -9,22 +9,31 @@ import Foundation
 import SwiftData
 
 
-
-class InputModel  {
+@Observable
+class InputModel {
     private var model : ModelContext
-    
+    private(set) var expenses : [Expense] = []
     init (model : ModelContext){
         self.model = model
     }
     
-    
+    func update () {
+        let descriptor = FetchDescriptor<Expense> ()
+        let expenseArray = try? model.fetch(descriptor)
+        
+        self.expenses = expenseArray ?? []
+        print(self.expenses)
+    }
     func addExpense(expense:Expense) {
         model.insert(expense)
         try? model.save()
+        update()
     }
     
     func deleteExpense(expense:Expense){        
         model.delete(expense)
+        try? model.save()
+        update()
         
     }
     
@@ -43,7 +52,7 @@ class InputModel  {
         
         let descriptor = FetchDescriptor<Expense> (predicate: predicate)
         do {
-            
+            self.expenses = try model.fetch(descriptor)
             return try model.fetch(descriptor)
         }catch{
             print ("Error fetching expenses: \(error)")
@@ -70,3 +79,5 @@ class InputModel  {
         return total
     }
 }
+
+

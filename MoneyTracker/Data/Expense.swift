@@ -31,7 +31,7 @@ final class Expense: Identifiable {
 
 
 
-enum Categories : String , CaseIterable , Identifiable {
+enum Categories : String , CaseIterable, Codable {
     
     case food = "Food"
     case transport = "Transport"
@@ -39,7 +39,7 @@ enum Categories : String , CaseIterable , Identifiable {
     case clothing = "Clothing"
     case other = "Other"
     case monthly = "Monthly"
-    var id: String { self.rawValue }
+    
 }
 
 
