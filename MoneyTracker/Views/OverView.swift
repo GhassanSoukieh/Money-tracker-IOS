@@ -6,13 +6,25 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct OverView: View {
+    
+    // Database section: ----------------------------------------
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
+    
+    
+    
+    
+    
+    
+    //----------------------- Graphical interface -----------------
+    
     var progression = 0.5
-    var expenses : [Expense] = []
     var body: some View {
         
-        Text("OverView")
+        Text("Overview")
             .font(.system(size: 40))
         Spacer()
             .frame(height: 30)
@@ -47,10 +59,10 @@ struct OverView: View {
                             Spacer()
                                 .frame(width: geometry.size.width * CGFloat(progression) * 0.9)
                             Text("500")
-                                
+                            
                         }
                         
-                            
+                        
                     }
                 Rectangle()
                 //Progression percentage to passed into this
@@ -74,11 +86,9 @@ struct OverView: View {
             Spacer()
         }
         
+        //here we need some logic:
+        
         ListOfExpenses(expenses: expenses)
-        
-            
-        
-        
         NavBar()
     }
 }

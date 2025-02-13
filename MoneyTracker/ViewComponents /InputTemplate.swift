@@ -9,7 +9,7 @@ import SwiftUI
 
 
 //LosslessStringConvertible has to be used otherwise the compiler would start bitching
-struct InputExpense <T: LosslessStringConvertible>: View {
+struct InputTemplate <T: LosslessStringConvertible>: View {
     var title: String
     let font = FontStyle()
     @Binding var value: T
@@ -48,6 +48,6 @@ struct InputExpense <T: LosslessStringConvertible>: View {
 }
 
 #Preview {
-    InputExpense(title: "name:", value: .constant("test"))
+    InputTemplate(title: "name:", value: .constant("test"))
     
 }

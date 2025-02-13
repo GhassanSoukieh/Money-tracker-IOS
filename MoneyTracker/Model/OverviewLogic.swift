@@ -6,3 +6,26 @@
 //
 
 import Foundation
+
+import Foundation
+import SwiftData
+
+
+@Observable
+class OverviewLogic {
+    private var model : ModelContext
+    private(set) var expenses : [Expense] = []
+    init (model : ModelContext){
+        self.model = model
+    }
+    
+    func ExpenseSum(expense : [Expense]){
+   
+    }
+    
+}
+
+
+
+
+

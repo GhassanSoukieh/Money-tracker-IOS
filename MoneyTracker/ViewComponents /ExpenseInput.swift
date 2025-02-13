@@ -27,9 +27,9 @@ struct ExpenseInput: View {
     var body: some View {
         
         let model = InputModel(model: modelContext)
-        InputExpense(title: "Name", value: $name)
+        InputTemplate(title: "Name", value: $name)
         
-        InputExpense(title: "Cost", value: $amount)
+        InputTemplate(title: "Cost", value: $amount)
         
         
         HStack{
