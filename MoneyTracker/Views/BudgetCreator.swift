@@ -20,8 +20,7 @@ struct BudgetCreator: View {
     @State private var budgetName: String = ""
     @State private var monthlyIcon: Double = 0
     @State private var currency : Currency = .Dollar
-    
-    
+    @State var fixedMonthlyExpenses: Double = 0.0
     
     
     //---------------------------------------------
@@ -29,52 +28,53 @@ struct BudgetCreator: View {
     let font = FontStyle()
     
     var body: some View {
-        var model = BudgetCreatorModel(model: modelContext)
+        let model = BudgetCreatorModel(model: modelContext)
         
-        
-        VStack {
-            Text("Budget")
-                .font(Font.custom(font.fontStyle, size: 42))
-            Text("Creator")
-                .font(Font.custom(font.fontStyle, size: 42))
-            
-            InputTemplate(title: "Budget Name", value: $budgetName)
-            InputTemplate(title: "monthly Icon", value: $monthlyIcon)
-            
-            
-            Picker("Currency", selection: $currency) {
-                Text("Dollar").tag(Currency.Dollar)
-                Text("Euro").tag(Currency.Euro)
-                Text("Pound").tag(Currency.Pound)
-                Text("Swedish krona").tag(Currency.SwedishKrona)
+        NavigationStack{
+            VStack {
+                Text("Budget")
+                    .font(Font.custom(font.fontStyle, size: 42))
+                Text("Creator")
+                    .font(Font.custom(font.fontStyle, size: 42))
+                
+                InputTemplate(title: "Budget Name", value: $budgetName)
+                InputTemplate(title: "monthly Icon", value: $monthlyIcon)
+                
+                
+                Picker("Currency", selection: $currency) {
+                    Text("Dollar").tag(Currency.Dollar)
+                    Text("Euro").tag(Currency.Euro)
+                    Text("Pound").tag(Currency.Pound)
+                    Text("Swedish krona").tag(Currency.SwedishKrona)
+                }
+                .padding(1)
+                .frame(width: UIScreen.main.bounds.width * 0.9)
+                .background(Color.gray.opacity(0.2))
+                .cornerRadius(20)
+                
+                
+                NavigationLink(destination: MonthlyExpensesInput()){
+                    Text("Set fixed monthly expenses")
+                        .padding()
+                        .frame(width: UIScreen.main.bounds.width * 0.9)
+                        .background(Color.gray.opacity(0.2))   .cornerRadius(20)
+                }
             }
-            .padding()
-            .frame(width: UIScreen.main.bounds.width * 0.9)
-            .background(Color.gray.opacity(0.2))
-            .cornerRadius(20)
-            
-            
-            
-               Text("Add")
-                   .padding(.horizontal , 30)
-                   .padding(.vertical , 10)
-                   .background(Color.blue)
-                   .foregroundColor(.white)
-                   .cornerRadius(10)
-                   .onTapGesture {
-                       var newBudget : Budget = Budget(budgetname: budgetName, monthlyIncome: monthlyIcon, currency: currency.rawValue)
-                       model.addBudget(budget: newBudget)
-                   }
-               
-           
-            
-            
-            
-            
+            Text("Add")
+                .padding(.horizontal , 30)
+                .padding(.vertical , 10)
+                .background(Color.blue)
+                .foregroundColor(.white)
+                .cornerRadius(10)
+                .onTapGesture {
+                    let newBudget : Budget = Budget(budgetname: budgetName, monthlyIncome: monthlyIcon, currency: currency.rawValue)
+                    model.addBudget(budget: newBudget)
+                }
             Spacer()
         }
     }
 }
+
 
 #Preview {
     BudgetCreator()

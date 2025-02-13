@@ -6,16 +6,18 @@
 //
 
 import SwiftUI
-
+import SwiftData
 
 struct ContentView: View {
     
     @State private var payment = Expense(name: "New Phone", amount: 12400)
+    @Query private var expenses: [Expense]
     
     
     var body: some View {
         VStack {
-            OverView()
+            MonthlyExpensesInput()
+            
         }
         
     }
