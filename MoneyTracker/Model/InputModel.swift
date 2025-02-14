@@ -28,6 +28,7 @@ class InputModel {
         model.insert(expense)
         try? model.save()
         update()
+        print ("added correctly")
     }
     
     func deleteExpense(expense:Expense){        

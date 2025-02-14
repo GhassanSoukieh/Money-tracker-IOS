@@ -21,6 +21,8 @@ struct BudgetCreator: View {
     @State private var monthlyIcon: Double = 0
     @State private var currency : Currency = .Dollar
     @State var fixedMonthlyExpenses: Double = 0.0
+    @Query private var expenses : [Expense]
+    @State var totalMonthly : Float = 0.0000
     
     
     //---------------------------------------------
@@ -38,7 +40,7 @@ struct BudgetCreator: View {
                     .font(Font.custom(font.fontStyle, size: 42))
                 
                 InputTemplate(title: "Budget Name", value: $budgetName)
-                InputTemplate(title: "monthly Icon", value: $monthlyIcon)
+                InputTemplate(title: "Monthly Income", value: $monthlyIcon)
                 
                 
                 Picker("Currency", selection: $currency) {
@@ -54,10 +56,17 @@ struct BudgetCreator: View {
                 
                 
                 NavigationLink(destination: MonthlyExpensesInput()){
-                    Text("Set fixed monthly expenses")
-                        .padding()
-                        .frame(width: UIScreen.main.bounds.width * 0.9)
-                        .background(Color.gray.opacity(0.2))   .cornerRadius(20)
+                    VStack {
+                        Text("Set fixed monthly expenses")
+                        
+                        Text("Total \(Int(totalMonthly)) \(currency.rawValue)")
+                            .foregroundColor(.black)
+                        
+                    }
+                    .padding()
+                    .frame(width: UIScreen.main.bounds.width * 0.9)
+                    .background(Color.gray.opacity(0.2))   .cornerRadius(20)
+                    
                 }
             }
             Text("Add")
@@ -71,6 +80,12 @@ struct BudgetCreator: View {
                     model.addBudget(budget: newBudget)
                 }
             Spacer()
+        }.onAppear {
+            
+            totalMonthly = model.countMonthlyTotal(expenses: expenses)
+            
+            
+            
         }
     }
 }

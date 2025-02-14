@@ -20,6 +20,7 @@ struct ListOfExpenses: View {
             }
         }
         .listStyle(PlainListStyle())
+        .onAppear{ print (expenses)}
     }
 }
 
