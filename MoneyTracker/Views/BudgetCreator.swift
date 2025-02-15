@@ -23,6 +23,7 @@ struct BudgetCreator: View {
     @State var fixedMonthlyExpenses: Double = 0.0
     @Query private var expenses : [Expense]
     @State var totalMonthly : Float = 0.0000
+
     
     
     //---------------------------------------------
@@ -30,7 +31,7 @@ struct BudgetCreator: View {
     let font = FontStyle()
     
     var body: some View {
-        let model = BudgetCreatorModel(model: modelContext)
+        let model = DatabaseManager<Budget>(model: modelContext)
         
         NavigationStack{
             VStack {
@@ -69,24 +70,26 @@ struct BudgetCreator: View {
                     
                 }
             }
-            Text("Add")
+            
+            NavigationLink(destination: OverView()){
+            Text("Create")
                 .padding(.horizontal , 30)
                 .padding(.vertical , 10)
                 .background(Color.blue)
                 .foregroundColor(.white)
                 .cornerRadius(10)
+            }
                 .onTapGesture {
                     let newBudget : Budget = Budget(budgetname: budgetName, monthlyIncome: monthlyIcon, currency: currency.rawValue)
-                    model.addBudget(budget: newBudget)
+                    newBudget.monthlyIncome = Double(totalMonthly)
+                    model.addItem(item: newBudget)
+                    
                 }
             Spacer()
         }.onAppear {
-            
-            totalMonthly = model.countMonthlyTotal(expenses: expenses)
-            
-            
-            
+            totalMonthly = model.total(keyPath: \Expense.categoryRaw , value:Categories.monthly.rawValue)
         }
+        .navigationBarBackButtonHidden(true)
     }
 }
 

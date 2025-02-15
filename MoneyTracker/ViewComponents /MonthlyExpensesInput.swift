@@ -16,6 +16,7 @@ struct MonthlyExpensesInput: View {
     @State var name = ""
     @State var amount = 0.0000
     @State var category = Categories.monthly
+    @State var listOfMonthlyExpenses : [Expense] = []
     let font = FontStyle()
     @Query private var expenses: [Expense]
     
@@ -23,7 +24,7 @@ struct MonthlyExpensesInput: View {
     
     
     var body: some View {
-        let model = InputModel(model : modelContext)
+        let model = DatabaseManager<Expense>(model : modelContext)
         
         ScrollView{
             NavigationView{
@@ -52,7 +53,7 @@ struct MonthlyExpensesInput: View {
                                     amount: amount,
                                     category: category
                                 )
-                                model.addExpense(expense: newMonthlyExpense)
+                                model.addItem(item: newMonthlyExpense)
                                 name = ""
                                 amount = 0
                             }
@@ -71,20 +72,21 @@ struct MonthlyExpensesInput: View {
             }
             
             VStack{
-                ForEach(expenses.filter { $0.category == .monthly }){expense in
+                ForEach(listOfMonthlyExpenses){expense in
                     ItemExpenseDisplay(expense: expense)
-                }
             }
-            
-            
-            .onAppear{
-                for expense in expenses {
-                    print("Name: \(expense.name), Amount: \(expense.amount), Category: \(expense.category)" )
-                }
+               
+        }
+        .onAppear{
+            listOfMonthlyExpenses = model.filteredListings(keyPath: \.categoryRaw , value: Categories.monthly.rawValue)
+           
+                
             }
         }
     }
 }
+
+
 
 
 

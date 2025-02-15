@@ -19,7 +19,7 @@ struct FixedMonthlyDisplay: View {
         //_model = State(initialValue: InputModel(model: modelContext))
     }
     var body: some View {
-        let model = InputModel(model: modelContext)
+        let model = DatabaseManager<Expense>(model: modelContext)
         
         VStack{
             Text("Fixed Monthly Payments")
@@ -43,37 +43,38 @@ struct FixedMonthlyDisplay: View {
             }
             NavBar()
         }
-            .overlay{
-                if (addingElement){
-                    Color.black.opacity(0.15)
-                        .ignoresSafeArea()
-                        .onTapGesture {
-                            withAnimation{
-                                addingElement.toggle()
-                            }
+        .overlay{
+            if (addingElement){
+                Color.black.opacity(0.15)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        withAnimation{
+                            addingElement.toggle()
                         }
-                    VStack{
-                        ExpenseInput()
-                            .modelContainer(for: Expense.self)
                     }
-                    .padding()
-                    .background()
-                    .cornerRadius(15)
+                VStack{
+                    ExpenseInput()
+                        .modelContainer(for: Expense.self)
                 }
-                
-                
-                
+                .padding()
+                .background()
+                .cornerRadius(15)
             }
-            .onAppear(){
-                expenses = model.filteredListings(category: .monthly)
-                total = model.total(category: .monthly)
-            }
-            .onChange(of: expenses2){
-                expenses = model.filteredListings(category: .monthly)
-                total = model.total(category: .monthly)
-                print(expenses)
-            }
+            
+            
+            
+        }
+        .onAppear(){
+            expenses = model.filteredListings(keyPath: \Expense.categoryRaw, value: Categories.monthly.rawValue)
+            total = model.total(keyPath: \Expense.categoryRaw, value: Categories.monthly.rawValue)
+        }
         
+        .onChange(of: expenses2){
+            expenses = model.filteredListings(keyPath: \Expense.categoryRaw, value: Categories.monthly.rawValue)
+            
+            total = model.total(keyPath: \Expense.categoryRaw, value: Categories.monthly.rawValue)
+            print(expenses)
+        }
     }
 }
 

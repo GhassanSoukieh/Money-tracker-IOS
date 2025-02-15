@@ -17,8 +17,10 @@ struct ItemExpenseDisplay: View {
     }
     
     var body: some View {
-        let model = InputModel(model: modelContext)
-        HStack(){
+        let model = DatabaseManager<Expense>(model: modelContext)
+        
+        
+        HStack{
             Text (expense.name)
                 .font(Font.custom(font.fontStyle, size: 16))
             Spacer()
@@ -30,6 +32,7 @@ struct ItemExpenseDisplay: View {
                 .font(Font.custom(font.fontStyle, size: 16))
         }
         
+        
         .padding(.vertical, 25)
         .padding(.horizontal, 20)
         .frame(width: UIScreen.main.bounds.width * 0.9, alignment: .leading)
@@ -39,11 +42,11 @@ struct ItemExpenseDisplay: View {
         .swipeActions {
             Button{
                 withAnimation{
-                    model.deleteExpense(expense: expense)
+                    model.deleteItem(expense: expense)
                 }
                 
                 
-                    
+                
             }label: {
                 Text ("Delete")
             }.tint(.red)

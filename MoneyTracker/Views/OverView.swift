@@ -10,9 +10,20 @@ import SwiftData
 
 struct OverView: View {
     
+    
+    
+   
+    
     // Database section: ----------------------------------------
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
+    
+    let sampleBudget = Budget(budgetname: "Sample Budget", monthlyIncome: 5000, currency: "USD")
+    
+    
+    //---------------------------------------------------------
+    
+    
     
     
     
@@ -23,9 +34,9 @@ struct OverView: View {
     
     var progression = 0.5
     var body: some View {
-        
         Text("Overview")
             .font(.system(size: 40))
+            .navigationBarBackButtonHidden(true)
         Spacer()
             .frame(height: 30)
         Text ("Budget Name")
@@ -59,10 +70,7 @@ struct OverView: View {
                             Spacer()
                                 .frame(width: geometry.size.width * CGFloat(progression) * 0.9)
                             Text("500")
-                            
                         }
-                        
-                        
                     }
                 Rectangle()
                 //Progression percentage to passed into this

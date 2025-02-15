@@ -26,7 +26,7 @@ struct ExpenseInput: View {
     
     var body: some View {
         
-        let model = InputModel(model: modelContext)
+        let model = DatabaseManager<Expense>(model: modelContext)
         InputTemplate(title: "Name", value: $name)
         
         InputTemplate(title: "Cost", value: $amount)
@@ -75,7 +75,7 @@ struct ExpenseInput: View {
                     let newExpense = Expense(name: name, amount: amount, category: category)
                     print(newExpense.category.rawValue)
                     newExpense.date = selectedDate
-                    model.addExpense(expense: newExpense)
+                    model.addItem(item: newExpense)
                     
                     name = ""
                     amount = 0.0000
