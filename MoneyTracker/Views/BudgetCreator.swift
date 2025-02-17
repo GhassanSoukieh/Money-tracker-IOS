@@ -13,7 +13,7 @@ import SwiftData
 
 
 struct BudgetCreator: View {
-    
+        
     //Database setup: -----------------------------
     @Environment(\.modelContext) private var modelContext
     @Query private var budget: [Budget]
@@ -26,7 +26,7 @@ struct BudgetCreator: View {
     @State var fixedMonthlyExpenses: Double = 0.0
     @Query private var expenses : [Expense]
     @State var totalMonthly : Float = 0.0000
-    
+    //
 
 
     
