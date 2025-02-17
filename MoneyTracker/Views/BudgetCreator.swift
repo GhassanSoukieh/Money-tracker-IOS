@@ -11,18 +11,25 @@ import SwiftData
 
 
 
+
 struct BudgetCreator: View {
+    
     //Database setup: -----------------------------
     @Environment(\.modelContext) private var modelContext
     @Query private var budget: [Budget]
     //---------------------------------------------
     //TextField components:
+    @State var newBudget = Budget()
     @State private var budgetName: String = ""
-    @State private var monthlyIcon: Double = 0
+    @State private var monthlyIncome: Double = 0
     @State private var currency : Currency = .Dollar
     @State var fixedMonthlyExpenses: Double = 0.0
     @Query private var expenses : [Expense]
     @State var totalMonthly : Float = 0.0000
+    
+
+
+    
 
     
     
@@ -31,6 +38,8 @@ struct BudgetCreator: View {
     let font = FontStyle()
     
     var body: some View {
+        
+        
         let model = DatabaseManager<Budget>(model: modelContext)
         
         NavigationStack{
@@ -41,7 +50,7 @@ struct BudgetCreator: View {
                     .font(Font.custom(font.fontStyle, size: 42))
                 
                 InputTemplate(title: "Budget Name", value: $budgetName)
-                InputTemplate(title: "Monthly Income", value: $monthlyIcon)
+                InputTemplate(title: "Monthly Income", value: $monthlyIncome)
                 
                 
                 Picker("Currency", selection: $currency) {
@@ -56,7 +65,7 @@ struct BudgetCreator: View {
                 .cornerRadius(20)
                 
                 
-                NavigationLink(destination: MonthlyExpensesInput()){
+                NavigationLink(destination: MonthlyExpensesInput(budgetPassedFromBudgetCreator : newBudget)){
                     VStack {
                         Text("Set fixed monthly expenses")
                         
@@ -80,9 +89,14 @@ struct BudgetCreator: View {
                 .cornerRadius(10)
             }
                 .onTapGesture {
-                    let newBudget : Budget = Budget(budgetname: budgetName, monthlyIncome: monthlyIcon, currency: currency.rawValue)
-                    newBudget.monthlyIncome = Double(totalMonthly)
+             
+                    newBudget.budgetname = budgetName
+                    newBudget.monthlyIncome = monthlyIncome
+                    newBudget.fixedMonthlyExpenses = Double(totalMonthly)
+                    newBudget.currencyString = currency.rawValue
                     model.addItem(item: newBudget)
+                    
+                    
                     
                 }
             Spacer()
@@ -95,5 +109,6 @@ struct BudgetCreator: View {
 
 
 #Preview {
+    
     BudgetCreator()
 }

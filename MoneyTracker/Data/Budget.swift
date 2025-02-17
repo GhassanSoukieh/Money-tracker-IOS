@@ -16,17 +16,30 @@ final class Budget{
     var monthlyIncome : Double
     var currencyString: String
     var fixedMonthlyExpenses: Double
+    var expensesOfBudget : [Expense] = []
     
     
-    init(budgetname: String, monthlyIncome: Double, currency: String) {
+    init(budgetname: String, monthlyIncome: Double, currency: Currency) {
         self.budgetname = budgetname
         self.monthlyIncome = monthlyIncome
-        self.currencyString = currency
+        self.currencyString = currency.rawValue
         self.fixedMonthlyExpenses = 0
     }
     
+    init() {
+        self.budgetname = ""
+        self.monthlyIncome = 0
+        self.currencyString = ""
+        self.fixedMonthlyExpenses = 0
+        self.expensesOfBudget = []
+    }
+   
     func setMonthlyExpenses(_ fixedMonthlyExpenses: Double) {
         self.fixedMonthlyExpenses = fixedMonthlyExpenses
+    }
+    
+    func setExpenses(_ expenses: [Expense]) {
+        self.expensesOfBudget = expenses
     }
     
     

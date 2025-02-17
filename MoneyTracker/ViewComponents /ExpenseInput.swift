@@ -17,7 +17,7 @@ struct ExpenseInput: View {
     @State var amount = 0.0000
     @State var selectedDate = Date()
     @State var category = Categories.other
-    @State var hehe = false
+    @State var validation = false
     let font = FontStyle()
     @Query private var expenses: [Expense]
     
@@ -69,7 +69,7 @@ struct ExpenseInput: View {
             
             Button(action: {
                 if (name.isEmpty || amount == 0.0000) {
-                    hehe = true
+                    validation = true
                 }else {
                     
                     let newExpense = Expense(name: name, amount: amount, category: category)
@@ -109,7 +109,7 @@ struct ExpenseInput: View {
             
             
         }
-        .alert(isPresented: $hehe) {
+        .alert(isPresented: $validation) {
             Alert(title: Text("Missing information"), message: Text("Please make sure you fill all the information needed"), dismissButton: .default(Text("Got it")))
         }
         

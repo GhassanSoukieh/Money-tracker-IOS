@@ -15,6 +15,7 @@ final class Expense: Identifiable {
     var amount: Double
     var date : Date = Date()
     var categoryRaw: String  // Store as String instead
+ 
     
     var category: Categories {
         get { Categories(rawValue: categoryRaw) ?? .other }

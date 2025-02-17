@@ -8,8 +8,13 @@
 import SwiftUI
 import SwiftData
 
+var budgetSample = Budget(budgetname: "Sample", monthlyIncome: 2000, currency: .Dollar)
+
 struct OverView: View {
     
+  
+    
+
     
     
    
@@ -18,7 +23,7 @@ struct OverView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
     
-    let sampleBudget = Budget(budgetname: "Sample Budget", monthlyIncome: 5000, currency: "USD")
+  
     
     
     //---------------------------------------------------------
