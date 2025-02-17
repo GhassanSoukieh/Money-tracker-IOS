@@ -42,7 +42,7 @@ struct ItemExpenseDisplay: View {
         .swipeActions {
             Button{
                 withAnimation{
-                    model.deleteItem(expense: expense)
+                    model.deleteItem(item: expense)
                 }
                 
                 

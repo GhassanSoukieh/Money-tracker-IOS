@@ -13,47 +13,44 @@ import SwiftData
 class DatabaseManager<T: PersistentModel> {
     private var model : ModelContext
     private(set) var items: [T] = []
+    private(set) var total : Float = 0
     
     init (model : ModelContext){
         self.model = model
     }
     
-    func update () {
-        let descriptor = FetchDescriptor<T> ()
-        let itemArray = try? model.fetch(descriptor)
-        self.items = itemArray ?? []
-    }
-    
     func addItem(item: T) {
         model.insert(item)
         try? model.save()
-        update()
         print ("added correctly")
-    }
-    
-    func deleteItem(expense:Expense){
-        model.delete(expense)
-        try? model.save()
-        update()
-        
     }
     
     func deleteItem(item: T) {
         model.delete(item)
         try? model.save()
-        update()
     }
     
     func filteredListings<Value: Equatable>(
         keyPath: KeyPath<T, Value>,
-        value: Value
+        value: Value,
+        listingSize: Int
     ) -> [T] {
         let descriptor = FetchDescriptor<T>()
         do {
             let allItems = try model.fetch(descriptor)
             let filteredItems = allItems.filter { $0[keyPath: keyPath] == value }
             self.items = filteredItems
-            return filteredItems
+            if value is Expense{
+                self.total = 0
+            }
+            filteredItems.forEach { expense in
+                if let expense = expense as? Expense {
+                    let amount = Float(expense.amount)
+                    self.total += amount
+                }
+            }
+            let lastExpenses = Array(filteredItems.suffix(listingSize))
+            return listingSize == 0 ? filteredItems : lastExpenses
         } catch {
             print("Error fetching items: \(error)")
             return []

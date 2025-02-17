@@ -25,9 +25,7 @@ struct MonthlyExpensesInput: View {
     
     var body: some View {
         let model = DatabaseManager<Expense>(model : modelContext)
-        
-        ScrollView{
-            NavigationView{
+            NavigationStack{
                 VStack {
                     Text("Fixed Monthly")
                         .font(Font.custom(font.fontStyle, size: 42))
@@ -69,22 +67,26 @@ struct MonthlyExpensesInput: View {
                         }
                     }
                 }
+                
             }
-            
-            VStack{
-                ForEach(listOfMonthlyExpenses){expense in
-                    ItemExpenseDisplay(expense: expense)
-            }
+            .frame(height: 500)
+        ScrollView {
+            ListOfExpenses(expenses: listOfMonthlyExpenses)
+                .frame(height: 600)
                
         }
         .onAppear{
-            listOfMonthlyExpenses = model.filteredListings(keyPath: \.categoryRaw , value: Categories.monthly.rawValue)
+            listOfMonthlyExpenses = model.filteredListings(keyPath: \.categoryRaw , value: Categories.monthly.rawValue, listingSize: 0)
            
-                
             }
+        
+        .onChange(of: expenses) {
+            listOfMonthlyExpenses = model.filteredListings(keyPath: \.categoryRaw , value: Categories.monthly.rawValue, listingSize: 0)
+            }
+         
         }
     }
-}
+
 
 
 

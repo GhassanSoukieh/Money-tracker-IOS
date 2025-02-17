@@ -65,14 +65,14 @@ struct FixedMonthlyDisplay: View {
             
         }
         .onAppear(){
-            expenses = model.filteredListings(keyPath: \Expense.categoryRaw, value: Categories.monthly.rawValue)
-            total = model.total(keyPath: \Expense.categoryRaw, value: Categories.monthly.rawValue)
+            expenses = model.filteredListings(keyPath: \Expense.categoryRaw, value: Categories.monthly.rawValue, listingSize: 1)
+            total = model.total
         }
         
         .onChange(of: expenses2){
-            expenses = model.filteredListings(keyPath: \Expense.categoryRaw, value: Categories.monthly.rawValue)
+            expenses = model.filteredListings(keyPath: \Expense.categoryRaw, value: Categories.monthly.rawValue, listingSize: 0)
             
-            total = model.total(keyPath: \Expense.categoryRaw, value: Categories.monthly.rawValue)
+            total = model.total
             print(expenses)
         }
     }
