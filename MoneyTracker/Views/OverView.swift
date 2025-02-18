@@ -13,7 +13,7 @@ var budgetSample = Budget(budgetname: "Sample", monthlyIncome: 2000, currency: .
 struct OverView: View {
     
     
-
+    
     
     // Database section: ----------------------------------------
     @Environment(\.modelContext) private var modelContext
@@ -23,30 +23,25 @@ struct OverView: View {
     @State var budgetAsNumber : Double = 0
     @State var budgetName : String = ""
     @State var budgetCurrecny : String = ""
-    
-    
-    
-    
-    
+    @State var restOfBudget : Double = 0
+    @State var totalExpense : Double = 0
+    @State var progression: Double = 0
     
     //----------------------- Graphical interface -----------------
     
-    var progression = 0.5
     var body: some View {
         
-       //Get the budget from the database and create the needed variables:
+        //Get the budget from the database and create the needed variables:
         let model = DatabaseManager<Budget>(model: modelContext)
-        
-        
-        
-        
-        
-        
         
         
         
         //-------------------------------------------------------------
         
+        var nonMonthlyExpenses: [Expense] {  // Computed property
+            let model = DatabaseManager<Expense>(model: modelContext)
+            return model.getNonMonthy(listOfExpenses: expenses)
+        }
         
         Text("Overview") //Hi
             .font(.system(size: 40))
@@ -96,20 +91,33 @@ struct OverView: View {
                             Spacer()
                                 .frame(width: geometry.size.width * CGFloat(progression) * 0.9)
                             Text("500")
+                                .onAppear(){
+                                    
+                                    
+                                }
                         }
                     }
-                Rectangle()
-                //Progression percentage to passed into this
-                    .frame(width: geometry.size.width*0.92*CGFloat(progression), height: 30)
-                    .cornerRadius(30)
-                    .padding()
-                    .foregroundColor(.black)
-                    .overlay{
-                        Text("500")
-                            .foregroundColor(.white)
-                    }
             }
+            
+            Rectangle()
+            //Progression percentage to passed into this
+                .frame(width: geometry.size.width*0.92*CGFloat(progression), height: 30)
+                .cornerRadius(30)
+                .padding()
+                .foregroundColor(.blue)
+                .overlay{
+                    Text("\(Int(restOfBudget)) \(budgetCurrecny)")
+                        .foregroundColor(.white)
+                        .onAppear(){
+                            if let firstBudget = budgets.first{
+                                budgetAsNumber = model.budgetCalculator(budget: firstBudget)
+                                restOfBudget = budgetAsNumber - totalExpense
+                                progression = budgetAsNumber == 0 ? 0 : min(1, restOfBudget / budgetAsNumber)
+                            }
+                        }
+                }
         }
+        
         .frame(height: 40)
         Spacer()
             .frame(height: 50)
@@ -120,10 +128,18 @@ struct OverView: View {
             Spacer()
         }
         
-        //here we need some logic:
         
-        ListOfExpenses(expenses: expenses)
+        //here we need some logic:
+        plusExpense().zIndex(4)
+        
+        ListOfExpenses(expenses: nonMonthlyExpenses)
+        
+        
+        
+        
+        
         NavBar()
+        
     }
 }
 

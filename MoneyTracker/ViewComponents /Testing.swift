@@ -43,6 +43,8 @@ struct Testing: View {
             print("expense Count: \(Expense.count)")
             for expense in Expense {
                 print(expense.name)
+                print(expense.amount)
+                print(expense.categoryRaw)
             }
         }
     }

@@ -95,14 +95,7 @@ struct BudgetCreator: View {
                     print ("test" , newBudget.monthlyIncome)
                     model.addItem(item: newBudget)
                     print ("FinalTest")
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                        if let firstBudget = budgets.first {
-                            print("First budget name: \(firstBudget.budgetname)")
-                        } else {
-                            print("No budgets found")
-                        }
-                        youCanNavigate = true
-                    }
+                    youCanNavigate = true
                 }
             
                 .navigationDestination(isPresented: $youCanNavigate) {

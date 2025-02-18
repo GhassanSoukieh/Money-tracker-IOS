@@ -84,7 +84,18 @@ class DatabaseManager<T: PersistentModel> {
         print ("results",budget.monthlyIncome - budget.fixedMonthlyExpenses)
         return (budget.monthlyIncome - budget.fixedMonthlyExpenses)
     }
+    
+    func getNonMonthy(listOfExpenses : [Expense]) -> [Expense] {
+        var results : [Expense] = []
+        for expense in listOfExpenses {
+            if expense.categoryRaw != Categories.monthly.rawValue {
+                results.append(expense)
+            }
+        }
+        return results
+    }
 }
+
 
 
 
