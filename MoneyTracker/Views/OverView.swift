@@ -12,23 +12,17 @@ var budgetSample = Budget(budgetname: "Sample", monthlyIncome: 2000, currency: .
 
 struct OverView: View {
     
-  
     
 
-    
-    
-   
     
     // Database section: ----------------------------------------
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
-    
-  
-    
-    
+    @Query private var budgets : [Budget]
     //---------------------------------------------------------
-    
-    
+    @State var budgetAsNumber : Double = 0
+    @State var budgetName : String = ""
+    @State var budgetCurrecny : String = ""
     
     
     
@@ -39,13 +33,33 @@ struct OverView: View {
     
     var progression = 0.5
     var body: some View {
+        
+       //Get the budget from the database and create the needed variables:
+        let model = DatabaseManager<Budget>(model: modelContext)
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        //-------------------------------------------------------------
+        
+        
         Text("Overview") //Hi
             .font(.system(size: 40))
             .navigationBarBackButtonHidden(true)
         Spacer()
             .frame(height: 30)
-        Text ("Budget Name")
+        Text ("\(budgetName)")
             .font(.system(size: 20))
+            .onAppear(){
+                if let firstBudget = budgets.first{
+                    budgetName = firstBudget.budgetname
+                }
+            }
         Text("June")
             .foregroundColor(.gray)
             .font(.system(size: 18))
@@ -56,8 +70,15 @@ struct OverView: View {
                 .rotationEffect(.degrees(270))
                 .font(.system(size: 20))
             
-            Text ("1000$")
+            Text ("\(Int(budgetAsNumber)) \(budgetCurrecny)")
                 .font(.system(size: 40))
+                .onAppear(){
+                    if let firstBudget = budgets.first{
+                        budgetAsNumber = model.budgetCalculator(budget: firstBudget)
+                        budgetCurrecny = firstBudget.currencyString
+                        print ("Budget As Number: \(budgetAsNumber)")
+                    }
+                }
             
             Image(systemName: "triangle.fill")
                 .rotationEffect(.degrees(90))

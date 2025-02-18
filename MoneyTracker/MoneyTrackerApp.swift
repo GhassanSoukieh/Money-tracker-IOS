@@ -12,7 +12,7 @@ struct MoneyTrackerApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .modelContainer(for: Expense.self)
+                .modelContainer(for: [Expense.self , Budget.self])
         }
     }
 }

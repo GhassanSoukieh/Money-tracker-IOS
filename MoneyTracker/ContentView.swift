@@ -12,13 +12,13 @@ struct ContentView: View {
     
     @State private var payment = Expense(name: "New Phone", amount: 12400)
     @Query private var expenses: [Expense]
-    
+    @Query private var budgets: [Budget]
     
     var body: some View {
-        VStack {
-            BudgetCreator()
-        }
         
+        BudgetCreator()
+        
+     
     }
 }
 

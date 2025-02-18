@@ -79,6 +79,11 @@ class DatabaseManager<T: PersistentModel> {
             return 0
         }
     }
+    
+    func budgetCalculator(budget : Budget) -> Double {
+        print ("results",budget.monthlyIncome - budget.fixedMonthlyExpenses)
+        return (budget.monthlyIncome - budget.fixedMonthlyExpenses)
+    }
 }
 
 
