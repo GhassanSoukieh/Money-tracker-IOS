@@ -6,12 +6,18 @@
 //
 
 import Testing
+import SwiftData
 @testable import MoneyTracker
 
 struct MoneyTrackerTests {
+    
+    
 
     @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(for: Budget.self, configurations: config)
+        let dataBaseManager = await DatabaseManager<Budget>(model: container.mainContext)
+        
     }
 
 }
