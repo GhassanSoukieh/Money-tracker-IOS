@@ -18,8 +18,8 @@ struct NavBar: View {
             Text("")
             .toolbar {
                 ToolbarItemGroup(placement: .bottomBar) {
-                    NavigationLink(destination: OverView()) {
-                        Image(systemName: "gear" )
+                    NavigationLink(destination: ExtraViews()) {
+                        Image(systemName: "ellipsis.circle.fill" )
                             .font(.system(size: 24))
                             //.foregroundColor(.black)
                     }

@@ -37,15 +37,14 @@ struct OverView: View {
         
         
         //Get the budget from the database and create the needed variables:
-        let model = DatabaseManager<Budget>(model: modelContext)
-        let overviewModel = overviewModel(TargtedBudgt: budgets.first)
+        let overviewModel = OverviewModel(TargtedBudgt: budgets.first)
         
-      
+        
         //-------------------------------------------------------------
         
         //The graphic starts here  :
         
-        VStack {
+        NavigationStack {
             Text("Overview") //Hi
                 .font(.system(size: 40))
                 .navigationBarBackButtonHidden(true)
@@ -123,32 +122,32 @@ struct OverView: View {
             
             //here we need some logic:
             plusExpense().zIndex(2)
-            ListOfExpenses(expenses : dailyExpense )
+            ListOfExpenses(expenses : dailyExpense , budget : overviewModel.TargtedBudgt)
             NavBar()
             
         } // End of Vstack that contains the whole view.
         .onAppear(){
             if let firstBudget = budgets.first{
-                budgetAsNumber = model.budgetCalculator(budget: firstBudget)
-                budgetName = firstBudget.budgetname
-                budgetCurrecny = firstBudget.currencyString
-                (dailyExpense, totalExpense)  = model.getNonMonthy(listOfExpenses: expenses)
+                budgetAsNumber = overviewModel.budgetCalculator(budget: firstBudget)
+                budgetName = overviewModel.budgetName
+                budgetCurrecny = overviewModel.currency
+                (dailyExpense, totalExpense)  = overviewModel.getNonMonthy(listOfExpenses: expenses)
                 restOfBudget = budgetAsNumber - totalExpense
-                progression = model.calculateProgression(
+                progression = overviewModel.calculateProgression(
                     originalBudget: budgetAsNumber,
                     currentBudget: restOfBudget
                 )
             }
-        }
+        }	
         
         .onChange(of: expenses) {
             if let firstBudget = budgets.first {
                 budgetName = firstBudget.budgetname
                 budgetCurrecny = firstBudget.currencyString
-                budgetAsNumber = model.budgetCalculator(budget: firstBudget)
-                (dailyExpense, totalExpense)  = model.getNonMonthy(listOfExpenses: expenses)
+                budgetAsNumber = overviewModel.budgetCalculator(budget: firstBudget)
+                (dailyExpense, totalExpense)  = overviewModel.getNonMonthy(listOfExpenses: expenses)
                 restOfBudget = budgetAsNumber - totalExpense
-                progression = model.calculateProgression(
+                progression = overviewModel.calculateProgression(
                     originalBudget: budgetAsNumber,
                     currentBudget: restOfBudget
                 )

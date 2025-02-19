@@ -9,7 +9,7 @@ import Foundation
 
 
 @Observable
-class overviewModel {
+class OverviewModel {
     
     var TargtedBudgt = Budget()
     var budgetName: String
@@ -28,8 +28,6 @@ class overviewModel {
         self.currency = safeBudget.currencyString
     }
     
-    
-    
     init () {
         self.budgetName = ""
         self.income = 0
@@ -38,5 +36,31 @@ class overviewModel {
         self.currency = ""
     }
     
+    //Functions for the overView screen :
     
+    func budgetCalculator(budget : Budget) -> Double {
+        print ("results",budget.monthlyIncome - budget.fixedMonthlyExpenses)
+        return (budget.monthlyIncome - budget.fixedMonthlyExpenses)
+    }
+    
+    func calculateProgression(originalBudget: Double, currentBudget: Double) -> Double {
+        guard originalBudget > 0 else { return 0 }
+        let progression = currentBudget / originalBudget
+        return max(0, min(1, progression))
+    }
+    
+    func getNonMonthy(listOfExpenses : [Expense]) -> ([Expense], Double) {
+        var results : [Expense] = []
+        var totalCost: Double = 0.0
+        
+        for expense in listOfExpenses {
+            if expense.categoryRaw != Categories.monthly.rawValue {
+                results.append(expense)
+                totalCost += expense.amount
+            }
+        }
+        return (results, totalCost)
+    }
 }
+
+

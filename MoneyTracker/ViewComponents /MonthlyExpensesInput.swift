@@ -12,7 +12,7 @@ import SwiftData
 
 struct MonthlyExpensesInput: View {
     
-    @State var budgetPassedFromBudgetCreator = Budget()
+    let budget : Budget = Budget()
     
     @Environment(\.modelContext) private var modelContext
     
@@ -78,7 +78,7 @@ struct MonthlyExpensesInput: View {
             
         }
         
-        ListOfExpenses(expenses: listOfMonthlyExpenses)
+        ListOfExpenses(expenses: listOfMonthlyExpenses , budget: budget)
         
         
             .onAppear{

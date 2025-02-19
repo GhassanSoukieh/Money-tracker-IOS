@@ -15,6 +15,7 @@ struct FixedMonthlyDisplay: View {
     @Query private var expenses2 : [Expense]
     @State private var showExpenseInput : Bool = true
     let font = FontStyle()
+    let budget = Budget()
     
     init () {
         //_model = State(initialValue: InputModel(model: modelContext))
@@ -27,7 +28,7 @@ struct FixedMonthlyDisplay: View {
                 .font(Font.custom(font.fontStyle, size: 42))
                 .multilineTextAlignment(.center)
             
-            ListOfExpenses(expenses: expenses)
+            ListOfExpenses(expenses: expenses , budget: budget)
                 .frame(height: .infinity)
             //----------------------  Had to cast a binding for this to work ;-;  ----------------------//
             

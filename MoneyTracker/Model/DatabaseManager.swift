@@ -79,32 +79,6 @@ class DatabaseManager<T: PersistentModel> {
             return 0
         }
     }
-    
-    func budgetCalculator(budget : Budget) -> Double {
-        print ("results",budget.monthlyIncome - budget.fixedMonthlyExpenses)
-        return (budget.monthlyIncome - budget.fixedMonthlyExpenses)
-    }
-    
-    func getNonMonthy(listOfExpenses : [Expense]) -> ([Expense], Double) {
-        var results : [Expense] = []
-        var totalCost: Double = 0.0
-        
-        for expense in listOfExpenses {
-            if expense.categoryRaw != Categories.monthly.rawValue {
-                results.append(expense)
-                totalCost += expense.amount
-            }
-        }
-        return (results, totalCost)
-    }
-    
-    func calculateProgression(originalBudget: Double, currentBudget: Double) -> Double {
-        guard originalBudget > 0 else { return 0 }
-        
-        let progression = currentBudget / originalBudget
-
-        return max(0, min(1, progression)) // Clamp between 0 and 1
-    }
 }
 
 

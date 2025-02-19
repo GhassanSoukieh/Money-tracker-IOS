@@ -65,7 +65,7 @@ struct BudgetCreator: View {
                 .cornerRadius(20)
                 
                 
-                NavigationLink(destination: MonthlyExpensesInput(budgetPassedFromBudgetCreator : newBudget)){
+                NavigationLink(destination: MonthlyExpensesInput()){
                     VStack {
                         Text("Set fixed monthly expenses")
                         

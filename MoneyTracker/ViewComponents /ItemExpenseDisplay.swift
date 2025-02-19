@@ -8,12 +8,14 @@
 import SwiftUI
 
 struct ItemExpenseDisplay: View {
+    var budget : Budget
     @State var expense: Expense
     @Environment(\.modelContext) private var modelContext
     let font = FontStyle()
     
-    init (expense : Expense){
+    init (expense : Expense , budget : Budget){
         self.expense = expense
+        self.budget = budget
     }
     
     var body: some View {
@@ -25,7 +27,7 @@ struct ItemExpenseDisplay: View {
                 .font(Font.custom(font.fontStyle, size: 16))
             Spacer()
             
-            Text(String(format: "%.0f", expense.amount) + " $")
+            Text(String(format: "%.0f", expense.amount) + " " + budget.currencyString)
                 .font(Font.custom(font.fontStyle, size: 16))
             Spacer()
             Text (expense.date, style: .date)
@@ -64,5 +66,6 @@ struct ItemExpenseDisplay: View {
 }
 
 #Preview {
-    ItemExpenseDisplay(expense: Expense(name: "Coffee", amount: 5.0))
+    let budget = Budget(budgetname: "Winter", monthlyIncome: 2000, currency: .Dollar)
+    ItemExpenseDisplay(expense: Expense(name: "Coffee", amount: 5.0) , budget: budget)
 }
