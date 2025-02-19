@@ -94,7 +94,6 @@ struct BudgetCreator: View {
                     print ("test" , newBudget.fixedMonthlyExpenses)
                     print ("test" , newBudget.monthlyIncome)
                     model.addItem(item: newBudget)
-                    print ("FinalTest")
                     youCanNavigate = true
                 }
             
