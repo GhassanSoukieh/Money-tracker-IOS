@@ -13,6 +13,7 @@ struct FixedMonthlyDisplay: View {
     @State private var total : Float = 0
     @State private var expenses : [Expense] = []
     @Query private var expenses2 : [Expense]
+    @State private var showExpenseInput : Bool = true
     let font = FontStyle()
     
     init () {
@@ -53,7 +54,7 @@ struct FixedMonthlyDisplay: View {
                         }
                     }
                 VStack{
-                    ExpenseInput()
+                    ExpenseInput(addingElement: $showExpenseInput)
                         .modelContainer(for: Expense.self)
                 }
                 .padding()

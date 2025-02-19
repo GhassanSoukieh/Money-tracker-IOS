@@ -24,124 +24,140 @@ struct OverView: View {
     @State var budgetName : String = ""
     @State var budgetCurrecny : String = ""
     @State var restOfBudget : Double = 0
-    @State var totalExpense : Double = 0
+    @State var totalExpense : Double = 0 // from non monthly expenses
     @State var progression: Double = 0
+    @State var dailyExpense : [Expense] = []
+    
+    
+    
     
     //----------------------- Graphical interface -----------------
     
     var body: some View {
         
+        
         //Get the budget from the database and create the needed variables:
         let model = DatabaseManager<Budget>(model: modelContext)
+        let overviewModel = overviewModel(TargtedBudgt: budgets.first)
         
-        
-        
+      
         //-------------------------------------------------------------
         
-        var nonMonthlyExpenses: [Expense] {  // Computed property
-            let model = DatabaseManager<Expense>(model: modelContext)
-            return model.getNonMonthy(listOfExpenses: expenses)
-        }
+        //The graphic starts here  :
         
-        Text("Overview") //Hi
-            .font(.system(size: 40))
-            .navigationBarBackButtonHidden(true)
-        Spacer()
-            .frame(height: 30)
-        Text ("\(budgetName)")
-            .font(.system(size: 20))
-            .onAppear(){
-                if let firstBudget = budgets.first{
-                    budgetName = firstBudget.budgetname
-                }
-            }
-        Text("June")
-            .foregroundColor(.gray)
-            .font(.system(size: 18))
-        Spacer()
-            .frame(height: 35)
-        HStack(spacing: 30) {
-            Image(systemName: "triangle.fill")
-                .rotationEffect(.degrees(270))
-                .font(.system(size: 20))
-            
-            Text ("\(Int(budgetAsNumber)) \(budgetCurrecny)")
+        VStack {
+            Text("Overview") //Hi
                 .font(.system(size: 40))
+                .navigationBarBackButtonHidden(true)
+            
+            Spacer()
+                .frame(height: 30)
+            Text ("\(budgetName)")
+                .font(.system(size: 20))
                 .onAppear(){
                     if let firstBudget = budgets.first{
-                        budgetAsNumber = model.budgetCalculator(budget: firstBudget)
-                        budgetCurrecny = firstBudget.currencyString
-                        print ("Budget As Number: \(budgetAsNumber)")
+                        budgetName = firstBudget.budgetname
                     }
                 }
+            Text("June")
+                .foregroundColor(.gray)
+                .font(.system(size: 18))
+            Spacer()
+                .frame(height: 35)
             
-            Image(systemName: "triangle.fill")
-                .rotationEffect(.degrees(90))
-                .font(.system(size: 20))
-        }
-        GeometryReader {geometry in
-            ZStack(alignment: .leading){
+            HStack(spacing: 30) {
+                Image(systemName: "triangle.fill")
+                    .rotationEffect(.degrees(270))
+                    .font(.system(size: 20))
+                
+                Text ("\(overviewModel.budgetDisplay) \(overviewModel.currency)")
+                    .font(.system(size: 40))
+                
+                Image(systemName: "triangle.fill")
+                    .rotationEffect(.degrees(90))
+                    .font(.system(size: 20))
+            }
+            // rest of moneybar : -----------------------------------------
+            GeometryReader {geometry in
+                ZStack(alignment: .leading){
+                    Rectangle()
+                        .frame(height: 30)
+                        .cornerRadius(30)
+                        .padding()
+                        .foregroundColor(.gray)
+                        .overlay{
+                            HStack{
+                                Spacer()
+                                    .frame(width: geometry.size.width * CGFloat(progression) * 0.9)
+                                Text("\(Int(totalExpense))")
+                            }.padding(2)
+                        }
+                }
+                
                 Rectangle()
-                    .frame(height: 30)
+                //Progression percentage to passed into this
+                    .frame(width: geometry.size.width*0.92*CGFloat(progression), height: 30)
                     .cornerRadius(30)
                     .padding()
-                    .foregroundColor(.gray)
-                    .overlay{
-                        HStack{
-                            Spacer()
-                                .frame(width: geometry.size.width * CGFloat(progression) * 0.9)
-                            Text("500")
-                                .onAppear(){
-                                    
-                                    
-                                }
-                        }
+                    .foregroundColor(.blue)
+                    .overlay {
+                        Text("\(Int(restOfBudget)) \(overviewModel.currency)")
+                            .foregroundColor(.white)
+                            .font(.system(size: 14)) // Reduced font size
+                            .padding(.trailing, 5)   // Added trailing padding
+                        
                     }
             }
-            
-            Rectangle()
-            //Progression percentage to passed into this
-                .frame(width: geometry.size.width*0.92*CGFloat(progression), height: 30)
-                .cornerRadius(30)
-                .padding()
-                .foregroundColor(.blue)
-                .overlay{
-                    Text("\(Int(restOfBudget)) \(budgetCurrecny)")
-                        .foregroundColor(.white)
-                        .onAppear(){
-                            if let firstBudget = budgets.first{
-                                budgetAsNumber = model.budgetCalculator(budget: firstBudget)
-                                restOfBudget = budgetAsNumber - totalExpense
-                                progression = budgetAsNumber == 0 ? 0 : min(1, restOfBudget / budgetAsNumber)
-                            }
-                        }
-                }
-        }
-        
-        .frame(height: 40)
-        Spacer()
-            .frame(height: 50)
-        HStack(){
-            Text("Payments")
-                .padding()
-                .font(.system(size: 25))
+            .frame(height: 40)
             Spacer()
+                .frame(height: 50)
+            
+            //----------------------------------------- end of the moneybar
+            
+            HStack(){
+                Text("Payments")
+                    .padding()
+                    .font(.system(size: 25))
+                Spacer()
+            }
+            
+            //here we need some logic:
+            plusExpense().zIndex(2)
+            ListOfExpenses(expenses : dailyExpense )
+            NavBar()
+            
+        } // End of Vstack that contains the whole view.
+        .onAppear(){
+            if let firstBudget = budgets.first{
+                budgetAsNumber = model.budgetCalculator(budget: firstBudget)
+                budgetName = firstBudget.budgetname
+                budgetCurrecny = firstBudget.currencyString
+                (dailyExpense, totalExpense)  = model.getNonMonthy(listOfExpenses: expenses)
+                restOfBudget = budgetAsNumber - totalExpense
+                progression = model.calculateProgression(
+                    originalBudget: budgetAsNumber,
+                    currentBudget: restOfBudget
+                )
+            }
         }
         
-        
-        //here we need some logic:
-        plusExpense().zIndex(4)
-        
-        ListOfExpenses(expenses: nonMonthlyExpenses)
-        
-        
-        
-        
-        
-        NavBar()
-        
+        .onChange(of: expenses) {
+            if let firstBudget = budgets.first {
+                budgetName = firstBudget.budgetname
+                budgetCurrecny = firstBudget.currencyString
+                budgetAsNumber = model.budgetCalculator(budget: firstBudget)
+                (dailyExpense, totalExpense)  = model.getNonMonthy(listOfExpenses: expenses)
+                restOfBudget = budgetAsNumber - totalExpense
+                progression = model.calculateProgression(
+                    originalBudget: budgetAsNumber,
+                    currentBudget: restOfBudget
+                )
+            }
+        }
     }
 }
+
+
 
 #Preview {
     OverView()

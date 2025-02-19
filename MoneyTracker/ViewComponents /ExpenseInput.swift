@@ -11,6 +11,7 @@ import SwiftData
 
 
 struct ExpenseInput: View {
+    @Binding var addingElement: Bool
     @Environment(\.modelContext) private var modelContext
     
     @State var name = ""
@@ -27,7 +28,7 @@ struct ExpenseInput: View {
     
     var body: some View {
         
-        if (isPresented){
+        if (addingElement){
             
             let model = DatabaseManager<Expense>(model: modelContext)
             InputTemplate(title: "Name", value: $name)
@@ -110,7 +111,7 @@ struct ExpenseInput: View {
                         .foregroundColor(.white)
                         .cornerRadius(10)
                         .onTapGesture {
-                          isPresented = false
+                            addingElement = false
                         }
                 }
                 
@@ -134,7 +135,7 @@ struct ExpenseInput: View {
 
 
 #Preview {
-    ExpenseInput()
+    // ExpenseInput()
     
     
 }

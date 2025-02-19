@@ -41,7 +41,7 @@ struct plusExpense: View {
                             }
                         }
                     VStack{
-                        ExpenseInput()
+                        ExpenseInput(addingElement: $addingElement)
                     }
                     .padding()
                     .background()
