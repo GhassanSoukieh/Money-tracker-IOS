@@ -75,8 +75,7 @@ struct BudgetCreator: View {
                     }
                     .padding()
                     .frame(width: UIScreen.main.bounds.width * 0.9)
-                    .background(Color.gray.opacity(0.2))
-                    .cornerRadius(20)
+                    .background(Color.gray.opacity(0.2))   .cornerRadius(20)
                     
                 }
             }
@@ -102,7 +101,7 @@ struct BudgetCreator: View {
                 }
             Spacer()
         }.onAppear {
-            totalMonthly = model.total
+            totalMonthly = model.total(keyPath: \Expense.categoryRaw , value:Categories.monthly.rawValue)
         }
         .navigationBarBackButtonHidden(true)
     }

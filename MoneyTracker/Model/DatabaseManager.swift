@@ -14,46 +14,19 @@ class DatabaseManager<T: PersistentModel> {
     private var model : ModelContext
     private(set) var items: [T] = []
     private(set) var total : Float = 0
-    private var currentBudget : SelectedBudget?
     
     init (model : ModelContext){
         self.model = model
     }
-   
-    //This will not work as the databaseManager is not always of type "SelectedBudget"
-    func setCurrentBudget(budget: Budget? = nil){
-        if budget != nil {
-            self.currentBudget?.selectedBudget?.expensesOfBudget.removeAll()
-            if let selectedBudget = budget as? T {
-                addItem(item: selectedBudget)
-            } else {
-                print("Error: The budget is not of type \(T.self)")
-            }
-            
-            let descriptor = FetchDescriptor<SelectedBudget>()
-            self.currentBudget = try? model.fetch(descriptor).first
-        }
-    }
-    
     
     func addItem(item: T) {
         model.insert(item)
         try? model.save()
-        if let expenseItem = item as? Expense{
-            self.currentBudget?.selectedBudget?.expensesOfBudget.append(expenseItem)
-        }
         print ("added correctly")
     }
     
     func deleteItem(item: T) {
         model.delete(item)
-        if let expenseItem = item as? Expense{
-            if let index = self.currentBudget?.selectedBudget?.expensesOfBudget.firstIndex(of: expenseItem){
-                self.currentBudget?.selectedBudget?.expensesOfBudget.remove(at: index)
-            }else{
-                print("Couldn't find element")
-            }
-        }
         try? model.save()
     }
     
@@ -83,7 +56,7 @@ class DatabaseManager<T: PersistentModel> {
             return []
         }
     }
-    /*
+    
     func total<Value: Equatable>(
         keyPath: KeyPath<Expense, Value>,
         value: Value
@@ -106,7 +79,6 @@ class DatabaseManager<T: PersistentModel> {
             return 0
         }
     }
-    */
 }
 
 

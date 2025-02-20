@@ -9,6 +9,7 @@ import Foundation
 import SwiftData
 
 @Model
+
 final class Budget{
     @Attribute(.unique) var id: UUID = UUID()
     var budgetname:String
