@@ -101,7 +101,7 @@ struct BudgetCreator: View {
                 }
             Spacer()
         }.onAppear {
-            totalMonthly = model.total(keyPath: \Expense.categoryRaw , value:Categories.monthly.rawValue)
+            totalMonthly = model.total
         }
         .navigationBarBackButtonHidden(true)
     }

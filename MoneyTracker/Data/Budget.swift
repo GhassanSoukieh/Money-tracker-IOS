@@ -9,7 +9,6 @@ import Foundation
 import SwiftData
 
 @Model
-
 final class Budget{
     @Attribute(.unique) var id: UUID = UUID()
     var budgetname:String
@@ -17,7 +16,6 @@ final class Budget{
     var currencyString: String
     var fixedMonthlyExpenses: Double
     var expensesOfBudget : [Expense] = []
-    
     
     init(budgetname: String, monthlyIncome: Double, currency: Currency) {
         self.budgetname = budgetname
