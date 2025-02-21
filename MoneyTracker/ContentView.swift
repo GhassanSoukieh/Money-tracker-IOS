@@ -9,16 +9,17 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
-    
-    @State private var payment = Expense(name: "New Phone", amount: 12400)
+    @Environment(\.modelContext) var modelContext
     @Query private var expenses: [Expense]
-    
-    
+    let dataHandlar = DataHandlar()
     var body: some View {
         VStack {
             BudgetCreator()
         }
-        
+        .onAppear{
+            DataHandlar.initialize(modelContext: modelContext)
+            dataHandlar.setCurrentBudget()
+        }
     }
 }
 

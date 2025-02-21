@@ -6,44 +6,47 @@
 //
 
 import Testing
-import SwiftData
-@testable import MoneyTracker
+//import SwiftData
+//@testable import MoneyTracker
 
 struct MoneyTrackerTests {
 
+    
+    /*let dummyExpenses: [Expense] = [
+        Expense(name: "Lunch at Restaurant", amount: 45.00, category: .food),
+        Expense(name: "Bus Ticket", amount: 3.50, category: .transport),
+        Expense(name: "Movie Night", amount: 12.99, category: .entertainment),
+        Expense(name: "New Jacket", amount: 80.00, category: .clothing),
+        Expense(name: "Spotify Subscription", amount: 9.99, category: .monthly),
+        Expense(name: "Groceries", amount: 120.75, category: .food),
+        Expense(name: "Train Pass", amount: 50.00, category: .transport),
+        Expense(name: "Concert Ticket", amount: 55.00, category: .entertainment),
+        Expense(name: "Winter Coat", amount: 150.00, category: .clothing),
+        Expense(name: "Phone Bill", amount: 40.00, category: .monthly),
+        Expense(name: "Random Gift", amount: 25.00, category: .other)
+    ]*/
     @Test("Testing")
     func test () async throws{
     }
-
+    /*
+    @Test("Testing inserting expensses, deleting expensses")
+    func example() async throws {
+        /*let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(for: Expense.self, configurations: config)
+        let dataBaseManager = await DatabaseManager<Expense>(model: container.mainContext)
+        dummyExpenses.forEach{expense in
+            dataBaseManager.addItem(item: expense)
+        }
+        #expect(dataBaseManager.allItems.count == 10)*/
+    }
+     */
 }
-/*
-let dummyExpenses: [Expense] = [
-    Expense(name: "Lunch at Restaurant", amount: 45.00, category: .food),
-    Expense(name: "Bus Ticket", amount: 3.50, category: .transport),
-    Expense(name: "Movie Night", amount: 12.99, category: .entertainment),
-    Expense(name: "New Jacket", amount: 80.00, category: .clothing),
-    Expense(name: "Spotify Subscription", amount: 9.99, category: .monthly),
-    Expense(name: "Groceries", amount: 120.75, category: .food),
-    Expense(name: "Train Pass", amount: 50.00, category: .transport),
-    Expense(name: "Concert Ticket", amount: 55.00, category: .entertainment),
-    Expense(name: "Winter Coat", amount: 150.00, category: .clothing),
-    Expense(name: "Phone Bill", amount: 40.00, category: .monthly),
-    Expense(name: "Random Gift", amount: 25.00, category: .other)
-]
+
  
     
 
-@Test("Testing inserting expensses, deleting expensses")
-func example() async throws {
-    let config = ModelConfiguration(isStoredInMemoryOnly: true)
-    let container = try ModelContainer(for: Expense.self, configurations: config)
-    let dataBaseManager = await DatabaseManager<Expense>(model: container.mainContext)
-    dummyExpenses.forEach{expense in
-        dataBaseManager.addItem(item: expense)
-    }
-    #expect(dataBaseManager.allItems.count == 10)
-}
-*/
+
+
 
 /*
     @Test

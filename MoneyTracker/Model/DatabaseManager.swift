@@ -60,6 +60,11 @@ class DatabaseManager<T: PersistentModel> {
             let lastExpenses = Array(filteredItems.suffix(listingSize))
             return listingSize == 0 ? filteredItems : lastExpenses
     }
+    
+    func filterExpenseByDate(expenses: [Expense], startDate: Date, endDate: Date) -> [Expense]{
+        let filteredItems = expenses.filter{startDate<$0.date && $0.date < endDate}
+        return filteredItems
+    }
     /*
     func total<Value: Equatable>(
         keyPath: KeyPath<Expense, Value>,

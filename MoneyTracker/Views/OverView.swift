@@ -8,7 +8,6 @@
 import SwiftUI
 import SwiftData
 
-var budgetSample = Budget(budgetname: "Sample", monthlyIncome: 2000, currency: .Dollar)
 
 struct OverView: View {
     
