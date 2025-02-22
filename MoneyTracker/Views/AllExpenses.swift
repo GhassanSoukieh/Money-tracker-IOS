@@ -5,6 +5,7 @@
 //  Created by Ghaith Alsamrah on 2025-02-20.
 //
 
+
 /*
 case today = "Today"
 case thisWeek = "This Week"
@@ -13,11 +14,14 @@ case lastThreeMonths = "Last Three Months"
 case lastHalfYear = "Last Half Year"
 case lastYear = "Last Year"
 */
+
 import SwiftUI
 import SwiftData
 
 struct AllExpenses: View {
+
     @State var viewModel = AllExpenseViewModel()
+
     
     var body: some View {
         Spacer()
@@ -27,6 +31,7 @@ struct AllExpenses: View {
             Spacer()
             
             Menu() {
+
                 Button("All items") {viewModel.category = .all}
                 Button("Food") {viewModel.category = .food}
                 Button("Entertainment") {viewModel.category = .entertainment}
@@ -34,6 +39,7 @@ struct AllExpenses: View {
                 Button("Other") {viewModel.category = .other}
             } label: {
                 Text(viewModel.category.rawValue)
+
                     .padding(.vertical, 4)
                     .padding(.horizontal, 36)
                     .background(RoundedRectangle(cornerRadius: 40)
@@ -43,6 +49,7 @@ struct AllExpenses: View {
             Spacer()
             
             Menu() {
+
                 Button("today") {viewModel.timeFilter = .today}
                 Button("this Week") {viewModel.timeFilter = .thisWeek}
                 Button("this Month") {viewModel.timeFilter = .thisMonth}
@@ -60,14 +67,18 @@ struct AllExpenses: View {
             Spacer()            
         }
         
+
+
         ListOfExpenses(expenses: viewModel.expenses)
             .onAppear{
                 viewModel.fetchExpenses()
             }
+
     }
 }
 
 #Preview {
+
     @Environment(\.modelContext) var modelContext
     DataHandlar.expenseHandlar.fetchAllItems()
     return AllExpenses()
