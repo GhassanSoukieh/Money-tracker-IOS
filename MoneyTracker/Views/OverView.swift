@@ -121,8 +121,11 @@ struct OverView: View {
             }
             
             //here we need some logic:
-            plusExpense().zIndex(2)
-            ListOfExpenses(expenses : dailyExpense , budget : overviewModel.TargtedBudgt)
+            VStack {
+                plusExpense().zIndex(2) // Now this should work correctly
+                ListOfExpenses(expenses: dailyExpense, budget: overviewModel.TargtedBudgt).zIndex(1)
+            }
+            
             NavBar()
             
         } // End of Vstack that contains the whole view.
