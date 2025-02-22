@@ -40,7 +40,6 @@ class DatabaseManager<T: PersistentModel> {
         try? model.save()
     }
     
-    
     func filteredListings<Value: Equatable>(
         keyPath: KeyPath<T, Value>,
         value: Value,
@@ -88,8 +87,6 @@ class DatabaseManager<T: PersistentModel> {
             return 0
         }
     }
-     */
-     
 }
 
 
