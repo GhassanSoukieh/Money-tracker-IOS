@@ -1,3 +1,4 @@
+
 import SwiftUI
 import SwiftData
 
@@ -5,7 +6,8 @@ struct Testing: View {
     
     @Environment(\.modelContext) private var modelContext
     @Query private var budgets: [Budget]
-    @Query private var Expense: [Expense]
+    @Query private var expense: [Expense]
+    
     
     
     var body: some View {
@@ -15,13 +17,38 @@ struct Testing: View {
         VStack {
             Text("Add Budget")
                 .onTapGesture {
+                    
                     let newBudget = Budget(
                         budgetname: "hi", monthlyIncome: 4000, currency: .Dollar
                     )
+                    
+                    let newExpense = Expense(
+                        name: "h1",
+                        amount: 100,
+                        category: .clothing
+                    )
+                    
+                    let newExpense2 = Expense(
+                        name: "h2",
+                        amount: 100,
+                        category: .clothing
+                    )
+                    
+                    let newExpense3 = Expense(
+                        name: "h3",
+                        amount: 100,
+                        category: .clothing
+                    )
+                    newExpense.setBudget(budget: newBudget)
+                    newExpense2.setBudget(budget: newBudget)
+                    newExpense3.setBudget(budget: newBudget)
+                    
+                    
+                    
                     model.addItem(item: newBudget)
                 }
         }
-
+        
         VStack {
             ForEach(budgets) { budget in
                 Text(budget.budgetname)
@@ -35,17 +62,13 @@ struct Testing: View {
                 }
         }
         .onAppear {
-            print("Budget Count: \(budgets.count)")
-             for budget in budgets {
-                 print(budget.budgetname)
-             }
             
-            print("expense Count: \(Expense.count)")
-            for expense in Expense {
-                print(expense.name)
-                print(expense.amount)
-                print(expense.categoryRaw)
+            for budget in budgets {
+                for e in budget.expensesList {
+                    print ("\(e.name)")
+                }
             }
+           
         }
     }
 }
@@ -53,3 +76,5 @@ struct Testing: View {
 #Preview {
     Testing()
 }
+
+

@@ -15,8 +15,12 @@ final class Expense: Identifiable {
     var amount: Double
     var date : Date = Date()
     var categoryRaw: String  // Store as String instead
- 
     
+    
+    @Relationship(inverse: \Budget.expensesList)  // Establishes the inverse relationship
+     var budget: Budget?
+    
+
     var category: Categories {
         get { Categories(rawValue: categoryRaw) ?? .other }
         set { categoryRaw = newValue.rawValue }
@@ -27,6 +31,12 @@ final class Expense: Identifiable {
         self.amount = amount
         self.categoryRaw = category.rawValue
     }
+    
+    func setBudget(budget : Budget){
+        self.budget = budget
+    }
+    
+   
 }
 
 

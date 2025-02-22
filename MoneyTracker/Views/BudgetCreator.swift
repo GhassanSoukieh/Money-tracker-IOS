@@ -19,14 +19,14 @@ struct BudgetCreator: View {
     @Query private var budgets: [Budget]
     //---------------------------------------------
     //TextField components:
-    var newBudget = Budget()
+    @State var newBudget = Budget()
     @State private var budgetName: String = ""
     @State private var monthlyIncome: Double = 0
     @State private var currency : Currency = .Dollar
     @State var fixedMonthlyExpenses: Double = 0.0
     @State var totalMonthly : Float = 0.0000
     @State var youCanNavigate : Bool = false
-    //
+    
     
     
     

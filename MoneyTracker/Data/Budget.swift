@@ -17,6 +17,11 @@ final class Budget : Identifiable {
     var fixedMonthlyExpenses: Double
     
     
+ 
+    @Relationship(deleteRule: .cascade)
+    var expensesList: [Expense] = []
+    
+    
     init(budgetname: String, monthlyIncome: Double, currency: Currency) {
         self.budgetname = budgetname
         self.monthlyIncome = monthlyIncome
