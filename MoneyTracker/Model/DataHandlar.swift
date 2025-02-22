@@ -16,13 +16,9 @@ class DataHandlar {
         self.modelContext = modelContext
     }
     
-    static var expenseHandlar: DatabaseManager <Expense> {
-        DatabaseManager(model: modelContext)
-    }
-    
-    static var budgetHandlar: DatabaseManager <Budget> {
-        DatabaseManager(model: modelContext)
-    }
+    static var expenseHandlar: DatabaseManager <Expense> = DatabaseManager(model: modelContext)
+        
+    static var budgetHandlar: DatabaseManager <Budget> = DatabaseManager(model: modelContext)
     
     func setCurrentBudget (){
         DataHandlar.budgetHandlar.fetchAllItems()

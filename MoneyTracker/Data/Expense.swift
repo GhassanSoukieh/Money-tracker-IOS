@@ -32,17 +32,6 @@ final class Expense: Identifiable {
 
 
 
-enum Categories : String , CaseIterable, Codable {
-    
-    case food = "Food"
-    case transport = "Transport"
-    case entertainment = "Entertainment"
-    case clothing = "Clothing"
-    case other = "Other"
-    case monthly = "Monthly"
-    
-}
-
 
 
 

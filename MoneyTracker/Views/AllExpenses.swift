@@ -73,13 +73,17 @@ struct AllExpenses: View {
             .onAppear{
                 viewModel.fetchExpenses()
             }
+        
 
     }
 }
 
 #Preview {
-
-    @Environment(\.modelContext) var modelContext
+    
+    @Previewable @Environment(\.modelContext) var modelContext
+    let dummyData = Expense(name: "Lunch at Restaurant", amount: 45.00, category: .food)
+    DataHandlar.initialize(modelContext: modelContext)
+    DataHandlar.expenseHandlar.addItem(item: dummyData)
     DataHandlar.expenseHandlar.fetchAllItems()
     return AllExpenses()
 }

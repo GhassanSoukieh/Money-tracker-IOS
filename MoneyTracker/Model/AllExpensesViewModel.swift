@@ -10,18 +10,18 @@ import SwiftData
 
 @Observable
 class AllExpenseViewModel {
-    var timeFilter: TimeFilters = .today
-    var category: Categories = .all
+    var timeFilter: TimeFilters = .today{
+        didSet {
+            fetchExpenses()
+        }
+    }
+    var category: Categories = .all{
+        didSet {
+            fetchExpenses()
+        }
+    }
     var expenses: [Expense] = []
-    /*
-    func setTimerFilter(timeFilter: TimeFilters){
-        self.timeFilter = timeFilter
-    }
     
-    func setCategory (category: Categories){
-        self.category = category
-    }
-    */
     func fetchExpenses (){
         print()
         DataHandlar.expenseHandlar.fetchAllItems()
@@ -29,6 +29,7 @@ class AllExpenseViewModel {
         let range = timeFilter.dateRange()
         let filteredItems = DataHandlar.expenseHandlar.filterExpenseByDate(expenses: filteredByCategory, startDate: range.start, endDate: range.end)
         self.expenses = filteredItems
+        print(self.expenses)
     }
     
 }
