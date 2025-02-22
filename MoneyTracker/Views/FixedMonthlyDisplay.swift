@@ -43,7 +43,7 @@ struct FixedMonthlyDisplay: View {
                 Image(systemName: "plus.circle.fill")
                     .font(.system(size: 50))
             }
-            NavBar()
+            NavBar(budget: budget)
         }
         .overlay{
             if (addingElement){
@@ -55,7 +55,7 @@ struct FixedMonthlyDisplay: View {
                         }
                     }
                 VStack{
-                    ExpenseInput(addingElement: $showExpenseInput)
+                    ExpenseInput(budget : budget , addingElement: $showExpenseInput)
                         .modelContainer(for: Expense.self)
                 }
                 .padding()

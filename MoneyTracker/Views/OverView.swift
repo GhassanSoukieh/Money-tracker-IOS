@@ -12,6 +12,12 @@ var budgetSample = Budget(budgetname: "Sample", monthlyIncome: 2000, currency: .
 
 struct OverView: View {
     
+    @State var budget : Budget
+    
+    init (budget : Budget){
+        self.budget = budget
+    }
+    
     
     
     
@@ -37,7 +43,7 @@ struct OverView: View {
         
         
         //Get the budget from the database and create the needed variables:
-        let overviewModel = OverviewModel(TargtedBudgt: budgets.first)
+        let overviewModel = OverviewModel(TargtedBudgt: budget)
         
         
         //-------------------------------------------------------------
@@ -51,13 +57,10 @@ struct OverView: View {
             
             Spacer()
                 .frame(height: 30)
-            Text ("\(budgetName)")
+            Text ("\(overviewModel.budgetName)")
                 .font(.system(size: 20))
-                .onAppear(){
-                    if let firstBudget = budgets.first{
-                        budgetName = firstBudget.budgetname
-                    }
-                }
+             
+            
             Text("June")
                 .foregroundColor(.gray)
                 .font(.system(size: 18))
@@ -69,7 +72,7 @@ struct OverView: View {
                     .rotationEffect(.degrees(270))
                     .font(.system(size: 20))
                 
-                Text ("\(overviewModel.budgetDisplay) \(overviewModel.currency)")
+                Text ("\(Int(budgetAsNumber)) \(overviewModel.currency)")
                     .font(.system(size: 40))
                 
                 Image(systemName: "triangle.fill")
@@ -88,7 +91,7 @@ struct OverView: View {
                             HStack{
                                 Spacer()
                                     .frame(width: geometry.size.width * CGFloat(progression) * 0.9)
-                                Text("\(Int(totalExpense))")
+                                //Text("\(Int(totalExpense))")  we have a problem here.
                             }.padding(2)
                         }
                 }
@@ -100,7 +103,7 @@ struct OverView: View {
                     .padding()
                     .foregroundColor(.blue)
                     .overlay {
-                        Text("\(Int(restOfBudget)) \(overviewModel.currency)")
+                        Text("\(Int(restOfBudget)) \(overviewModel.currency)").zIndex(2)
                             .foregroundColor(.white)
                             .font(.system(size: 14)) // Reduced font size
                             .padding(.trailing, 5)   // Added trailing padding
@@ -122,39 +125,60 @@ struct OverView: View {
             
             //here we need some logic:
             VStack {
-                plusExpense().zIndex(2) // Now this should work correctly
-                ListOfExpenses(expenses: dailyExpense, budget: overviewModel.TargtedBudgt).zIndex(1)
+                plusExpense(budget: budget).zIndex(2) // Now this should work correctly
+                ListOfExpenses(expenses: dailyExpense, budget: budget).zIndex(1)
             }
             
-            NavBar()
+            NavBar(budget : budget)
             
         } // End of Vstack that contains the whole view.
         .onAppear(){
-            if let firstBudget = budgets.first{
-                budgetAsNumber = overviewModel.budgetCalculator(budget: firstBudget)
-                budgetName = overviewModel.budgetName
-                budgetCurrecny = overviewModel.currency
-                (dailyExpense, totalExpense)  = overviewModel.getNonMonthy(listOfExpenses: expenses)
-                restOfBudget = budgetAsNumber - totalExpense
-                progression = overviewModel.calculateProgression(
-                    originalBudget: budgetAsNumber,
-                    currentBudget: restOfBudget
-                )
-            }
-        }	
+            budgetAsNumber = overviewModel.budgetCalculator(budget: budget)
+            budgetName = overviewModel.budgetName
+            budgetCurrecny = overviewModel.currency
+            dailyExpense = budget.expensesList
+            (dailyExpense, totalExpense)  = overviewModel.getNonMonthy(listOfExpenses: budget.expensesList)
+            restOfBudget = budgetAsNumber - totalExpense
+            progression = overviewModel.calculateProgression(
+                originalBudget: budgetAsNumber,
+                currentBudget: restOfBudget
+            )
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        /*
+         if let firstBudget = budgets.first{
+         budgetAsNumber = overviewModel.budgetCalculator(budget: firstBudget)
+         budgetName = overviewModel.budgetName
+         budgetCurrecny = overviewModel.currency
+         (dailyExpense, totalExpense)  = overviewModel.getNonMonthy(listOfExpenses: expenses)
+         restOfBudget = budgetAsNumber - totalExpense
+         progression = overviewModel.calculateProgression(
+         originalBudget: budgetAsNumber,
+         currentBudget: restOfBudget
+         )
+         }
+         */
+        
         
         .onChange(of: expenses) {
-            if let firstBudget = budgets.first {
-                budgetName = firstBudget.budgetname
-                budgetCurrecny = firstBudget.currencyString
-                budgetAsNumber = overviewModel.budgetCalculator(budget: firstBudget)
-                (dailyExpense, totalExpense)  = overviewModel.getNonMonthy(listOfExpenses: expenses)
-                restOfBudget = budgetAsNumber - totalExpense
-                progression = overviewModel.calculateProgression(
-                    originalBudget: budgetAsNumber,
-                    currentBudget: restOfBudget
-                )
-            }
+            budgetAsNumber = overviewModel.budgetCalculator(budget: budget)
+            print ("What is s" , budgetAsNumber)
+            budgetName = overviewModel.budgetName
+            budgetCurrecny = overviewModel.currency
+            dailyExpense = budget.expensesList
+            (dailyExpense, totalExpense)  = overviewModel.getNonMonthy(listOfExpenses: budget.expensesList)
+            restOfBudget = budgetAsNumber - totalExpense
+            progression = overviewModel.calculateProgression(
+                originalBudget: budgetAsNumber,
+                currentBudget: restOfBudget
+            )
         }
     }
 }
@@ -162,5 +186,5 @@ struct OverView: View {
 
 
 #Preview {
-    OverView()
+    
 }

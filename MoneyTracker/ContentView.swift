@@ -8,6 +8,8 @@
 import SwiftUI
 import SwiftData
 
+let budgetNew = Budget()
+
 struct ContentView: View {
     
     @State private var payment = Expense(name: "New Phone", amount: 12400)
@@ -16,7 +18,10 @@ struct ContentView: View {
     
     var body: some View {
         
-        Testing()
+        
+        if let budget = budgets.last {
+            OverView(budget: budget)
+        }
         
      
     }

@@ -24,7 +24,7 @@ struct BudgetCreator: View {
     @State private var monthlyIncome: Double = 0
     @State private var currency : Currency = .Dollar
     @State var fixedMonthlyExpenses: Double = 0.0
-    @State var totalMonthly : Float = 0.0000
+    @State var totalMonthly : Double = 0.0000
     @State var youCanNavigate : Bool = false
     
     
@@ -41,6 +41,7 @@ struct BudgetCreator: View {
         
         
         let model = DatabaseManager<Budget>(model: modelContext)
+        let budgetModel = OverviewModel()
         
         NavigationStack{
             VStack {
@@ -65,7 +66,7 @@ struct BudgetCreator: View {
                 .cornerRadius(20)
                 
                 
-                NavigationLink(destination: MonthlyExpensesInput()){
+                NavigationLink(destination: MonthlyExpensesInput(newBudget: $newBudget)){
                     VStack {
                         Text("Set fixed monthly expenses")
                         
@@ -98,13 +99,29 @@ struct BudgetCreator: View {
                 }
             
                 .navigationDestination(isPresented: $youCanNavigate) {
-                    OverView()
+                    OverView(budget : newBudget)
                 }
             
             Spacer()
         }.onAppear {
-            totalMonthly = model.total(keyPath: \Expense.categoryRaw , value:Categories.monthly.rawValue)
+            totalMonthly = budgetModel.getTotalMonthly(listOfExpenses: newBudget.expensesList)
+            print("myTest" , newBudget.expensesList.count)
         }
+        .onChange(of: newBudget.expensesList.count){
+            totalMonthly = budgetModel.getTotalMonthly(listOfExpenses: newBudget.expensesList)
+            print("myTest" , newBudget.expensesList.count)
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .navigationBarBackButtonHidden(true)
     }
 }

@@ -39,8 +39,7 @@ class OverviewModel {
     //Functions for the overView screen :
     
     func budgetCalculator(budget : Budget) -> Double {
-        print ("results",budget.monthlyIncome - budget.fixedMonthlyExpenses)
-        return (budget.monthlyIncome - budget.fixedMonthlyExpenses)
+        return (budget.monthlyIncome - getTotalMonthly(listOfExpenses: budget.expensesList))
     }
     
     func calculateProgression(originalBudget: Double, currentBudget: Double) -> Double {
@@ -60,6 +59,16 @@ class OverviewModel {
             }
         }
         return (results, totalCost)
+    }
+    
+    func getTotalMonthly (listOfExpenses : [Expense]) -> Double {
+        var results : Double = 0
+        for expense in listOfExpenses {
+            if expense.category.rawValue == Categories.monthly.rawValue {
+                results += expense.amount
+            }
+        }
+        return results
     }
 }
 

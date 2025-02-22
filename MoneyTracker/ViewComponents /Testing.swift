@@ -12,7 +12,7 @@ struct Testing: View {
     
     var body: some View {
         let model = DatabaseManager<Budget>(model: modelContext)
-        
+        let model2 = DatabaseManager<Expense>(model: modelContext)
         
         VStack {
             Text("Add Budget")
@@ -48,30 +48,41 @@ struct Testing: View {
                     model.addItem(item: newBudget)
                 }
         }
-        
-        VStack {
-            ForEach(budgets) { budget in
-                Text(budget.budgetname)
+        VStack{
+            Text("All exp")
+            ForEach(expense) { expense in
+                Text(expense.name)
             }
             
-            Text("Delete all")
-                .onTapGesture {
-                    for budget in budgets {
-                        model.deleteItem(item: budget)
+            VStack {
+                ForEach(budgets) { budget in
+                    Text(budget.budgetname)
+                }
+                
+                Text("Delete all")
+                    .onTapGesture {
+                        for budget in budgets {
+                            model.deleteItem(item: budget)
+                        }
+                        
+                        for expense in expense {
+                            model2.deleteItem(item: expense)
+                        }
+                    }
+            }
+            .onAppear {
+                
+                for budget in budgets {
+                    print ("This is : \(budget.budgetname)")
+                    for e in budget.expensesList {
+                        print ("\(e.name)")
                     }
                 }
-        }
-        .onAppear {
-            
-            for budget in budgets {
-                for e in budget.expensesList {
-                    print ("\(e.name)")
-                }
             }
-           
         }
     }
 }
+    
 
 #Preview {
     Testing()

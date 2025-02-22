@@ -37,7 +37,7 @@ final class Budget : Identifiable {
         
     }
    
-    func setMonthlyExpenses(_ fixedMonthlyExpenses: Double) {
+    func setMonthlyExpenses(fixedMonthlyExpenses: Double) {
         self.fixedMonthlyExpenses = fixedMonthlyExpenses
     }
 }

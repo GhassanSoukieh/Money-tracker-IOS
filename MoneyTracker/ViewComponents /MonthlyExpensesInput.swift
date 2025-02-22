@@ -12,7 +12,9 @@ import SwiftData
 
 struct MonthlyExpensesInput: View {
     
-    let budget : Budget = Budget()
+    
+    
+    @Binding var newBudget : Budget
     
     @Environment(\.modelContext) private var modelContext
     
@@ -22,13 +24,6 @@ struct MonthlyExpensesInput: View {
     @State var listOfMonthlyExpenses : [Expense] = []
     let font = FontStyle()
     @Query private var expenses: [Expense]
-    
-    //testing
-    
-    
-    
-    
-    
     
     
     var body: some View {
@@ -59,6 +54,7 @@ struct MonthlyExpensesInput: View {
                                 amount: amount,
                                 category: category
                             )
+                            newMonthlyExpense.setBudget(budget: newBudget)
                             model.addItem(item: newMonthlyExpense)
                             name = ""
                             amount = 0
@@ -78,22 +74,22 @@ struct MonthlyExpensesInput: View {
             
         }
         
-        ListOfExpenses(expenses: listOfMonthlyExpenses , budget: budget)
+        ListOfExpenses(expenses: listOfMonthlyExpenses , budget: newBudget)
         
         
             .onAppear{
-                listOfMonthlyExpenses = model.filteredListings(keyPath: \.categoryRaw , value: Categories.monthly.rawValue, listingSize: 0)
+                listOfMonthlyExpenses = newBudget.expensesList
                 
             }
         
             .onChange(of: expenses) {
-                listOfMonthlyExpenses = model.filteredListings(keyPath: \.categoryRaw , value: Categories.monthly.rawValue, listingSize: 0)
+                listOfMonthlyExpenses = newBudget.expensesList
             }
     }
 }
 
 #Preview {
-    MonthlyExpensesInput()
+    // MonthlyExpensesInput()
 }
 
 

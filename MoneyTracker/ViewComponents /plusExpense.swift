@@ -7,6 +7,10 @@ import SwiftData
 
 
 struct plusExpense: View {
+    
+    let budget : Budget
+    
+    
     @Environment(\.modelContext) private var modelContext
     @State private var addingElement = false
     @State private var total : Float = 0
@@ -14,9 +18,10 @@ struct plusExpense: View {
     @Query private var expenses2 : [Expense]
     let font = FontStyle()
     
-    init () {
-        //_model = State(initialValue: InputModel(model: modelContext))
+    init (budget : Budget) {
+        self.budget = budget
     }
+    
     var body: some View {
         let model = DatabaseManager<Expense>(model: modelContext)
         
@@ -41,7 +46,7 @@ struct plusExpense: View {
                             }
                         }
                     VStack{
-                        ExpenseInput(addingElement: $addingElement)
+                        ExpenseInput(budget : budget, addingElement: $addingElement)
                     }
                     .padding()
                     .background()
@@ -66,5 +71,5 @@ struct plusExpense: View {
     
 }
 #Preview {
-    plusExpense()
+    
 }

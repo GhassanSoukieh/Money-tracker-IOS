@@ -11,6 +11,11 @@ import SwiftData
 
 
 struct ExpenseInput: View {
+    
+    var budget : Budget
+    
+    
+    
     @Binding var addingElement: Bool
     @Environment(\.modelContext) private var modelContext
     
@@ -80,6 +85,7 @@ struct ExpenseInput: View {
                         let newExpense = Expense(name: name, amount: amount, category: category)
                         print(newExpense.category.rawValue)
                         newExpense.date = selectedDate
+                        newExpense.setBudget(budget: budget)
                         model.addItem(item: newExpense)
                         
                         name = ""

@@ -8,6 +8,7 @@ import SwiftUI
 
 struct ExtraViews: View {
     let font = FontStyle() // Assuming FontStyle is defined elsewhere
+    let budget : Budget
 
     var body: some View {
         NavigationStack {
@@ -49,7 +50,7 @@ struct ExtraViews: View {
 
                 Spacer()
 
-                NavBar()
+                NavBar(budget: budget)
             }
           .navigationBarBackButtonHidden(true)
           .frame(maxWidth:.infinity, maxHeight:.infinity) // Fill the screen
@@ -60,5 +61,5 @@ struct ExtraViews: View {
 
 
 #Preview {
-    ExtraViews()
+
 }
