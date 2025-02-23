@@ -66,6 +66,6 @@ struct ItemExpenseDisplay: View {
 }
 
 #Preview {
-    let budget = Budget(budgetname: "Winter", monthlyIncome: 2000, currency: .Dollar)
+    let budget = Budget(budgetName: "Winter", monthlyIncome: 2000, currency: .Dollar)
     ItemExpenseDisplay(expense: Expense(name: "Coffee", amount: 5.0) , budget: budget)
 }

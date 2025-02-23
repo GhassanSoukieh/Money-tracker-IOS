@@ -27,7 +27,7 @@ struct ListOfExpenses: View {
 
 #Preview {
     let budget = Budget()
-    budget.budgetname = "Winter Budget"
+    budget.budgetName = "Winter Budget"
     budget.monthlyIncome = 5000
     budget.fixedMonthlyExpenses = 1500
     budget.currencyString = "SEK"

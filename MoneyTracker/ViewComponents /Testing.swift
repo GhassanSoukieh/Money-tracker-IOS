@@ -19,7 +19,7 @@ struct Testing: View {
                 .onTapGesture {
                     
                     let newBudget = Budget(
-                        budgetname: "hi", monthlyIncome: 4000, currency: .Dollar
+                        budgetName: "hi", monthlyIncome: 4000, currency: .Dollar
                     )
                     
                     let newExpense = Expense(
@@ -56,7 +56,7 @@ struct Testing: View {
             
             VStack {
                 ForEach(budgets) { budget in
-                    Text(budget.budgetname)
+                    Text(budget.budgetName)
                 }
                 
                 Text("Delete all")
@@ -73,7 +73,7 @@ struct Testing: View {
             .onAppear {
                 
                 for budget in budgets {
-                    print ("This is : \(budget.budgetname)")
+                    print ("This is : \(budget.budgetName)")
                     for e in budget.expensesList {
                         print ("\(e.name)")
                     }

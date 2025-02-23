@@ -89,7 +89,7 @@ struct MonthlyExpensesInput: View {
 }
 
 #Preview {
-    // MonthlyExpensesInput()
+     // MonthlyExpensesInput()
 }
 
 

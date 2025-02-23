@@ -17,11 +17,12 @@ class OverviewModel {
     var currency : String
     var monthlyExpenses: Double
     var budgetDisplay: Int
+    var todayDate = Date()
     
     init(TargtedBudgt: Budget? = nil) {
         let safeBudget = TargtedBudgt ?? Budget() // Use a default Budget instance if nil
         self.TargtedBudgt = safeBudget
-        self.budgetName = safeBudget.budgetname
+        self.budgetName = safeBudget.budgetName
         self.income = safeBudget.monthlyIncome
         self.monthlyExpenses = safeBudget.fixedMonthlyExpenses
         self.budgetDisplay = Int(safeBudget.monthlyIncome - safeBudget.fixedMonthlyExpenses)
@@ -70,6 +71,24 @@ class OverviewModel {
         }
         return results
     }
-}
+    
+    
+    func getExpensesForCurrentMonth(expenses: [Expense], month: Date) -> [Expense] {
+        let calendar = Calendar.current
+
+        return expenses.filter { expense in
+            let isSameMonth = calendar.isDate(expense.date, equalTo: month, toGranularity: .month)
+            print("Expense Date: \(expense.date), Same Month: \(isSameMonth)")
+            return isSameMonth
+        }
+    }
+
+    
+
+    
+    
+} //--------------------------------------- end of the class ----------------------------------------------------------------
+
+
 
 

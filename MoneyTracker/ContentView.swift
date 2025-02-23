@@ -19,7 +19,7 @@ struct ContentView: View {
     var body: some View {
         
         
-        if let budget = budgets.last {
+        if let budget = budgets.first {
             OverView(budget: budget)
         }
         

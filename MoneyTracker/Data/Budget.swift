@@ -11,7 +11,7 @@ import SwiftData
 @Model
 final class Budget : Identifiable {
     @Attribute(.unique) var id: UUID = UUID()
-    var budgetname:String
+    var budgetName:String
     var monthlyIncome : Double
     var currencyString: String
     var fixedMonthlyExpenses: Double
@@ -22,15 +22,15 @@ final class Budget : Identifiable {
     var expensesList: [Expense] = []
     
     
-    init(budgetname: String, monthlyIncome: Double, currency: Currency) {
-        self.budgetname = budgetname
+    init(budgetName: String, monthlyIncome: Double, currency: Currency) {
+        self.budgetName = budgetName
         self.monthlyIncome = monthlyIncome
         self.currencyString = currency.rawValue
         self.fixedMonthlyExpenses = 0
     }
     
     init() {
-        self.budgetname = ""
+        self.budgetName = ""
         self.monthlyIncome = 0
         self.currencyString = ""
         self.fixedMonthlyExpenses = 0
