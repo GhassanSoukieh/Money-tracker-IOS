@@ -11,7 +11,7 @@ import SwiftData
 
 @Observable
 class DatabaseManager<T: PersistentModel> {
-    private var model : ModelContext
+    private var model : ModelContext?
     private(set) var allItems: [T] = []
     private(set) var fliteredItems: [T] = []
     private(set) var total : Float = 0
@@ -20,24 +20,25 @@ class DatabaseManager<T: PersistentModel> {
         self.model = model
     }
     
-    func fetchAllItems(){
+    func fetchAllItems() {
         let descriptor = FetchDescriptor<T>()
         do {
-            self.allItems = try model.fetch(descriptor)
+            self.allItems = try model?.fetch(descriptor) ?? []
         }catch{
             print ("Couldn't fetch items: \(error)")
         }
     }
     
     func addItem(item: T) {
-        model.insert(item)
-        try? model.save()
+        model?.insert(item)
+        try? model?.save()
+        print (item)
         print ("added correctly")
     }
     
     func deleteItem(item: T) {
-        model.delete(item)
-        try? model.save()
+        model?.delete(item)
+        try? model?.save()
     }
     
     func filteredListings<Value: Equatable>(
