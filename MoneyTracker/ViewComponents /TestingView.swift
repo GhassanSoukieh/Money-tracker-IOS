@@ -1,5 +1,5 @@
 //
-//  Testing.swift
+//  TestingView.swift
 //  MoneyTracker
 //
 //  Created by Ghassan Soukieh on 2025-02-17.
@@ -8,7 +8,7 @@
 import SwiftUI
 import SwiftData
 
-struct Testing: View {
+struct TestingView: View {
     
     @Environment(\.modelContext) private var modelContext
     @State var listOfMonthlyExpenses : [Expense] = []
@@ -22,5 +22,5 @@ struct Testing: View {
 }
 
 #Preview {
-    Testing()
+    TestingView()
 }

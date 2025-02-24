@@ -14,7 +14,8 @@ struct ContentView: View {
     let dataHandlar = DataHandlar()
     var body: some View {
         VStack {
-            BudgetCreator()
+            //BudgetCreator()
+            AllExpenses()
         }
         .onAppear{
             DataHandlar.initialize(modelContext: modelContext)

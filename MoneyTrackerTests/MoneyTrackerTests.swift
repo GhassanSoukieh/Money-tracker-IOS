@@ -6,13 +6,13 @@
 //
 
 import Testing
-//import SwiftData
-//@testable import MoneyTracker
+import SwiftData
+@testable import MoneyTracker
 
 struct MoneyTrackerTests {
 
     
-    /*let dummyExpenses: [Expense] = [
+    let dummyExpenses: [Expense] = [
         Expense(name: "Lunch at Restaurant", amount: 45.00, category: .food),
         Expense(name: "Bus Ticket", amount: 3.50, category: .transport),
         Expense(name: "Movie Night", amount: 12.99, category: .entertainment),
@@ -24,22 +24,19 @@ struct MoneyTrackerTests {
         Expense(name: "Winter Coat", amount: 150.00, category: .clothing),
         Expense(name: "Phone Bill", amount: 40.00, category: .monthly),
         Expense(name: "Random Gift", amount: 25.00, category: .other)
-    ]*/
-    @Test("Testing")
-    func test () async throws{
-    }
-    /*
+    ]
+    
     @Test("Testing inserting expensses, deleting expensses")
     func example() async throws {
-        /*let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: Expense.self, configurations: config)
         let dataBaseManager = await DatabaseManager<Expense>(model: container.mainContext)
         dummyExpenses.forEach{expense in
             dataBaseManager.addItem(item: expense)
         }
-        #expect(dataBaseManager.allItems.count == 10)*/
+        dataBaseManager.fetchAllItems()
+        #expect(dataBaseManager.allItems.count == 11)
     }
-     */
 }
 
  
