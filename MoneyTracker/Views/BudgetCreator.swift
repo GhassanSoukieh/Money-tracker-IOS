@@ -107,7 +107,7 @@ struct BudgetCreator: View {
             
             
             if showError {
-                Text("⚠️ Budget Name and Monthly Income are required!")
+                Text("Budget Name and Monthly Income are required!")
                     .foregroundColor(.red)
                     .padding(.top, 10)
             }

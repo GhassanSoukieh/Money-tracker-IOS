@@ -10,34 +10,50 @@ import Foundation
 
 @Observable
 class OverviewModel {
-    
-    var TargtedBudgt = Budget()
+    var targtedBudgt = Budget()
     var budgetName: String
-    var income: Double
     var currency : String
-    var monthlyExpenses: Double
+    var monthlyExpensesTotal: Double
     var budgetDisplay: Int
-    var todayDate = Date()
-    
-    init(TargtedBudgt: Budget? = nil) {
-        let safeBudget = TargtedBudgt ?? Budget() // Use a default Budget instance if nil
-        self.TargtedBudgt = safeBudget
-        self.budgetName = safeBudget.budgetName
-        self.income = safeBudget.monthlyIncome
-        self.monthlyExpenses = safeBudget.fixedMonthlyExpenses
-        self.budgetDisplay = Int(safeBudget.monthlyIncome - safeBudget.fixedMonthlyExpenses)
-        self.currency = safeBudget.currencyString
+    var currentMonth = Date(){
+        didSet{
+            print("I am changing")
+            setBudgetToTheModel(budget: self.targtedBudgt)
+        }
+    }
+
+    var listOfTheMonth : [Expense]
+    var progression: Double = 0.0
+    var currentMonthAsString: String {
+        currentMonth.formatted(.dateTime.month())
+    }
+    var restOfBudget: Double {
+        Double(budgetDisplay - Int(monthlyExpensesTotal))
     }
     
-    init () {
+    init() {
+        self.targtedBudgt = Budget()
         self.budgetName = ""
-        self.income = 0
-        self.monthlyExpenses = 0
-        self.budgetDisplay = 0
         self.currency = ""
+        self.monthlyExpensesTotal = 0.0
+        self.budgetDisplay = 0
+        self.currentMonth = Date()
+        self.listOfTheMonth = []
+        self.progression = 0.0
     }
     
     //Functions for the overView screen :
+    
+    
+    func setBudgetToTheModel (budget : Budget) {
+        self.targtedBudgt = budget
+        self.budgetName = budget.budgetName
+        self.currency = budget.currencyString
+        (self.listOfTheMonth , self.monthlyExpensesTotal) = getExpensesForCurrentMonth(expenses: targtedBudgt.expensesList , month: currentMonth)
+        budgetDisplay = Int(targtedBudgt.monthlyIncome - monthlyExpensesTotal)
+        self.progression = calculateProgression(originalBudget: Double(budgetDisplay), currentBudget: restOfBudget)
+    }
+    
     
     func budgetCalculator(budget : Budget) -> Double {
         return (budget.monthlyIncome - getTotalMonthly(listOfExpenses: budget.expensesList))
@@ -73,18 +89,31 @@ class OverviewModel {
     }
     
     
-    func getExpensesForCurrentMonth(expenses: [Expense], month: Date) -> [Expense] {
+    func getExpensesForCurrentMonth(expenses: [Expense], month: Date) -> ([Expense], Double) {
         let calendar = Calendar.current
-
-        return expenses.filter { expense in
-            let isSameMonth = calendar.isDate(expense.date, equalTo: month, toGranularity: .month)
-            print("Expense Date: \(expense.date), Same Month: \(isSameMonth)")
-            return isSameMonth
+        
+        let filteredExpenses = expenses.filter { expense in
+            calendar.isDate(expense.date, equalTo: month, toGranularity: .month)
         }
+        
+        let total = filteredExpenses.reduce(0) { $0 + $1.amount }
+        
+        return (filteredExpenses, total)
     }
-
     
-
+    func changeToNextMonth(){
+        self.currentMonth = Calendar.current.date(byAdding: .month, value: 1, to: self.currentMonth)!
+    }
+    
+    func changeToPreviousMonth(){
+        self.currentMonth = Calendar.current.date(byAdding: .month, value: -1, to: self.currentMonth)!
+    }
+    
+    
+    
+    
+    
+    
     
     
 } //--------------------------------------- end of the class ----------------------------------------------------------------
