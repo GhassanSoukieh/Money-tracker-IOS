@@ -9,38 +9,39 @@ import Foundation
 import SwiftData
 
 @Model
-final class Budget{
+
+final class Budget : Identifiable {
     @Attribute(.unique) var id: UUID = UUID()
-    var budgetname:String
+    var budgetName:String
     var monthlyIncome : Double
     var currencyString: String
     var fixedMonthlyExpenses: Double
-    var expensesOfBudget : [Expense] = []
     
-    init(budgetname: String, monthlyIncome: Double, currency: Currency) {
-        self.budgetname = budgetname
+
+    
+ 
+    @Relationship(deleteRule: .cascade)
+    var expensesList: [Expense] = []
+    
+    
+    init(budgetName: String, monthlyIncome: Double, currency: Currency) {
+        self.budgetName = budgetName
         self.monthlyIncome = monthlyIncome
         self.currencyString = currency.rawValue
         self.fixedMonthlyExpenses = 0
     }
     
     init() {
-        self.budgetname = ""
+        self.budgetName = ""
         self.monthlyIncome = 0
         self.currencyString = ""
         self.fixedMonthlyExpenses = 0
-        self.expensesOfBudget = []
+        
     }
    
-    func setMonthlyExpenses(_ fixedMonthlyExpenses: Double) {
+    func setMonthlyExpenses(fixedMonthlyExpenses: Double) {
         self.fixedMonthlyExpenses = fixedMonthlyExpenses
     }
-    
-    func setExpenses(_ expenses: [Expense]) {
-        self.expensesOfBudget = expenses
-    }
-    
-    
 }
 
 enum Currency : String , CaseIterable, Codable {

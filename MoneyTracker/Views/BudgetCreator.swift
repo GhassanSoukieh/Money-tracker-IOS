@@ -16,7 +16,8 @@ struct BudgetCreator: View {
     
     //Database setup: -----------------------------
     @Environment(\.modelContext) private var modelContext
-    @Query private var budget: [Budget]
+    @Query private var budgets: [Budget]
+    @Query private var expenses: [Expense]
     //---------------------------------------------
     //TextField components:
     @State var newBudget = Budget()
@@ -24,13 +25,14 @@ struct BudgetCreator: View {
     @State private var monthlyIncome: Double = 0
     @State private var currency : Currency = .Dollar
     @State var fixedMonthlyExpenses: Double = 0.0
-    @Query private var expenses : [Expense]
-    @State var totalMonthly : Float = 0.0000
+    @State var totalMonthly : Double = 0.0000
+    @State var youCanNavigate : Bool = false
+    @State var showError : Bool = false
     
-
-
     
-
+    
+    
+    
     
     
     //---------------------------------------------
@@ -41,6 +43,7 @@ struct BudgetCreator: View {
         
         
         let model = DatabaseManager<Budget>(model: modelContext)
+        let budgetModel = OverviewModel()
         
         NavigationStack{
             VStack {
@@ -65,7 +68,7 @@ struct BudgetCreator: View {
                 .cornerRadius(20)
                 
                 
-                NavigationLink(destination: MonthlyExpensesInput(budgetPassedFromBudgetCreator : newBudget)){
+                NavigationLink(destination: MonthlyExpensesInput(newBudget: $newBudget)){
                     VStack {
                         Text("Set fixed monthly expenses")
                         
@@ -80,29 +83,61 @@ struct BudgetCreator: View {
                 }
             }
             
-            NavigationLink(destination: OverView()){
             Text("Create")
                 .padding(.horizontal , 30)
                 .padding(.vertical , 10)
                 .background(Color.blue)
                 .foregroundColor(.white)
                 .cornerRadius(10)
-            }
                 .onTapGesture {
-             
-                    newBudget.budgetname = budgetName
-                    newBudget.monthlyIncome = monthlyIncome
-                    newBudget.fixedMonthlyExpenses = Double(totalMonthly)
-                    newBudget.currencyString = currency.rawValue
-                    model.addItem(item: newBudget)
-                    
-                    
-                    
+                    if (budgetName.isEmpty || monthlyIncome.isZero){
+                        showError = true
+                    }
+                    else {
+                        newBudget.budgetName = budgetName
+                        newBudget.monthlyIncome = monthlyIncome
+                        newBudget.fixedMonthlyExpenses = Double(totalMonthly)
+                        newBudget.currencyString = currency.rawValue
+                        print ("test" , newBudget.fixedMonthlyExpenses)
+                        print ("test" , newBudget.monthlyIncome)
+                        model.addItem(item: newBudget)
+                        youCanNavigate = true
+                    }
                 }
+            
+            
+            if showError {
+                Text("Budget Name and Monthly Income are required!")
+                    .foregroundColor(.red)
+                    .padding(.top, 10)
+            }
+            
+            
+            
             Spacer()
+            
+                .navigationDestination(isPresented: $youCanNavigate) {
+                    OverView(budget : newBudget)
+                }
         }.onAppear {
-            totalMonthly = model.total
+            totalMonthly = budgetModel.getTotalMonthly(listOfExpenses: newBudget.expensesList)
+            print("myTest" , newBudget.expensesList.count)
         }
+        .onChange(of: expenses){
+            totalMonthly = budgetModel.getTotalMonthly(listOfExpenses: newBudget.expensesList)
+            print("myTest" , newBudget.expensesList.count)
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .navigationBarBackButtonHidden(true)
     }
 }

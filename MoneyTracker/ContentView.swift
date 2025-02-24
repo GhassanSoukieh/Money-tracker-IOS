@@ -8,14 +8,20 @@
 import SwiftUI
 import SwiftData
 
+let budgetNew = Budget()
+
 struct ContentView: View {
     @Environment(\.modelContext) var modelContext
     @Query private var expenses: [Expense]
+
+    @Query private var budgets: [Budget]
     let dataHandlar = DataHandlar()
     var body: some View {
+        
         VStack {
-            //BudgetCreator()
-            AllExpenses()
+            if let budget = budgets.first {
+            OverView(budget: budget)
+            }
         }
         .onAppear{
             DataHandlar.initialize(modelContext: modelContext)
