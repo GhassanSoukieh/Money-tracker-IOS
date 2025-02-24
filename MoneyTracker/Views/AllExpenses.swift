@@ -66,10 +66,6 @@ struct AllExpenses: View {
             
             Spacer()
         }
-        /*
-        Spacer()
-            .frame(height: 75)
-         */
         ZStack {
             ForEach(Array(viewModel.chartInfo.dropFirst().enumerated()), id: \.offset) { (index,chart) in
                 let color = Colors.allCases[index%(Colors.allCases.count-1)]
@@ -80,7 +76,7 @@ struct AllExpenses: View {
                 viewModel.chartHandlar()
             }
             
- 
+            
         }
         .frame(width: 150)
         ListOfExpenses(expenses: viewModel.expenses)
@@ -96,15 +92,30 @@ struct AllExpenses: View {
 }
 
 #Preview {
-    /*
-    let config = ModelConfiguration(isStoredInMemoryOnly: true)
-    let container = try? ModelContainer(for: Expense.self, configurations: config)
-    let modelContext = container!.mainContext
-    DataHandlar.initialize(modelContext: modelContext)
-    let dataBaseManager = DatabaseManager<Expense>(model: container!.mainContext)
-    let dummyData = Expense(name: "Lunch at Restaurant", amount: 45.00, category: .food)
+    var sharedModelContainer: ModelContainer = {
+        let schema = Schema([
+            Expense.self,
+        ])
+        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+        
+        do {
+            let modelContainer = try ModelContainer(for: schema, configurations: [modelConfiguration])
+            
+            DataHandlar.initialize(modelContext: modelContainer.mainContext)
+            
+            let dataBaseManager = DatabaseManager<Expense>(model: modelContainer.mainContext)
+            let dummyData = Expense(name: "Lunch at Restaurant", amount: 45.00, category: .food)
+            dataBaseManager.addItem(item: dummyData)
+            
+            return modelContainer
+        } catch {
+            fatalError("Could not create ModelContainer: \(error)")
+        }
+    }()
+    
+    
     //DatabaseManager.addItem()
     AllExpenses()
-        .modelContainer(container!)
-     */
+        .modelContainer(sharedModelContainer)
+    
 }
