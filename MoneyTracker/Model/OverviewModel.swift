@@ -12,12 +12,11 @@ import Foundation
 class OverviewModel {
     var targtedBudgt = Budget()
     var budgetName: String
-    var currency : String
+    var currency : String							
     var monthlyExpensesTotal: Double
     var budgetDisplay: Int
     var currentMonth = Date(){
         didSet{
-            print("I am changing")
             setBudgetToTheModel(budget: self.targtedBudgt)
         }
     }
@@ -50,7 +49,7 @@ class OverviewModel {
         self.budgetName = budget.budgetName
         self.currency = budget.currencyString
         (self.listOfTheMonth , self.monthlyExpensesTotal) = getExpensesForCurrentMonth(expenses: targtedBudgt.expensesList , month: currentMonth)
-        budgetDisplay = Int(targtedBudgt.monthlyIncome - monthlyExpensesTotal)
+        budgetDisplay = Int(targtedBudgt.monthlyIncome)
         self.progression = calculateProgression(originalBudget: Double(budgetDisplay), currentBudget: restOfBudget)
     }
     

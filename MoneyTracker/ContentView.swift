@@ -19,9 +19,13 @@ struct ContentView: View {
     var body: some View {
         
         VStack {
+            
             if let budget = budgets.first {
-            OverView(budget: budget)
+                OverView(budget: budget)
+                
             }
+             
+              
         }
         .onAppear{
             DataHandlar.initialize(modelContext: modelContext)

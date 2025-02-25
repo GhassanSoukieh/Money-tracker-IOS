@@ -79,15 +79,13 @@ struct AllExpenses: View {
             
         }
         .frame(width: 150)
+        /*
         ListOfExpenses(expenses: viewModel.expenses)
             .onAppear{
                 viewModel.fetchExpenses()
                 viewModel.chartHandlar()
             }
-        
-        
-        
-        
+         */
     }
 }
 

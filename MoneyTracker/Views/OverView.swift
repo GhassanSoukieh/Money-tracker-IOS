@@ -13,12 +13,12 @@ var budgetSample = Budget(budgetName: "Sample", monthlyIncome: 2000, currency: .
 
 struct OverView: View {
     
-    @State var budget : Budget
+    @State var selectedBudget : Budget
     @State var overviewModel = OverviewModel()
     
     
     init (budget : Budget){
-        self.budget = budget
+        self.selectedBudget = budget
         overviewModel.setBudgetToTheModel(budget: budget)
     }
     
@@ -30,7 +30,6 @@ struct OverView: View {
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
     @Query private var budgets : [Budget]
     //---------------------------------------------------------
-
     //----------------------- Graphical interface -----------------
     
     var body: some View {
@@ -50,9 +49,31 @@ struct OverView: View {
             
             Spacer()
                 .frame(height: 30)
-            Text ("\(overviewModel.budgetName)")
-                .font(.system(size: 20))
             
+            HStack{
+                Text ("\(overviewModel.budgetName)")
+                    .font(.system(size: 20))
+                
+                Menu {
+                    
+                    
+                    ForEach(budgets, id: \.self) { budget in
+                        NavigationLink(destination: OverView(budget: budget)) {
+                            Text(budget.budgetName)
+                        }
+                    }
+                    
+                    
+                    NavigationLink(destination: BudgetCreator()){
+                        Image (systemName: "plus")
+                        Spacer()
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                    
+                        .font(.system(size: 20))
+                }
+            }
             
             Text("\(overviewModel.currentMonthAsString)")
                 .foregroundColor(.gray)
@@ -123,19 +144,21 @@ struct OverView: View {
             
             //here we need some logic:
             VStack {
-                plusExpense(budget: budget).zIndex(2) // Now this should work correctly
-                ListOfExpenses(expenses: overviewModel.listOfTheMonth, budget: budget).zIndex(1)
+                plusExpense(budget: selectedBudget).zIndex(2) // Now this should work correctly
+                ListOfExpenses(expenses: overviewModel.listOfTheMonth, budget: selectedBudget).zIndex(1)
             }
             
-            NavBar(budget : budget)
+            NavBar(budget : selectedBudget)
             
-        } /// ************** This section sucks *******************************************************************
-        .onChange(of : expenses ){
-            overviewModel.setBudgetToTheModel(budget: budget)
+            
+            
+                .onChange(of : expenses ){
+                    overviewModel.setBudgetToTheModel(budget: selectedBudget)
+                    
+                }
         }
     }
 }
-
 
 #Preview {
     

@@ -61,5 +61,11 @@ struct ExtraViews: View {
 
 
 #Preview {
-
+    let budgetSample = Budget (
+        budgetName : "sample",
+        monthlyIncome : 10000,
+        currency : Currency.Dollar
+    )
+    
+    ExtraViews(budget: budgetSample)
 }
