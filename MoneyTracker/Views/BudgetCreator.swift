@@ -20,31 +20,22 @@ struct BudgetCreator: View {
     @Query private var expenses: [Expense]
     //---------------------------------------------
     //TextField components:
-    @State var newBudget = Budget()
-    @State private var budgetName: String = ""
-    @State private var monthlyIncome: Double = 0
-    @State private var currency : Currency = .Dollar
-    @State var fixedMonthlyExpenses: Double = 0.0
-    @State var totalMonthly : Double = 0.0000
     @State var youCanNavigate : Bool = false
     @State var showError : Bool = false
-    
-    
-    
-    
-    
-    
-    
+    @State var viewModel: BudgetCreatorViewModel
+    @State var currency: Currency = .Dollar
     //---------------------------------------------
     
     let font = FontStyle()
     
+    init(budget: Budget){
+        viewModel = BudgetCreatorViewModel(budget: budget)
+    }
+    init () {
+        viewModel = BudgetCreatorViewModel()
+    }
+    
     var body: some View {
-        
-        
-        let model = DatabaseManager<Budget>(model: modelContext)
-        let budgetModel = OverviewModel()
-        
         NavigationStack{
             VStack {
                 Text("Budget")
@@ -52,11 +43,20 @@ struct BudgetCreator: View {
                 Text("Creator")
                     .font(Font.custom(font.fontStyle, size: 42))
                 
-                InputTemplate(title: "Budget Name", value: $budgetName)
-                InputTemplate(title: "Monthly Income", value: $monthlyIncome)
+                InputTemplate(title: "Budget Name", value: Binding(
+                    get: {viewModel.budgetName},
+                    set: {viewModel.budgetName = $0}
+                ))
+                InputTemplate(title: "Monthly Income", value: Binding(
+                    get: {viewModel.monthlyIncome},
+                    set: {viewModel.monthlyIncome = $0}
+                ))
                 
                 
-                Picker("Currency", selection: $currency) {
+                Picker("Currency", selection: Binding(
+                    get: {viewModel.currency},
+                    set: {viewModel.currency = $0}
+                )) {
                     Text("Dollar").tag(Currency.Dollar)
                     Text("Euro").tag(Currency.Euro)
                     Text("Pound").tag(Currency.Pound)
@@ -68,17 +68,20 @@ struct BudgetCreator: View {
                 .cornerRadius(20)
                 
                 
-                NavigationLink(destination: MonthlyExpensesInput(newBudget: $newBudget)){
+                NavigationLink(destination: MonthlyExpensesInput(newBudget: Binding(
+                    get: {viewModel.newBudget},
+                    set: {viewModel.newBudget = $0}))){
                     VStack {
                         Text("Set fixed monthly expenses")
                         
-                        Text("Total \(Int(totalMonthly)) \(currency.rawValue)")
+                        Text("Total \(Int(viewModel.totalMonthly)) \(viewModel.currency.rawValue)")
                             .foregroundColor(.black)
                         
                     }
                     .padding()
                     .frame(width: UIScreen.main.bounds.width * 0.9)
-                    .background(Color.gray.opacity(0.2))   .cornerRadius(20)
+                    .background(Color.gray.opacity(0.2))
+                    .cornerRadius(20)
                     
                 }
             }
@@ -90,17 +93,17 @@ struct BudgetCreator: View {
                 .foregroundColor(.white)
                 .cornerRadius(10)
                 .onTapGesture {
-                    if (budgetName.isEmpty || monthlyIncome.isZero){
+                    if (viewModel.budgetName.isEmpty || viewModel.monthlyIncome.isZero){
                         showError = true
                     }
-                    else {
+                    else {/*
                         newBudget.budgetName = budgetName
                         newBudget.monthlyIncome = monthlyIncome
                         newBudget.fixedMonthlyExpenses = Double(totalMonthly)
                         newBudget.currencyString = currency.rawValue
-                        print ("test" , newBudget.fixedMonthlyExpenses)
-                        print ("test" , newBudget.monthlyIncome)
-                        model.addItem(item: newBudget)
+                           */
+                        viewModel.setBudget()
+                        DataHandlar.budgetHandlar.addItem(item: viewModel.newBudget)
                         youCanNavigate = true
                     }
                 }
@@ -117,27 +120,14 @@ struct BudgetCreator: View {
             Spacer()
             
                 .navigationDestination(isPresented: $youCanNavigate) {
-                    OverView(budget : newBudget)
+                    OverView(budget : CurrentBudget.currentBudget!)
                 }
         }.onAppear {
-            totalMonthly = budgetModel.getTotalMonthly(listOfExpenses: newBudget.expensesList)
-            print("myTest" , newBudget.expensesList.count)
+            viewModel.calculateTotal()
         }
         .onChange(of: expenses){
-            totalMonthly = budgetModel.getTotalMonthly(listOfExpenses: newBudget.expensesList)
-            print("myTest" , newBudget.expensesList.count)
+            viewModel.calculateTotal()
         }
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
         .navigationBarBackButtonHidden(true)
     }
 }

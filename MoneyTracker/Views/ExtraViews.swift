@@ -20,24 +20,24 @@ struct ExtraViews: View {
 
                 List {
                     
-                    
+                    /*
                     NavigationLink(destination: Text("Budgets List")) {
                         Label("Budgets List", systemImage: "list.bullet.rectangle.fill")
                     }
                     .padding(.vertical, 20)
-
+*/
                     NavigationLink(destination: Text("Currency Exchange")) {
                         Label("Currency Exchange", systemImage: "dollarsign.circle.fill")
                         
                     }
                     .padding(.vertical, 20)
 
-                    NavigationLink(destination: Text("Expenses Details")) {
+                    NavigationLink(destination: AllExpenses()) {
                         Label("Expenses Details", systemImage: "ellipsis.circle.fill")
                     }
                     .padding(.vertical, 20)
                     
-                    NavigationLink(destination: Text("Edit monthy expenses")) {
+                    NavigationLink(destination: BudgetList()) {
                         Label("Edit monthy expenses", systemImage: "pencil.circle")
                     }
                     .padding(.vertical, 20)

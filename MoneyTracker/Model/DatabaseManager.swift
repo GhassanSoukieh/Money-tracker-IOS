@@ -62,9 +62,13 @@ class DatabaseManager<T: PersistentModel> {
     }
     
     func filterExpenseByDate(expenses: [Expense], startDate: Date, endDate: Date) -> [Expense]{
-        let filteredItems = expenses.filter{startDate<$0.date && $0.date < endDate}
-        return filteredItems
+        return expenses.filter{startDate<$0.date && $0.date < endDate}
     }
+    
+    func filterExpenseByCategory(expenses: [Expense], category : Categories) -> [Expense]{
+        return expenses.filter{$0.category == category || category == .all}
+    }
+    
     /*
      func total<Value: Equatable>(
      keyPath: KeyPath<Expense, Value>,

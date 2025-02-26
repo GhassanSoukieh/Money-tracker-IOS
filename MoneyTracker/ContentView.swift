@@ -13,7 +13,6 @@ let budgetNew = Budget()
 struct ContentView: View {
     @Environment(\.modelContext) var modelContext
     @Query private var expenses: [Expense]
-
     @Query private var budgets: [Budget]
     let dataHandlar = DataHandlar()
     var body: some View {
@@ -25,9 +24,11 @@ struct ContentView: View {
                 
             }
              
+            //AllExpenses()
               
         }
         .onAppear{
+            
             DataHandlar.initialize(modelContext: modelContext)
             dataHandlar.setCurrentBudget()
         }

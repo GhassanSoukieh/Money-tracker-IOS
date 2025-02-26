@@ -21,7 +21,6 @@ import SwiftData
 struct AllExpenses: View {
     
     @State var viewModel = AllExpenseViewModel()
-    //@State var progress: Float = 0.4
     
     var body: some View {
         Spacer()
@@ -79,13 +78,16 @@ struct AllExpenses: View {
             
         }
         .frame(width: 150)
-        /*
-        ListOfExpenses(expenses: viewModel.expenses)
+        
+        ListOfExpenses(expenses: viewModel.expenses, budget: CurrentBudget.currentBudget ?? Budget())
             .onAppear{
                 viewModel.fetchExpenses()
                 viewModel.chartHandlar()
             }
-         */
+        
+        NavBar(budget: CurrentBudget.currentBudget!)
+            .navigationBarBackButtonHidden(true)
+         
     }
 }
 

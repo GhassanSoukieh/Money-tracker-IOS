@@ -22,21 +22,25 @@ class AllExpenseViewModel {
             fetchExpenses()
         }
     }
-    var expenses: [Expense] = []
-    var chartInfo: [ChartInfo] = [ChartInfo(category: .all, count: 0, propotion: 1, rotation: 0, indexer: 0)]
+    var expenses: [Expense] = [] {
+        didSet {
+            chartHandlar()
+        }
+    }
+    var chartInfo: [ChartInfo] = []
     @ObservationIgnored var chartRotation: CGFloat = 0
     
     func fetchExpenses (){
-        DataHandlar.expenseHandlar.fetchAllItems()
-        let filteredByCategory = DataHandlar.expenseHandlar.filteredListings(keyPath: \Expense.categoryRaw, value: self.category.rawValue, listingSize: 0)
+        let currentExpenses = CurrentBudget.currentBudget?.expensesList
+        let filteredByCategory = DataHandlar.expenseHandlar.filterExpenseByCategory(expenses: currentExpenses!, category: self.category)
         let range = timeFilter.dateRange()
-        let filteredItems = DataHandlar.expenseHandlar.filterExpenseByDate(expenses: filteredByCategory, startDate: range.start, endDate: range.end)
-        self.expenses = filteredItems
-        print(self.expenses)
+        let filteredByTime = DataHandlar.expenseHandlar.filterExpenseByDate(expenses: filteredByCategory, startDate: range.start, endDate: range.end)
+        self.expenses = filteredByTime
     }
     
     func chartHandlar(){
-        
+        chartInfo.removeAll()
+        chartInfo.append(ChartInfo(category: .all, count: 0, propotion: 1, rotation: 0, indexer: 0))
         expenses.enumerated().forEach{(index, expense) in
             chartInfo[0].count += 1
             if let index = chartInfo.firstIndex(where: {$0.category == expense.category}) {

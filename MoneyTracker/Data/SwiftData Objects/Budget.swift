@@ -17,9 +17,9 @@ final class Budget : Identifiable {
     var currencyString: String
     var fixedMonthlyExpenses: Double
     
-
     
- 
+    
+    
     @Relationship(deleteRule: .cascade)
     var expensesList: [Expense] = []
     
@@ -38,7 +38,7 @@ final class Budget : Identifiable {
         self.fixedMonthlyExpenses = 0
         
     }
-   
+    
     func setMonthlyExpenses(fixedMonthlyExpenses: Double) {
         self.fixedMonthlyExpenses = fixedMonthlyExpenses
     }
@@ -49,4 +49,8 @@ enum Currency : String , CaseIterable, Codable {
     case Euro = "€"
     case Pound = "£"
     case SwedishKrona = "kr"
+    
+    static func from(string: String) -> Currency? {
+        return Currency.allCases.first { $0.rawValue == string }
+    }
 }

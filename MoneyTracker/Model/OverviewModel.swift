@@ -20,7 +20,7 @@ class OverviewModel {
             setBudgetToTheModel(budget: self.targtedBudgt)
         }
     }
-
+    
     var listOfTheMonth : [Expense]
     var progression: Double = 0.0
     var currentMonthAsString: String {
@@ -77,6 +77,7 @@ class OverviewModel {
         return (results, totalCost)
     }
     
+
     func getTotalMonthly (listOfExpenses : [Expense]) -> Double {
         var results : Double = 0
         for expense in listOfExpenses {
@@ -87,7 +88,7 @@ class OverviewModel {
         return results
     }
     
-    
+
     func getExpensesForCurrentMonth(expenses: [Expense], month: Date) -> ([Expense], Double) {
         let calendar = Calendar.current
         

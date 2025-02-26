@@ -7,8 +7,9 @@
 
 import Foundation
 import SwiftData
+import SwiftUI
 
-
+@Observable
 class CurrentBudget{
     static var currentBudget : Budget?
     
@@ -16,3 +17,4 @@ class CurrentBudget{
         self.currentBudget = budget
     }
 }
+

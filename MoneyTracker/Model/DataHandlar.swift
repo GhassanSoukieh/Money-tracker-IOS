@@ -22,7 +22,9 @@ class DataHandlar {
     
     func setCurrentBudget (){
         DataHandlar.budgetHandlar.fetchAllItems()
-        CurrentBudget.currentBudget = DataHandlar.budgetHandlar.allItems.last
+        CurrentBudget.configure(budget: DataHandlar.budgetHandlar.allItems.first ?? Budget())
+        print("Debug: \(#file):\(#line) This is the current budget" ,CurrentBudget.currentBudget?.budgetName)
+        
     }
     
    

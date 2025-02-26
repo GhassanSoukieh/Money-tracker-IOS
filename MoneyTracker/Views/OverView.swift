@@ -51,25 +51,34 @@ struct OverView: View {
                 .frame(height: 30)
             
             HStack{
+                /*
                 Text ("\(overviewModel.budgetName)")
                     .font(.system(size: 20))
-                
+                */
                 Menu {
-                    
-                    
                     ForEach(budgets, id: \.self) { budget in
-                        NavigationLink(destination: OverView(budget: budget)) {
-                            Text(budget.budgetName)
+                        Button(budget.budgetName) {
+                            CurrentBudget.configure(budget: budget)
+                            overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
                         }
+                        .padding()
                     }
                     
                     
                     NavigationLink(destination: BudgetCreator()){
-                        Image (systemName: "plus")
-                        Spacer()
+                        HStack(alignment: .center){
+                            Image (systemName: "plus")
+                            Spacer()
+                            Text("Create a new budget:")
+                                .foregroundStyle(.blue)
+                                
+                        }
+                        
+                        
+                        //Spacer()
                     }
                 } label: {
-                    Image(systemName: "ellipsis.circle")
+                    Text(overviewModel.budgetName)
                     
                         .font(.system(size: 20))
                 }
@@ -149,9 +158,6 @@ struct OverView: View {
             }
             
             NavBar(budget : selectedBudget)
-            
-            
-            
                 .onChange(of : expenses ){
                     overviewModel.setBudgetToTheModel(budget: selectedBudget)
                     
