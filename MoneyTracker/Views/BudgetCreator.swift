@@ -47,6 +47,7 @@ struct BudgetCreator: View {
                     get: {viewModel.budgetName},
                     set: {viewModel.budgetName = $0}
                 ))
+                
                 InputTemplate(title: "Monthly Income", value: Binding(
                     get: {viewModel.monthlyIncome},
                     set: {viewModel.monthlyIncome = $0}
@@ -96,14 +97,15 @@ struct BudgetCreator: View {
                     if (viewModel.budgetName.isEmpty || viewModel.monthlyIncome.isZero){
                         showError = true
                     }
-                    else {/*
-                        newBudget.budgetName = budgetName
-                        newBudget.monthlyIncome = monthlyIncome
-                        newBudget.fixedMonthlyExpenses = Double(totalMonthly)
-                        newBudget.currencyString = currency.rawValue
-                           */
+                    else {
                         viewModel.setBudget()
+                        for expense in viewModel.newBudget.expensesList {
+                            expense.setBudget(budget: viewModel.newBudget)
+                            DataHandlar.expenseHandlar.addItem(item: expense)
+                        }
+
                         DataHandlar.budgetHandlar.addItem(item: viewModel.newBudget)
+                        CurrentBudget.currentBudget = viewModel.newBudget
                         youCanNavigate = true
                     }
                 }
@@ -122,10 +124,11 @@ struct BudgetCreator: View {
                 .navigationDestination(isPresented: $youCanNavigate) {
                     OverView(budget : CurrentBudget.currentBudget!)
                 }
+            
         }.onAppear {
             viewModel.calculateTotal()
         }
-        .onChange(of: expenses){
+        .onChange(of: viewModel.newBudget.expensesList){
             viewModel.calculateTotal()
         }
         .navigationBarBackButtonHidden(true)

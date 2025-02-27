@@ -13,13 +13,13 @@ var budgetSample = Budget(budgetName: "Sample", monthlyIncome: 2000, currency: .
 
 struct OverView: View {
     
-    @State var selectedBudget : Budget
+    
     @State var overviewModel = OverviewModel()
     
     
     init (budget : Budget){
-        self.selectedBudget = budget
-        overviewModel.setBudgetToTheModel(budget: budget)
+        CurrentBudget.currentBudget = budget
+        overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
     }
     
     
@@ -43,7 +43,7 @@ struct OverView: View {
         //The graphic starts here  :
         
         NavigationStack {
-            Text("Overview") //Hi
+            Text("Overview")
                 .font(.system(size: 40))
                 .navigationBarBackButtonHidden(true)
             
@@ -51,35 +51,29 @@ struct OverView: View {
                 .frame(height: 30)
             
             HStack{
-                /*
-                Text ("\(overviewModel.budgetName)")
-                    .font(.system(size: 20))
-                */
                 Menu {
                     ForEach(budgets, id: \.self) { budget in
+                        
+                        
                         Button(budget.budgetName) {
                             CurrentBudget.configure(budget: budget)
                             overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
                         }
+                        
                         .padding()
                     }
                     
                     
                     NavigationLink(destination: BudgetCreator()){
                         HStack(alignment: .center){
+                            Spacer()
                             Image (systemName: "plus")
                             Spacer()
-                            Text("Create a new budget:")
                                 .foregroundStyle(.blue)
-                                
                         }
-                        
-                        
-                        //Spacer()
                     }
                 } label: {
                     Text(overviewModel.budgetName)
-                    
                         .font(.system(size: 20))
                 }
             }
@@ -153,14 +147,14 @@ struct OverView: View {
             
             //here we need some logic:
             VStack {
-                plusExpense(budget: selectedBudget).zIndex(2) // Now this should work correctly
-                ListOfExpenses(expenses: overviewModel.listOfTheMonth, budget: selectedBudget).zIndex(1)
+                plusExpense(budget: overviewModel.targtedBudgt).zIndex(2)
+                
+                ListOfExpenses(expenses: overviewModel.listOfTheMonth, budget: overviewModel.targtedBudgt).zIndex(1)
             }
             
-            NavBar(budget : selectedBudget)
+            NavBar(budget : CurrentBudget.currentBudget!)
                 .onChange(of : expenses ){
-                    overviewModel.setBudgetToTheModel(budget: selectedBudget)
-                    
+                    overviewModel.setBudgetToTheModel(budget: overviewModel.targtedBudgt)
                 }
         }
     }
@@ -177,3 +171,8 @@ struct OverView: View {
     OverView(budget: budgetSample)
     
 }
+
+
+
+
+

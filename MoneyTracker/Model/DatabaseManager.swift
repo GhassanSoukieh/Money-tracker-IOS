@@ -12,7 +12,7 @@ import SwiftData
 @Observable
 class DatabaseManager<T: PersistentModel> {
     private var model : ModelContext?
-    private(set) var allItems: [T] = []
+    var allItems: [T] = []
     private(set) var fliteredItems: [T] = []
     private(set) var total : Float = 0
     
@@ -37,7 +37,9 @@ class DatabaseManager<T: PersistentModel> {
     }
     
     func deleteItem(item: T) {
+        print("Before delete: \(allItems.count)")
         model?.delete(item)
+        print("Before delete: \(allItems.count)")
         try? model?.save()
     }
     

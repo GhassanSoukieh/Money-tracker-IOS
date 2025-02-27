@@ -41,7 +41,7 @@ struct ExtraViews: View {
                         Label("Edit monthy expenses", systemImage: "pencil.circle")
                     }
                     .padding(.vertical, 20)
-                    
+                    					
                     
                     
                 }

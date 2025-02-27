@@ -21,13 +21,12 @@ class BudgetCreatorViewModel{
     var showError: Bool = false
     
     init (budget: Budget){
-        print (budget.budgetName)
+
         self.budgetName = budget.budgetName
         self.monthlyIncome = budget.monthlyIncome
-        //self.currency = Currency.from(string: budget.currencyString)!
         self.fixedMonthlyExpenses = budget.fixedMonthlyExpenses
         self.newBudget = budget
-        //self.totalMonthly = budget.total
+        
     }
     
     

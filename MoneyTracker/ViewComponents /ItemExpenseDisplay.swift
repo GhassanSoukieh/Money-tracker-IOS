@@ -46,9 +46,6 @@ struct ItemExpenseDisplay: View {
                 withAnimation{
                     model.deleteItem(item: expense)
                 }
-                
-                
-                
             }label: {
                 Text ("Delete")
             }.tint(.red)

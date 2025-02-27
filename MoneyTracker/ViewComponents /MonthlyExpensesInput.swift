@@ -27,7 +27,7 @@ struct MonthlyExpensesInput: View {
     
     
     var body: some View {
-        let model = DatabaseManager<Expense>(model : modelContext)
+        
         NavigationStack{
             VStack {
                 Text("Fixed Monthly")
@@ -54,45 +54,32 @@ struct MonthlyExpensesInput: View {
                                 amount: amount,
                                 category: category
                             )
-                            newMonthlyExpense.setBudget(budget: newBudget)
-                            model.addItem(item: newMonthlyExpense)
-                            name = ""
-                            amount = 0
+                            newBudget.expensesList.append(newMonthlyExpense)
                         }
-                    
-                    
-                    NavigationLink(destination: BudgetCreator()){
-                        Text("Done")
-                            .padding(.horizontal , 30)
-                            .padding(.vertical , 10)
-                            .background(Color.blue)
-                            .foregroundColor(.white)
-                            .cornerRadius(10)
-                    }
                 }
-            }
-            
-        }
-        
-        ListOfExpenses(expenses: listOfMonthlyExpenses , budget: newBudget)
-        
-        
-            .onAppear{
-                listOfMonthlyExpenses = newBudget.expensesList
                 
             }
-        
-            .onChange(of: expenses) {
-                listOfMonthlyExpenses = newBudget.expensesList
-            }
+            
+            ListOfExpenses(expenses: listOfMonthlyExpenses , budget: newBudget)
+            
+            
+                .onAppear{
+                    listOfMonthlyExpenses = newBudget.expensesList
+                    
+                }
+            
+                .onChange(of: newBudget.expensesList) {
+                    listOfMonthlyExpenses = newBudget.expensesList
+                }
+        }
     }
 }
-
-#Preview {
-     // MonthlyExpensesInput()
-}
-
-
-
-
-
+    
+    #Preview {
+        // MonthlyExpensesInput()
+    }
+    
+    
+    
+    
+    
