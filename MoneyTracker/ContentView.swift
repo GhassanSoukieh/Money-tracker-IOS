@@ -20,8 +20,12 @@ struct ContentView: View {
         
         VStack{
             
-            if let budgetHolder = budgets.first{
-                OverView(budget: budgetHolder)
+           
+            OverView().onAppear(){
+                if let budget = budgets.first{
+                    CurrentBudget.currentBudget = budget
+                }
+            
             }
           
              

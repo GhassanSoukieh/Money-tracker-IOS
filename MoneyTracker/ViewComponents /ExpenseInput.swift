@@ -12,7 +12,6 @@ import SwiftData
 
 struct ExpenseInput: View {
     
-    var budget : Budget
     
     
     
@@ -85,7 +84,8 @@ struct ExpenseInput: View {
                         let newExpense = Expense(name: name, amount: amount, category: category)
                         print(newExpense.category.rawValue)
                         newExpense.date = selectedDate
-                        newExpense.setBudget(budget: budget)
+                        print ("Lets add to" , CurrentBudget.currentBudget!)
+                        newExpense.setBudget(budget: CurrentBudget.currentBudget!)
                         model.addItem(item: newExpense)
                         
                         name = ""

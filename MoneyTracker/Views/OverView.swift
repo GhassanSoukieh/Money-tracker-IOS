@@ -17,10 +17,6 @@ struct OverView: View {
     @State var overviewModel = OverviewModel()
     
     
-    init (budget : Budget){
-        CurrentBudget.currentBudget = budget
-        overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
-    }
     
     
     
@@ -57,7 +53,9 @@ struct OverView: View {
                         
                         Button(budget.budgetName) {
                             CurrentBudget.configure(budget: budget)
+                            CurrentBudget.currentBudget = budget
                             overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
+                            print ("when selcting" , CurrentBudget.currentBudget!.budgetName)
                         }
                         
                         .padding()
@@ -147,29 +145,25 @@ struct OverView: View {
             
             //here we need some logic:
             VStack {
-                plusExpense(budget: overviewModel.targtedBudgt).zIndex(2)
+                plusExpense().zIndex(2)
                 
-                ListOfExpenses(expenses: overviewModel.listOfTheMonth, budget: overviewModel.targtedBudgt).zIndex(1)
+                ListOfExpenses(expenses: overviewModel.listOfTheMonth, budget: CurrentBudget.currentBudget ?? Budget()).zIndex(1)
             }
             
-            NavBar(budget : CurrentBudget.currentBudget!)
+            NavBar()
                 .onChange(of : expenses ){
-                    overviewModel.setBudgetToTheModel(budget: overviewModel.targtedBudgt)
+                    overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
+                    print ("when updating" , CurrentBudget.currentBudget!.budgetName)
                 }
+        }
+        .onAppear(){
+            overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
         }
     }
 }
 
 #Preview {
-    
-    let budgetSample = Budget (
-        budgetName : "sample",
-        monthlyIncome : 10000,
-        currency : Currency.Dollar
-    )
-    
-    OverView(budget: budgetSample)
-    
+ 
 }
 
 

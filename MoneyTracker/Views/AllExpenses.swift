@@ -85,7 +85,7 @@ struct AllExpenses: View {
                 viewModel.chartHandlar()
             }
         
-        NavBar(budget: CurrentBudget.currentBudget!)
+        NavBar()
             .navigationBarBackButtonHidden(true)
          
     }
