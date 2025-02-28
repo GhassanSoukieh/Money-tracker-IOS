@@ -77,7 +77,7 @@ struct ExpenseInput: View {
             HStack  {
                 
                 Button(action: {
-                    if (name.isEmpty || amount == 0.0000) {
+                    if (name.isEmpty || amount <= 1) {
                         validation = true
                     }else {
                         
@@ -124,7 +124,8 @@ struct ExpenseInput: View {
                 
             }
             .alert(isPresented: $validation) {
-                Alert(title: Text("Missing information"), message: Text("Please make sure you fill all the information needed"), dismissButton: .default(Text("Got it")))
+                Alert(title: Text("Missing information"), message: Text("Please make sure you fill all the information needed"),
+                      dismissButton: .default(Text("Got it")))
             }
             
             /*

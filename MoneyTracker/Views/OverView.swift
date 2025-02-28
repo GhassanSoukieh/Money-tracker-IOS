@@ -15,29 +15,19 @@ struct OverView: View {
     
     
     @State var overviewModel = OverviewModel()
-    
-    
-    
-    
-    
-    
-    // Database section: ----------------------------------------
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
     @Query private var budgets : [Budget]
-    //---------------------------------------------------------
-    //----------------------- Graphical interface -----------------
+    @State var isEmpty: Bool
     
+    init(){
+        Container.initialize()
+        let budgets2: [Budget] = Container.fetchItems()
+        isEmpty = budgets2.isEmpty
+    }
+    
+
     var body: some View {
-        
-        
-        //Get the budget from the database and create the needed variables:
-        
-        
-        //-------------------------------------------------------------
-        
-        //The graphic starts here  :
-        
         NavigationStack {
             Text("Overview")
                 .font(.system(size: 40))
@@ -49,19 +39,14 @@ struct OverView: View {
             HStack{
                 Menu {
                     ForEach(budgets, id: \.self) { budget in
-                        
-                        
                         Button(budget.budgetName) {
                             CurrentBudget.configure(budget: budget)
                             CurrentBudget.currentBudget = budget
                             overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
                             print ("when selcting" , CurrentBudget.currentBudget!.budgetName)
                         }
-                        
                         .padding()
                     }
-                    
-                    
                     NavigationLink(destination: BudgetCreator()){
                         HStack(alignment: .center){
                             Spacer()
@@ -100,7 +85,7 @@ struct OverView: View {
                         overviewModel.changeToNextMonth()
                     }
             }
-            // rest of moneybar : -----------------------------------------
+            
             GeometryReader {geometry in
                 ZStack(alignment: .leading){
                     Rectangle()
@@ -117,7 +102,6 @@ struct OverView: View {
                 }
                 
                 Rectangle()
-                //Progression percentage to passed into this
                     .frame(width: geometry.size.width*0.92*CGFloat(overviewModel.progression), height: 30)
                     .cornerRadius(30)
                     .padding()
@@ -125,16 +109,15 @@ struct OverView: View {
                     .overlay {
                         Text("\(Int(overviewModel.restOfBudget)) \(overviewModel.currency)").zIndex(2)
                             .foregroundColor(.white)
-                            .font(.system(size: 14)) // Reduced font size
-                            .padding(.trailing, 5)   // Added trailing padding
+                            .font(.system(size: 14))
+                            .padding(.trailing, 5)
+                        
                         
                     }
             }
             .frame(height: 40)
             Spacer()
                 .frame(height: 50)
-            
-            //----------------------------------------- end of the moneybar
             
             HStack(){
                 Text("Payments")
@@ -143,27 +126,58 @@ struct OverView: View {
                 Spacer()
             }
             
-            //here we need some logic:
             VStack {
                 plusExpense().zIndex(2)
                 
                 ListOfExpenses(expenses: overviewModel.listOfTheMonth, budget: CurrentBudget.currentBudget ?? Budget()).zIndex(1)
             }
             
+            NavigationLink(destination: BudgetCreator(), isActive: Binding(
+                get: {overviewModel.navigatToBudgetCreation},
+                set: {overviewModel.navigatToBudgetCreation = $0})) {
+                    EmptyView()
+                }
+            
             NavBar()
                 .onChange(of : expenses ){
-                    overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
+                    if(CurrentBudget.currentBudget == nil){
+                        overviewModel.navigatToBudgetCreation = true
+                    }else{
+                        overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
+                    }
+                    
                     print ("when updating" , CurrentBudget.currentBudget!.budgetName)
                 }
         }
+        
         .onAppear(){
-            overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
+            
+            print("I am being called")
+            if(CurrentBudget.currentBudget == nil){
+                overviewModel.navigatToBudgetCreation = true
+            }else {
+                overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
+            }
+            
+            
         }
+        
+        .alert("No Budgets", isPresented: $isEmpty) {
+            Button("Got it") {
+                isEmpty = false
+                overviewModel.navigatToBudgetCreation = true
+            }
+        } message: {
+            Text("There is no budget to display, you will be navigated to the creation menu")
+        }
+        
+        
+        
     }
 }
 
 #Preview {
- 
+    
 }
 
 

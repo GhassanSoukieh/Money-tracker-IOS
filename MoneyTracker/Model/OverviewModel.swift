@@ -6,10 +6,12 @@
 //
 
 import Foundation
-
+import SwiftUI
 
 @Observable
 class OverviewModel {
+    var noBudgets: Bool = true
+    var navigatToBudgetCreation = false
     var targtedBudgt = Budget()
     var budgetName: String
     var currency : String							

@@ -122,7 +122,7 @@ struct BudgetCreator: View {
             
         }.onAppear {
             viewModel.calculateTotal()
-            print ("Show the current budget : ", CurrentBudget.currentBudget!.budgetName)
+            //print ("Show the current budget : ", CurrentBudget.currentBudget!.budgetName)
         }
         .onChange(of: viewModel.newBudget.expensesList){
             viewModel.calculateTotal()
