@@ -16,20 +16,16 @@ struct ContentView: View {
     @Query private var budgets: [Budget]
     let dataHandlar = DataHandlar()
     var body: some View {
-        
-        
         VStack{
+            OverView()
+                .onAppear(){
+                    if let budget = budgets.first{
+                        CurrentBudget.currentBudget = budget
+                    }
+                }
             
-            if let budgetHolder = budgets.first{
-                OverView(budget: budgetHolder)
-            }
-          
-             
         }
-        
-        
         .onAppear{
-            
             DataHandlar.initialize(modelContext: modelContext)
             dataHandlar.setCurrentBudget()
         }

@@ -26,7 +26,6 @@ class BudgetCreatorViewModel{
         self.monthlyIncome = budget.monthlyIncome
         self.fixedMonthlyExpenses = budget.fixedMonthlyExpenses
         self.newBudget = budget
-        
     }
     
     

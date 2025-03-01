@@ -15,7 +15,9 @@ class DataHandlar {
     
     
     static func initialize(modelContext: ModelContext) {
+       
         self.modelContext = modelContext
+        print ("Data Handlar initialized")
     }
     
     static var expenseHandlar: DatabaseManager <Expense> = DatabaseManager(model: modelContext)

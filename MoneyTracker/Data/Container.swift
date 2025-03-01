@@ -1,0 +1,50 @@
+//
+//  Container.swift
+//  MoneyTracker
+//
+//  Created by Ghaith Alsamrah on 2025-02-28.
+//
+
+import Foundation
+import SwiftData
+
+class Container {
+    static let modelContainer: ModelContainer = {
+        do{
+            return try ModelContainer(for: Budget.self, Expense.self)
+        }catch{
+            fatalError("Failed to create model container: \(error)")
+        }
+    }()
+    
+    static var modelContext: ModelContext!
+    
+    
+    @MainActor
+    static func initialize(){
+        Container.modelContext = Container.modelContainer.mainContext
+        
+    }
+    
+    static func insertItem <T: PersistentModel>(item: T) {
+        Container.modelContext.insert(item)
+        try? Container.modelContext.save()
+    }
+    
+    static func deleteItem <T: PersistentModel> (item: T) {
+        Container.modelContext.delete(item)
+        try? Container.modelContext.save()
+    }
+    
+    static func fetchItems <T: PersistentModel> () -> [T] {
+        let descriptor = FetchDescriptor<T>()
+        do {
+            return try Container.modelContext.fetch(descriptor)
+        }catch{
+            print("Unable to fetch items: \(error)")
+        }
+        return []
+    }
+    
+    
+}

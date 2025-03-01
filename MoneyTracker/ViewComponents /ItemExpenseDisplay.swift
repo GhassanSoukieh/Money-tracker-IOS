@@ -11,6 +11,7 @@ struct ItemExpenseDisplay: View {
     var budget : Budget
     @State var expense: Expense
     @Environment(\.modelContext) private var modelContext
+    @State var addingElement = false
     let font = FontStyle()
     
     init (expense : Expense , budget : Budget){
@@ -50,12 +51,33 @@ struct ItemExpenseDisplay: View {
                 Text ("Delete")
             }.tint(.red)
             Button{
-                //toDoItem.wrappedValue.isChanging.toggle()
-                return
+                addingElement = true
             }label: {
                 Text ("Edit")
             }
             .tint(.blue)
+            
+        }
+        .sheet(isPresented: $addingElement){
+/*
+                Color.black.opacity(0.15)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        withAnimation{
+                            addingElement.toggle()
+                        }
+ */
+                VStack{
+                    ExpenseInput(addingElement: $addingElement, expense: expense)
+                    Spacer()
+                        .frame(height: 100)
+                }
+                .padding()
+                .background()
+                .cornerRadius(15)
+            
+            
+            
             
         }
         

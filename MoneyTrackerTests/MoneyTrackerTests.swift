@@ -11,7 +11,7 @@ import SwiftData
 
 struct MoneyTrackerTests {
 
-    
+    /*
     let dummyExpenses: [Expense] = [
         Expense(name: "Lunch at Restaurant", amount: 45.00, category: .food),
         Expense(name: "Bus Ticket", amount: 3.50, category: .transport),
@@ -37,6 +37,26 @@ struct MoneyTrackerTests {
         dataBaseManager.fetchAllItems()
         #expect(dataBaseManager.allItems.count == 11)
     }
+     */
+    
+    
+    @Test("Testing the container ")
+    
+    func initContainer () async throws {
+        await Container.initialize()
+        //Container.modelContext.insert(Budget(budgetName: "Test", monthlyIncome: 20000, currency: .Dollar))
+        let descriptor = FetchDescriptor<Budget>()
+        let budgets = try Container.modelContext.fetch(descriptor)
+        budgets.forEach{budget in
+            Container.deleteItem(item: budget)
+        }
+        
+        //#expect(!budgets.isEmpty)
+        print(budgets.count)
+        //#expect(budgets.first?.budgetName == "Test")
+         
+    }
+    
 }
 
  

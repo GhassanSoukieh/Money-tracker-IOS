@@ -6,10 +6,12 @@
 //
 
 import Foundation
-
+import SwiftUI
 
 @Observable
 class OverviewModel {
+    var noBudgets: Bool = true
+    var navigatToBudgetCreation = false
     var targtedBudgt = Budget()
     var budgetName: String
     var currency : String							
@@ -49,7 +51,7 @@ class OverviewModel {
         self.budgetName = budget.budgetName
         self.currency = budget.currencyString
         (self.listOfTheMonth , self.monthlyExpensesTotal) = getExpensesForCurrentMonth(expenses: targtedBudgt.expensesList , month: currentMonth)
-        budgetDisplay = Int(targtedBudgt.monthlyIncome)
+        budgetDisplay = Int(targtedBudgt.monthlyIncome - getTotalMonthly(listOfExpenses: targtedBudgt.expensesList))
         self.progression = calculateProgression(originalBudget: Double(budgetDisplay), currentBudget: restOfBudget)
     }
     
@@ -92,10 +94,10 @@ class OverviewModel {
     func getExpensesForCurrentMonth(expenses: [Expense], month: Date) -> ([Expense], Double) {
         let calendar = Calendar.current
         
-        let filteredExpenses = expenses.filter { expense in
+        var filteredExpenses = expenses.filter { expense in
             calendar.isDate(expense.date, equalTo: month, toGranularity: .month)
         }
-        
+        filteredExpenses = getNonMonthy(listOfExpenses: filteredExpenses).0
         let total = filteredExpenses.reduce(0) { $0 + $1.amount }
         
         return (filteredExpenses, total)

@@ -72,19 +72,19 @@ struct BudgetCreator: View {
                 NavigationLink(destination: MonthlyExpensesInput(newBudget: Binding(
                     get: {viewModel.newBudget},
                     set: {viewModel.newBudget = $0}))){
-                    VStack {
-                        Text("Set fixed monthly expenses")
-                        
-                        Text("Total \(Int(viewModel.totalMonthly)) \(viewModel.currency.rawValue)")
-                            .foregroundColor(.black)
+                        VStack {
+                            Text("Set fixed monthly expenses")
+                            
+                            Text("Total \(Int(viewModel.totalMonthly)) \(viewModel.currency.rawValue)")
+                                .foregroundColor(.black)
+                            
+                        }
+                        .padding()
+                        .frame(width: UIScreen.main.bounds.width * 0.9)
+                        .background(Color.gray.opacity(0.2))
+                        .cornerRadius(20)
                         
                     }
-                    .padding()
-                    .frame(width: UIScreen.main.bounds.width * 0.9)
-                    .background(Color.gray.opacity(0.2))
-                    .cornerRadius(20)
-                    
-                }
             }
             
             Text("Create")
@@ -103,35 +103,35 @@ struct BudgetCreator: View {
                             expense.setBudget(budget: viewModel.newBudget)
                             DataHandlar.expenseHandlar.addItem(item: expense)
                         }
-
+                        
                         DataHandlar.budgetHandlar.addItem(item: viewModel.newBudget)
                         CurrentBudget.currentBudget = viewModel.newBudget
+                        print ("Before navigation" , CurrentBudget.currentBudget!.budgetName)
                         youCanNavigate = true
                     }
                 }
-            
             
             if showError {
                 Text("Budget Name and Monthly Income are required!")
                     .foregroundColor(.red)
                     .padding(.top, 10)
             }
-            
-            
-            
             Spacer()
             
-                .navigationDestination(isPresented: $youCanNavigate) {
-                    OverView(budget : CurrentBudget.currentBudget!)
-                }
+               
             
         }.onAppear {
             viewModel.calculateTotal()
+            //print ("Show the current budget : ", CurrentBudget.currentBudget!.budgetName)
         }
         .onChange(of: viewModel.newBudget.expensesList){
             viewModel.calculateTotal()
         }
         .navigationBarBackButtonHidden(true)
+        
+        .navigationDestination(isPresented: $youCanNavigate) {
+            OverView()
+        }
     }
 }
 

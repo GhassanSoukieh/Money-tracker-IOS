@@ -7,8 +7,15 @@ struct BudgetList: View {
     @Query private var budgets : [Budget]
     @State var showAlert = false
     @State var budgetToDelete : Budget?
+    @State var isEmpty : Bool
+    @State var navigatToBudgetCreation = false
     
-    
+    init(){
+
+        Container.initialize()
+        let budgets: [Budget] = Container.fetchItems()
+        isEmpty = budgets.isEmpty
+    }
     
     
     var body: some View {
@@ -38,9 +45,27 @@ struct BudgetList: View {
                                         }.zIndex(4)
                                 }
                                 .padding(.vertical, 5)
+                                
+                                
                             }
                         }
                     }
+            }
+            NavigationLink(destination: BudgetCreator(), isActive: $navigatToBudgetCreation) {
+                    EmptyView()
+                }
+            .alert("No Budgets", isPresented: $isEmpty) {
+                Button("Got it") {
+                    isEmpty = false
+                    navigatToBudgetCreation = true
+                }
+            } message: {
+                Text("There is no budget to display, you will be navigated to the creation menu")
+            }
+            .onChange(of: budgets){
+                Container.initialize()
+                let budgets: [Budget] = Container.fetchItems()
+                isEmpty = budgets.isEmpty
             }
         }
         .listStyle(.insetGrouped)
@@ -56,6 +81,7 @@ struct BudgetList: View {
                 secondaryButton: .cancel(Text("Cancel"))
             )
         }
+        
     }
 }
 

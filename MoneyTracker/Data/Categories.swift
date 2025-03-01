@@ -18,6 +18,19 @@ enum Categories : String , CaseIterable, Codable {
     case other = "Other"
     case monthly = "Monthly"
     case all = "All"
+    
+    
+    static func categoryFromString (from: String) -> Categories{
+        switch from{
+        case Categories.food.rawValue: return .food
+        case Categories.transport.rawValue: return .transport
+        case Categories.entertainment.rawValue: return .entertainment
+        case Categories.clothing.rawValue: return .clothing
+        case Categories.other.rawValue: return .clothing
+        case Categories.monthly.rawValue: return .monthly
+        default: return .all
+        }
+    }
 }
 
 

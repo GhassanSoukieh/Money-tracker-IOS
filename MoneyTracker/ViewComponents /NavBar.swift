@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct NavBar: View {
-    let budget : Budget
+    
     let font = FontStyle()
     var body: some View {
         
@@ -20,19 +20,19 @@ struct NavBar: View {
             Text("")
             .toolbar {
                 ToolbarItemGroup(placement: .bottomBar) {
-                    NavigationLink(destination: ExtraViews(budget : budget)) {
+                    NavigationLink(destination: ExtraViews()) {
                         Image(systemName: "ellipsis.circle.fill" )
                             .font(.system(size: 24))
                             //.foregroundColor(.black)
                     }
                     Spacer()
-                    NavigationLink(destination: OverView(budget : budget)) {
+                    NavigationLink(destination: OverView()) {
                         Image(systemName: "house.fill")
                             .font(.system(size: 24))
                             //.foregroundColor(.black)
                     }
                     Spacer()
-                    NavigationLink(destination: OverView(budget : budget)) {
+                    NavigationLink(destination: OverView()) {
                         Image(systemName: "person.circle")
                             .font(.system(size: 24))
                             //.foregroundColor(.black)
