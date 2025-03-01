@@ -18,33 +18,35 @@ struct ExpenseInput: View {
     @Binding var addingElement: Bool
     @Environment(\.modelContext) private var modelContext
     
-    @State var name = ""
-    @State var amount = 0.0000
-    @State var selectedDate = Date()
-    @State var category = Categories.other
-    @State var validation = false
+    //@State var name = ""
+    //@State var amount = 0.0000
+    //@State var selectedDate = Date()
+    //@State var category = Categories.other
+    //@State var validation = false
     let font = FontStyle()
     @Query private var expenses: [Expense]
     @State var isPresented: Bool = true
+    var expense: Expense?
+    @State var viewModel = ExpenseAddingViewModel(expense: nil)
     
     
     
     
     var body: some View {
         
-        if (addingElement){
-            
-            let model = DatabaseManager<Expense>(model: modelContext)
-            InputTemplate(title: "Name", value: $name)
-            
-            InputTemplate(title: "Cost", value: $amount)
-            
-            
-            
+        
+        
+        let model = DatabaseManager<Expense>(model: modelContext)
+        InputTemplate(title: "Name", value: Binding(get: {viewModel.name}, set:{viewModel.name = $0}))
+        
+        InputTemplate(title: "Cost", value: Binding(get: {viewModel.amount}, set:{viewModel.amount = $0}))
+        
+        
+        VStack{
             HStack{
                 Text ("Date")
                     .font(Font.custom(font.fontStyle, size: 18))
-                DatePicker("" , selection : $selectedDate , displayedComponents: .date )
+                DatePicker("" , selection : Binding(get: {viewModel.selectedDate}, set: {viewModel.selectedDate = $0}) , displayedComponents: .date )
                     .font(Font.custom(font.fontStyle, size: 18))
                 
             }
@@ -57,7 +59,9 @@ struct ExpenseInput: View {
                 Text ("Catgory")
                     .font(Font.custom(font.fontStyle, size: 18))
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Picker("", selection: $category) {
+                Picker("", selection: Binding(
+                    get: {viewModel.category},
+                    set: {viewModel.category = $0})) {
                     ForEach(Categories.allCases, id: \.self) { category in
                         Text(category.rawValue)
                             .font(Font.custom(font.fontStyle, size: 18))
@@ -77,25 +81,7 @@ struct ExpenseInput: View {
             HStack  {
                 
                 Button(action: {
-                    if (name.isEmpty || amount <= 1) {
-                        validation = true
-                    }else {
-                        
-                        let newExpense = Expense(name: name, amount: amount, category: category)
-                        print(newExpense.category.rawValue)
-                        newExpense.date = selectedDate
-                        print ("Lets add to" , CurrentBudget.currentBudget!)
-                        newExpense.setBudget(budget: CurrentBudget.currentBudget!)
-                        model.addItem(item: newExpense)
-                        
-                        name = ""
-                        amount = 0.0000
-                        selectedDate = Date()
-                        category = .other
-                        
-                    }
-                    
-                    
+                    viewModel.addExpense()
                 }) {
                     Text("Add")
                         .padding(.horizontal , 30)
@@ -123,20 +109,21 @@ struct ExpenseInput: View {
                 
                 
             }
-            .alert(isPresented: $validation) {
-                Alert(title: Text("Missing information"), message: Text("Please make sure you fill all the information needed"),
-                      dismissButton: .default(Text("Got it")))
-            }
-            
-            /*
-             ForEach(expenses) { expense in
-             ItemExpenseDisplay(expense: expense)
-             }
-             */
-            
-            
         }
+        .onAppear() {
+            viewModel = ExpenseAddingViewModel(expense: self.expense)
+        }
+        
+        .alert(isPresented: Binding(get: {viewModel.validation}, set:{viewModel.validation = $0})) {
+            Alert(title: Text("Missing information"), message: Text("Please make sure you fill all the information needed"),
+                  dismissButton: .default(Text("Got it")))
+        }
+        
+        
+        
+        
     }
+    
     
 }
 

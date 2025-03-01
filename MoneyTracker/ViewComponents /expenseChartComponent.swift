@@ -38,21 +38,6 @@ struct expenseChartComponent: View {
             }
             .rotationEffect(Angle(degrees: textRotation))
         }
-        /*
-        .onAppear{
-            switch rotation {
-            case ..<90.0:
-                textRotation = 30
-            case 90..<180:
-                textRotation = 120
-            case 180..<270:
-                textRotation = 210
-            default:
-                textRotation = 300
-            }
-        }
-         */
-        
     }
 }
 
