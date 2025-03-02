@@ -60,16 +60,18 @@ struct MoneyTrackerTests {
 }
 
  
-    
 
-
-
-
-/*
-    @Test
-    
-    func testing () {
-
-        #expect(1==1)
+struct FetchTesting{
+    @Test("Testing to fetch data")
+    func fetchData() async throws {
+        let currencyFetcher = CurrencyFetcher(ratingFrom: "SEK")
+        try? await currencyFetcher.fetchRates()
+        print(currencyFetcher.currencyRates)
+        #expect(currencyFetcher.currencyRates.count > 0)
     }
- */
+}
+
+
+
+
+
