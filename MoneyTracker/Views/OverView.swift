@@ -146,7 +146,6 @@ struct OverView: View {
                         overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
                     }
                     
-                    print ("when updating" , CurrentBudget.currentBudget!.budgetName)
                 }
         }
         

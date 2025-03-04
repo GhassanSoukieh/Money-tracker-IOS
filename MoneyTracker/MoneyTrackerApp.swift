@@ -8,11 +8,29 @@
 import SwiftUI
 @main
 struct MoneyTrackerApp: App {
+    
+    
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+   
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView().task{
+                await askForPermission()
+            }
                 .modelContainer(for: [Expense.self, Budget.self])
         }
+        
+    }
+}
+
+
+// Not the best place to place a function, will change later ma boi !! 
+func askForPermission() async{
+    let center = UNUserNotificationCenter.current()
+    do {
+        try await center.requestAuthorization(options: [.alert, .sound, .badge])
+    } catch {
+        print("You got no permission you little boy!")
     }
 }
