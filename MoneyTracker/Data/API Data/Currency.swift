@@ -19,6 +19,7 @@ enum Currency : String , CaseIterable, Codable {
     }
     
     static var allCases: [Currency] = [.Dollar, .Euro, .Pound, .SwedishKrona]
+
     var currentCorrency: String {
         switch self {
         case .Dollar:

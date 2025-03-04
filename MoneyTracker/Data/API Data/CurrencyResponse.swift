@@ -9,6 +9,6 @@ import Foundation
 
 
 struct CurrencyResponse: Decodable {
-   
+
     let rates: [String: Double]
 }
