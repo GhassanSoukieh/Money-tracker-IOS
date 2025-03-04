@@ -21,7 +21,9 @@ struct ContentView: View {
                 .onAppear(){
                     if let budget = budgets.first{
                         CurrentBudget.currentBudget = budget
+                        budget.addToFirebase()
                     }
+                    
                 }
             
         }

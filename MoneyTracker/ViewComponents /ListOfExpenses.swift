@@ -16,7 +16,14 @@ struct ListOfExpenses: View {
         
         List {
             ForEach(expenses) { expense in
+                let zIndex: Double = expense.name == "Test" ? 1 : 0
                 ItemExpenseDisplay(expense: expense , budget: budget)
+                    .zIndex(zIndex)
+                    .overlay {
+                        if zIndex == 1 {
+                            Text("HELO WORLD\nHELLO\nWORLD!")
+                        }
+                    }
                 
             }
         }

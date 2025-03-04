@@ -48,3 +48,24 @@ class Container {
     
     
 }
+
+
+extension Budget {
+    func addToSwiftData() {
+        Container.insertItem(item: self)
+    }
+    
+    func deleteFromSwiftData() {
+        Container.deleteItem(item: self)
+    }
+}
+
+extension Expense {
+    func addToSwiftData() {
+        Container.insertItem(item: self)
+    }
+    
+    func deleteFromSwiftData() {
+        Container.deleteItem(item: self)
+    }
+}

@@ -26,7 +26,7 @@ struct ExtraViews: View {
                     }
                     .padding(.vertical, 20)
 */
-                    NavigationLink(destination: Text("Currency Exchange")) {
+                    NavigationLink(destination: CurrencyConverter()) {
                         Label("Currency Exchange", systemImage: "dollarsign.circle.fill")
                         
                     }

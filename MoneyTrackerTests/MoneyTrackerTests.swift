@@ -60,16 +60,35 @@ struct MoneyTrackerTests {
 }
 
  
-    
 
-
-
-
-/*
-    @Test
-    
-    func testing () {
-
-        #expect(1==1)
+struct FetchTesting{
+    @Test("Testing to fetch data")
+    func fetchData() async throws {
+        let currencyFetcher = CurrencyFetcher(ratingFrom: "SEK")
+        try? await currencyFetcher.fetchRates()
+        print(currencyFetcher.currencyRates)
+        #expect(currencyFetcher.currencyRates.count > 0)
     }
- */
+
+
+}
+
+
+struct FirebaseTesting {
+    @Test("Testing to handle data from the Firebase")
+    func firebaseFirestore () async throws {
+        await Container.initialize()
+        let descriptor = FetchDescriptor<Budget>()
+        let budgets = try Container.modelContext.fetch(descriptor)
+        budgets.forEach{budget in
+            budget.addToFirebase()
+        }
+    }
+
+}
+
+
+
+
+
+

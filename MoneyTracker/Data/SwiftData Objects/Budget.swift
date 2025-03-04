@@ -44,13 +44,3 @@ final class Budget : Identifiable {
     }
 }
 
-enum Currency : String , CaseIterable, Codable {
-    case Dollar = "$"
-    case Euro = "€"
-    case Pound = "£"
-    case SwedishKrona = "kr"
-    
-    static func from(string: String) -> Currency? {
-        return Currency.allCases.first { $0.rawValue == string }
-    }
-}
