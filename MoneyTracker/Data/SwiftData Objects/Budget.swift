@@ -23,6 +23,8 @@ final class Budget : Identifiable {
     @Relationship(deleteRule: .cascade)
     var expensesList: [Expense] = []
     
+    @Relationship(inverse: \User.Budgets)
+    var user: User?
     
     init(budgetName: String, monthlyIncome: Double, currency: Currency) {
         self.budgetName = budgetName

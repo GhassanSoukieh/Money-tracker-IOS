@@ -7,6 +7,7 @@
 
 import Testing
 import SwiftData
+import Firebase
 @testable import MoneyTracker
 
 struct MoneyTrackerTests {
@@ -75,6 +76,7 @@ struct FetchTesting{
 
 
 struct FirebaseTesting {
+
     @Test("Testing to handle data from the Firebase")
     func firebaseFirestore () async throws {
         await Container.initialize()

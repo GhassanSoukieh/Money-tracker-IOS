@@ -15,6 +15,54 @@ class FirestoreDBManager {
     
     private init () {}
     
+    
+    func addUser(user: User){
+        let userData: [String: Any] = [
+            "id": user.id.uuidString,
+            "userName": user.userName,
+            "password": user.password
+        ]
+        
+        db.collection("Users").document(user.id.uuidString).setData(userData) { error in
+            print("Error adding user to the database", error ?? "")
+        }
+    }
+    
+    func editUser(user: User){
+        let selecteduser = db.collection("Users").document(user.id.uuidString)
+        
+        selecteduser.updateData([
+            "userName": user.userName,
+            "password": user.password
+        ])
+    }
+    
+    func deleteUser(userID: UUID) async throws{
+        let userId = userID.uuidString
+        let snapshot = try await db.collection("Users")
+            .whereField("userId", isEqualTo: userId)
+            .getDocuments()
+        
+        let documents = snapshot.documents
+        
+        if documents.isEmpty {
+            print("Threre are no users with ID:", userId)
+            return
+        }
+        
+        let batch = db.batch()
+        
+        for document in documents {
+            batch.deleteDocument(document.reference)
+        }
+        
+        let userRef = db.collection("Users").document(userId)
+        
+        batch.deleteDocument(userRef)
+        
+        try await batch.commit()
+    }
+    
     func addBudget(budget: Budget){
         let budgetData: [String: Any] = [
             "id": budget.id.uuidString,
@@ -74,7 +122,7 @@ class FirestoreDBManager {
             print("No budget found with ID: \(budgetIdString)")
             return
         }
-         
+        
         let batch = db.batch()
         
         for expense in documents {
@@ -134,7 +182,7 @@ class FirestoreDBManager {
                     .whereField("budgetId", isEqualTo: budgetId)
                     .getDocuments{snapshot, error in
                         if error != nil {
-                            print ("Error trying to get the expenses", error)
+                            print ("Error trying to get the expenses", error ?? "")
                             return
                         }
                         
@@ -197,7 +245,7 @@ class FirestoreDBManager {
             "amount": expense.amount,
             "date": Timestamp(date: expense.date),
             "categoryRaw": expense.categoryRaw,
-            "budgetId": expense.budget?.id.uuidString]
+            "budgetId": expense.budget?.id.uuidString ?? ""]
         
         
         db.collection("Expenses").document(expense.id.uuidString).setData(expenseData) { error in
@@ -213,7 +261,7 @@ class FirestoreDBManager {
             "amount": expense.amount,
             "date": Timestamp(date: expense.date),
             "categoryRaw": expense.categoryRaw,
-            "budgetId": expense.budget?.id.uuidString,
+            "budgetId": expense.budget?.id.uuidString ?? "",
         ]) {error in
             print("Error updating expense in Firestore Database:" , error ?? "No error")
         }

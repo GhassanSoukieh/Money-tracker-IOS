@@ -11,7 +11,7 @@ import SwiftData
 class Container {
     static let modelContainer: ModelContainer = {
         do{
-            return try ModelContainer(for: Budget.self, Expense.self)
+            return try ModelContainer(for: Budget.self, Expense.self, User.self)
         }catch{
             fatalError("Failed to create model container: \(error)")
         }
@@ -61,6 +61,16 @@ extension Budget {
 }
 
 extension Expense {
+    func addToSwiftData() {
+        Container.insertItem(item: self)
+    }
+    
+    func deleteFromSwiftData() {
+        Container.deleteItem(item: self)
+    }
+}
+
+extension User {
     func addToSwiftData() {
         Container.insertItem(item: self)
     }
