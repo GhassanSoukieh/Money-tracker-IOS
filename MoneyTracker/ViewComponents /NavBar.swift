@@ -12,11 +12,7 @@ struct NavBar: View {
     let font = FontStyle()
     var body: some View {
         
-        
-        
-        
         NavigationStack{
-            
             Text("")
             .toolbar {
                 ToolbarItemGroup(placement: .bottomBar) {
@@ -32,7 +28,7 @@ struct NavBar: View {
                             //.foregroundColor(.black)
                     }
                     Spacer()
-                    NavigationLink(destination: OverView()) {
+                    NavigationLink(destination: AccountView()) {
                         Image(systemName: "person.circle")
                             .font(.system(size: 24))
                             //.foregroundColor(.black)
@@ -45,5 +41,5 @@ struct NavBar: View {
 }
 
 #Preview {
-
+NavBar()
 }
