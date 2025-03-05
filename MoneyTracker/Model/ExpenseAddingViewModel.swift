@@ -42,7 +42,10 @@ class ExpenseAddingViewModel{
                 }else{
                     let newExpense = Expense(name: self.name, amount: self._amount, category: self.category)
                     newExpense.setBudget(budget: CurrentBudget.currentBudget!)
-                    DataHandlar.expenseHandlar.addItem(item: newExpense)
+                    newExpense.addToSwiftData()
+                    if User.shared.isLoggedIn{
+                        newExpense.addToFirebase()
+                    }
                 }
                 resetFields()
             }

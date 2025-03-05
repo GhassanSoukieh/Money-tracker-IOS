@@ -10,10 +10,10 @@ import SwiftData
 
 @Model
 final class Expense: Identifiable {
-    @Attribute(.unique) var id: UUID = UUID()
+    @Attribute(.unique) var id: UUID
     var name: String
     var amount: Double
-    var date : Date = Date()
+    var date: Date
     var categoryRaw: String  // Store as String instead
     
     
@@ -26,10 +26,12 @@ final class Expense: Identifiable {
         set { categoryRaw = newValue.rawValue }
     }
     
-    init(name: String, amount: Double, category: Categories = .other) {
+    init(name: String, amount: Double, category: Categories = .other, id: UUID = UUID(), date: Date = Date()) {
         self.name = name
         self.amount = amount
         self.categoryRaw = category.rawValue
+        self.id = id
+        self.date = date
     }
     
     func setBudget(budget : Budget){

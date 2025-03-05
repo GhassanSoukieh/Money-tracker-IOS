@@ -9,6 +9,7 @@ import Foundation
 import SwiftData
 
 class Container {
+    
     static let modelContainer: ModelContainer = {
         do{
             return try ModelContainer(for: Budget.self, Expense.self, User.self)
@@ -27,6 +28,9 @@ class Container {
     }
     
     static func insertItem <T: PersistentModel>(item: T) {
+        if (Container.modelContext == nil){
+            print("Model context is nil!!!")
+        }
         Container.modelContext.insert(item)
         try? Container.modelContext.save()
     }
@@ -62,7 +66,7 @@ extension Budget {
 
 extension Expense {
     func addToSwiftData() {
-        Container.insertItem(item: self)
+        DataHandlar.expenseHandlar.addItem(item: self)
     }
     
     func deleteFromSwiftData() {

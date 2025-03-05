@@ -11,7 +11,7 @@ import SwiftData
 @Model
 
 final class Budget : Identifiable {
-    @Attribute(.unique) var id: UUID = UUID()
+    @Attribute(.unique) var id: UUID
     var budgetName:String
     var monthlyIncome : Double
     var currencyString: String
@@ -26,11 +26,12 @@ final class Budget : Identifiable {
     @Relationship(inverse: \User.Budgets)
     var user: User?
     
-    init(budgetName: String, monthlyIncome: Double, currency: Currency) {
+    init(budgetName: String, monthlyIncome: Double, currency: Currency, id: UUID = UUID()) {
         self.budgetName = budgetName
         self.monthlyIncome = monthlyIncome
         self.currencyString = currency.rawValue
         self.fixedMonthlyExpenses = 0
+        self.id = id
     }
     
     init() {
@@ -38,11 +39,13 @@ final class Budget : Identifiable {
         self.monthlyIncome = 0
         self.currencyString = ""
         self.fixedMonthlyExpenses = 0
-        
+        self.id = UUID()
     }
     
     func setMonthlyExpenses(fixedMonthlyExpenses: Double) {
         self.fixedMonthlyExpenses = fixedMonthlyExpenses
     }
+    
+    
 }
 

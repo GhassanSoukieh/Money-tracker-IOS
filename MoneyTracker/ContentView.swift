@@ -19,6 +19,7 @@ struct ContentView: View {
         VStack{
             OverView()
                 .onAppear(){
+                    Container.initialize()
                     if let budget = budgets.first{
                         CurrentBudget.currentBudget = budget
                         //budget.addToFirebase()
@@ -26,12 +27,13 @@ struct ContentView: View {
                     }
                     
                 }
-            /*
+            
                 .task {
                     let budget = budgets.first
-                    await budget!.deleteFromFirebase()
+                    FirestoreDBManager.shared.fetchBudget(budgetId: UUID(uuidString: "A53C8B50-5FEB-4529-A16A-587034BFF16D")!)
+                    //await budget!.deleteFromFirebase()
                 }
-            */
+            
         }
         .onAppear{
             DataHandlar.initialize(modelContext: modelContext)

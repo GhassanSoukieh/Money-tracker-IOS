@@ -17,12 +17,6 @@ struct ExpenseInput: View {
     
     @Binding var addingElement: Bool
     @Environment(\.modelContext) private var modelContext
-    
-    //@State var name = ""
-    //@State var amount = 0.0000
-    //@State var selectedDate = Date()
-    //@State var category = Categories.other
-    //@State var validation = false
     let font = FontStyle()
     @Query private var expenses: [Expense]
     @State var isPresented: Bool = true
