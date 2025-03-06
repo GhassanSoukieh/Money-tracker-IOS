@@ -9,7 +9,9 @@ import SwiftUI
 @main
 struct MoneyTrackerApp: App {
     
-    
+    init(){
+        Container.initialize()
+    }
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
    
     

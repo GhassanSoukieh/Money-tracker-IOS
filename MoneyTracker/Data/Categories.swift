@@ -11,13 +11,14 @@ import Foundation
 
 enum Categories : String , CaseIterable, Codable {
     
+    case all = "All"
     case food = "Food"
     case transport = "Transport"
     case entertainment = "Entertainment"
     case clothing = "Clothing"
     case other = "Other"
     case monthly = "Monthly"
-    case all = "All"
+    case income = "Income"
     
     
     static func categoryFromString (from: String) -> Categories{
@@ -28,6 +29,7 @@ enum Categories : String , CaseIterable, Codable {
         case Categories.clothing.rawValue: return .clothing
         case Categories.other.rawValue: return .clothing
         case Categories.monthly.rawValue: return .monthly
+        case Categories.income.rawValue: return .income
         default: return .all
         }
     }

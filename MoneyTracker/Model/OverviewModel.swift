@@ -32,6 +32,7 @@ class OverviewModel {
         Double(budgetDisplay - Int(monthlyExpensesTotal))
     }
     
+    var isShowingLobby = false
     init() {
         self.targtedBudgt = Budget()
         self.budgetName = ""
@@ -83,7 +84,7 @@ class OverviewModel {
     func getTotalMonthly (listOfExpenses : [Expense]) -> Double {
         var results : Double = 0
         for expense in listOfExpenses {
-            if expense.category.rawValue == Categories.monthly.rawValue {
+            if expense.category.rawValue == Categories.monthly.rawValue || expense.category.rawValue == Categories.income.rawValue {
                 results += expense.amount
             }
         }

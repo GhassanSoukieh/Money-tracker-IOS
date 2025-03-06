@@ -20,7 +20,8 @@ class FirestoreDBManager {
         let userData: [String: Any] = [
             "id": user.id.uuidString,
             "userName": user.userName,
-            "password": user.password
+            "password": user.password,
+            "token": user.userFBToken ?? ""
         ]
         
         db.collection("Users").document(user.id.uuidString).setData(userData) { error in
@@ -131,6 +132,28 @@ class FirestoreDBManager {
             }
     }
     
+    
+    func fetchUsers(completion: @escaping ([OtherUser]) -> Void) {
+        var users: [OtherUser] = []
+
+        db.collection("Users").getDocuments { (querySnapshot, error) in
+            if let error = error {
+                print("Error fetching users: \(error)")
+                completion([])
+                return
+            }
+
+            let documents = querySnapshot?.documents ?? []
+            users = documents.map { document in
+                let data = document.data()
+                let userName = data["userName"] as? String ?? "No name"
+                let id = data["id"] as? String
+                return OtherUser(name: userName, id: UUID(uuidString: id ?? "" ) ?? UUID())
+            }
+
+            completion(users)
+        }
+    }
     func addBudget(budget: Budget){
         let budgetData: [String: Any] = [
             "id": budget.id.uuidString,
@@ -284,10 +307,7 @@ class FirestoreDBManager {
                     }
                     
                 }
-            
-            
-            
-            
+
             budget.addToSwiftData()
             
         }
@@ -330,6 +350,42 @@ class FirestoreDBManager {
         }
     }
     
+    
+    func fetchExpense(expenseId: UUID, completion: @escaping (Expense?) -> Void) {
+        db.collection("Expenses")
+            .document(expenseId.uuidString)
+            .getDocument { document, error in
+            if let error = error {
+                print("Error fetching expense: \(error)")
+                completion(nil)
+                return
+            }
+            
+            guard
+                let document = document,
+                document.exists,
+                let expenseData = document.data(),
+                let name = expenseData["name"] as? String,
+                let amount = expenseData["amount"] as? Double,
+                let timestamp = expenseData["date"] as? Timestamp,
+                let categoryRaw = expenseData["categoryRaw"] as? String,
+                let budgetIdString = expenseData["budgetId"] as? String,
+                let budgetId = UUID(uuidString: budgetIdString) else {
+                print("Invalid expense data or document doesn't exist")
+                completion(nil)
+                return
+            }
+            
+            let expense = Expense(name: name, amount: amount, id: expenseId)
+            expense.categoryRaw = categoryRaw
+            
+            Mirror(reflecting: expense).children.forEach { child in
+                if child.label == "date" {
+                    (child.value as? NSObject)?.setValue(timestamp.dateValue(), forKey: "date")
+                }
+            }
+        }
+    }
     func updateExpensesForBudget(budget: Budget) {
         let batch = db.batch()
         

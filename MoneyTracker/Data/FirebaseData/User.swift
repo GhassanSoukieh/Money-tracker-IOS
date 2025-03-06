@@ -13,21 +13,37 @@ import CryptoKit
 @Model
 class User {
     
-    static let shared = User(userName: "", password: "")
+    static let shared = User()
     
     
-    var id = UUID()
+    var id: UUID
     var userName: String
     var password: String
     var isLoggedIn: Bool = false
     @Relationship(deleteRule: .cascade)
     var Budgets: [Budget] = []
+    var userFBToken: String?
     
     
-    private init(userName: String, password: String) {
-        self.userName = userName
-        self.password = ""
-        self.password = hashPassword(password: password)
+    private init() {
+        
+        let users: [User] = Container.fetchItems()
+        if users.count > 0 {
+            print("The user exists")
+            self.isLoggedIn = true
+            self.userName = users[0].userName
+            self.password = users[0].password
+            self.id = users[0].id
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                User.shared.addToFirebase()
+            }
+        }else{
+            self.userName = ""
+            self.password = ""
+            self.id = UUID()
+        }
+        
+        
     }
     
     func configure(userName: String, password: String) {
