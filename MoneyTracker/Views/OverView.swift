@@ -26,7 +26,7 @@ struct OverView: View {
         isEmpty = budgets2.isEmpty
     }
     
-
+    
     var body: some View {
         NavigationStack {
             ZStack{
@@ -113,15 +113,14 @@ struct OverView: View {
                             .cornerRadius(30)
                             .padding()
                             .foregroundColor(.blue)
-                            .overlay {
-                                Text("\(Int(overviewModel.restOfBudget)) \(overviewModel.currency)").zIndex(2)
-                                    .foregroundColor(.white)
-                                    .font(.system(size: 14))
-                                    .padding(.trailing, 5)
-                                
-                                
-                            }
+                        
+                        Text("\(Int(overviewModel.restOfBudget)) \(overviewModel.currency)").zIndex(2)
+                            .foregroundColor(.white)
+                            .font(.system(size: 14))
+                            .padding(.trailing, 5)
+                            .position(x: geometry.size.width / 2, y: 30)
                     }
+                    
                     .frame(height: 40)
                     Spacer()
                         .frame(height: 50)
@@ -155,9 +154,9 @@ struct OverView: View {
                             
                         }
                 }
-                }
-                
             }
+            
+        }
         
         .onAppear(){
             
@@ -187,11 +186,6 @@ struct OverView: View {
         
     }
 }
-
-#Preview {
-    
-}
-
 
 
 

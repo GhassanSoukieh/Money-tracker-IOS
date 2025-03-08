@@ -84,6 +84,7 @@ struct AllExpenses: View {
                 viewModel.fetchExpenses()
                 viewModel.chartHandlar()
             }
+          
         
         NavBar()
             .navigationBarBackButtonHidden(true)

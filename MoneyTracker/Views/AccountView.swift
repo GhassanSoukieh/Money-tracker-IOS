@@ -7,7 +7,7 @@
 import SwiftUI
 
 struct AccountView: View {
-
+    
     @State private var viewModel = AccountViewVM()
     
     var body: some View {
@@ -21,7 +21,7 @@ struct AccountView: View {
                         .padding(.bottom, 10)
                         .multilineTextAlignment(.center)
                     
-
+                    
                     TextField("Username", text: $viewModel.username)
                         .padding()
                         .frame(maxWidth: 300)
@@ -37,9 +37,14 @@ struct AccountView: View {
                         .cornerRadius(10)
                         .shadow(radius: 4)
                     
-
+                    
                     Button(action: {
-                        viewModel.authenticate()
+                        if (viewModel.username.isEmpty || viewModel.password.isEmpty){
+                            viewModel.inputIsEmpty = true
+                        }
+                        else{
+                            viewModel.authenticate()
+                        }
                     }) {
                         Text(viewModel.isSignUp ? "Sign Up" : "Login")
                             .font(.headline)
@@ -51,8 +56,11 @@ struct AccountView: View {
                             .shadow(radius: 4)
                     }
                     .padding(.top, 10)
+                    .alert(isPresented: $viewModel.inputIsEmpty) {  // Use .alert() modifier properly
+                        Alert(title: Text("Error"), message: Text("Please fill all the fields"), dismissButton: .default(Text("OK")))
+                    }
                     
-
+                    
                     Button(action: {
                         viewModel.toggleAuthMode()
                     }) {
@@ -69,12 +77,31 @@ struct AccountView: View {
                         viewModel.userNotFound.toggle()
                     }
                 } message: {
-                    Text("There is no such user in our database")
+                    Text("Make sure your username and password are correct")
                 }
             }
         }else{
-            Text("User Logged in")
-        }
+            // The interfce when the user is logged in :
+            VStack(spacing: 20) {
+                Text("You are Logged in")
+                    .font(.title2)
+                    .fontWeight(.semibold)
+                
+                Button(action: {
+                    viewModel.userLoggedIn.toggle()
+                }) {
+                    Text("Sign out")
+                        .font(.headline)
+                        .foregroundColor(.white)
+                        .padding()
+                        .frame(maxWidth: 200)
+                        .background(Color.blue)
+                        .cornerRadius(10)
+                        .shadow(radius: 4)
+                }
+            }
+            .padding()
+        }// end of the view of the user logged in
         
         
     }
@@ -82,5 +109,7 @@ struct AccountView: View {
 
 
 #Preview {
+    
     AccountView()
+    
 }

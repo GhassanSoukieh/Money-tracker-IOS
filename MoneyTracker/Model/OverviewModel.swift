@@ -17,6 +17,7 @@ class OverviewModel {
     var currency : String							
     var monthlyExpensesTotal: Double
     var budgetDisplay: Int
+    var BudgetDisplayMonthly : Int
     var currentMonth = Date(){
         didSet{
             setBudgetToTheModel(budget: self.targtedBudgt)
@@ -42,6 +43,7 @@ class OverviewModel {
         self.currentMonth = Date()
         self.listOfTheMonth = []
         self.progression = 0.0
+        self.BudgetDisplayMonthly = 0
     }
     
     //Functions for the overView screen :
@@ -110,6 +112,13 @@ class OverviewModel {
     
     func changeToPreviousMonth(){
         self.currentMonth = Calendar.current.date(byAdding: .month, value: -1, to: self.currentMonth)!
+    }
+    
+    func calculateTheMonthyDisplayBudget (){
+        var map =
+        self.BudgetDisplayMonthly = self.budgetDisplay
+        
+        
     }
     
     

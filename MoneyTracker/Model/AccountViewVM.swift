@@ -13,6 +13,7 @@ class AccountViewVM {
     var username: String = ""
     var password: String = ""
     var isSignUp: Bool = false
+    var inputIsEmpty = false
     var userNotFound: Bool = false
     var userLoggedIn: Bool = User.shared.isLoggedIn{
         didSet{
