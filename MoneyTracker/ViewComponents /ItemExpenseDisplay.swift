@@ -13,7 +13,7 @@ struct ItemExpenseDisplay: View {
     @Environment(\.modelContext) private var modelContext
     @State var addingElement = false
     let font = FontStyle()
-    
+    @State var isExpanded = false
     init (expense : Expense , budget : Budget){
         self.expense = expense
         self.budget = budget
@@ -22,20 +22,31 @@ struct ItemExpenseDisplay: View {
     var body: some View {
         let model = DatabaseManager<Expense>(model: modelContext)
         
-        
-        HStack{
-            Text (expense.name)
-                .font(Font.custom(font.fontStyle, size: 16))
-            Spacer()
-            
-            Text(String(format: "%.0f", expense.amount) + " " + budget.currencyString)
-                .font(Font.custom(font.fontStyle, size: 16))
-            Spacer()
-            Text (expense.date, style: .date)
-                .font(Font.custom(font.fontStyle, size: 16))
+        VStack{
+            HStack{
+                Text (expense.name)
+                    .font(Font.custom(font.fontStyle, size: 16))
+                Spacer()
+                
+                Text(String(format: "%.0f", expense.amount) + " " + budget.currencyString)
+                    .font(Font.custom(font.fontStyle, size: 16))
+                Spacer()
+                Text (expense.date, style: .date)
+                    .font(Font.custom(font.fontStyle, size: 16))
+            }
+            .onTapGesture {
+                withAnimation(.easeInOut) {
+                    isExpanded.toggle()
+                }
+            }
+            if isExpanded {
+                Text("Here is the expanded content with animation!")
+                    .padding()
+                    .background(Color.gray.opacity(0.2))
+                    .cornerRadius(8)
+                    .transition(.move(edge: .top).combined(with: .opacity)) // Smooth transition
+            }
         }
-        
-        
         .padding(.vertical, 25)
         .padding(.horizontal, 20)
         .frame(width: UIScreen.main.bounds.width * 0.9, alignment: .leading)
@@ -59,22 +70,22 @@ struct ItemExpenseDisplay: View {
             
         }
         .sheet(isPresented: $addingElement){
-/*
-                Color.black.opacity(0.15)
-                    .ignoresSafeArea()
-                    .onTapGesture {
-                        withAnimation{
-                            addingElement.toggle()
-                        }
- */
-                VStack{
-                    ExpenseInput(addingElement: $addingElement, expense: expense)
-                    Spacer()
-                        .frame(height: 100)
-                }
-                .padding()
-                .background()
-                .cornerRadius(15)
+            /*
+             Color.black.opacity(0.15)
+             .ignoresSafeArea()
+             .onTapGesture {
+             withAnimation{
+             addingElement.toggle()
+             }
+             */
+            VStack{
+                ExpenseInput(addingElement: $addingElement, expense: expense)
+                Spacer()
+                    .frame(height: 100)
+            }
+            .padding()
+            .background()
+            .cornerRadius(15)
             
             
             

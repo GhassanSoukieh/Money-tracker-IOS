@@ -52,6 +52,8 @@ class ExpenseAddingViewModel{
                     //newExpense.addToSwiftData()
                     DataHandlar.expenseHandlar.addItem(item: newExpense)
                     //Container.insertItem(item: newExpense)
+
+                    //newExpense.addToSwiftData()
                     if User.shared.isLoggedIn{
                         newExpense.addToFirebase()
                     }

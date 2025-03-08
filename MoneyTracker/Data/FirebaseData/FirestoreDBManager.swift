@@ -161,7 +161,9 @@ class FirestoreDBManager {
             "monthlyIncome": budget.monthlyIncome,
             "currencyString": budget.currencyString,
             "fixedMonthlyExpenses": budget.fixedMonthlyExpenses,
-            "userId": budget.user?.id.uuidString ?? ""
+
+            "userId": budget.user?.id.uuidString ?? "",
+            "isShared": budget.isShared
         ]
         
         db.collection("Budgets").document(budget.id.uuidString).setData(budgetData) { error in
@@ -321,7 +323,10 @@ class FirestoreDBManager {
             "amount": expense.amount,
             "date": Timestamp(date: expense.date),
             "categoryRaw": expense.categoryRaw,
-            "budgetId": expense.budget?.id.uuidString ?? ""]
+
+
+            "budgetId": expense.budget?.id.uuidString ?? "",
+            "paidBy": expense.paidBy]
         
         
         db.collection("Expenses").document(expense.id.uuidString).setData(expenseData) { error in
