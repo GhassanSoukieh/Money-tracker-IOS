@@ -11,7 +11,9 @@ import SwiftData
 class Container {
     static let modelContainer: ModelContainer = {
         do{
-            return try ModelContainer(for: Budget.self, Expense.self)
+
+            return try ModelContainer(for: Budget.self, Expense.self, User.self, OtherUser.self)
+
         }catch{
             fatalError("Failed to create model container: \(error)")
         }
@@ -62,7 +64,14 @@ extension Budget {
 
 extension Expense {
     func addToSwiftData() {
+        /*
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            //User.shared.addToFirebase()
+            Container.insertItem(item: self)
+        }
+         */
         Container.insertItem(item: self)
+        //DataHandlar.expenseHandlar.addItem(item: self)
     }
     
     func deleteFromSwiftData() {

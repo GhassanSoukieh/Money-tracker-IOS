@@ -17,16 +17,22 @@ final class Expense: Identifiable {
     var categoryRaw: String  // Store as String instead
     
     
-    @Relationship(inverse: \Budget.expensesList)  // Establishes the inverse relationship
-     var budget: Budget?
     
-
+    @Relationship(inverse: \Budget.expensesList)  // Establishes the inverse relationship
+    var budget: Budget?
+    
+    @Relationship(deleteRule: .cascade)
+    var paidBy: [PaidByEntry] = []
+    
+    
     var category: Categories {
         get { Categories(rawValue: categoryRaw) ?? .other }
         set { categoryRaw = newValue.rawValue }
     }
     
-    init(name: String, amount: Double, category: Categories = .other) {
+    
+    
+    init(name: String, amount: Double, category: Categories = .other, id: UUID = UUID(), date: Date = Date()) {
         self.name = name
         self.amount = amount
         self.categoryRaw = category.rawValue
@@ -36,12 +42,21 @@ final class Expense: Identifiable {
         self.budget = budget
     }
     
-   
+    
 }
 
 
 
+@Model
+final class PaidByEntry {
+    var name: String
+    var amount: Double
 
+    init(name: String, amount: Double) {
+        self.name = name
+        self.amount = amount
+    }
+}
 
 
 
