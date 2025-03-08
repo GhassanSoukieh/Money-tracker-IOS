@@ -37,6 +37,7 @@ class BudgetCreatorViewModel{
         self.newBudget.monthlyIncome = monthlyIncome
         self.newBudget.currencyString = currency.rawValue
         self.newBudget.fixedMonthlyExpenses = fixedMonthlyExpenses
+        self.newBudget.addToFirebase()
     }
     
     func calculateTotal(){

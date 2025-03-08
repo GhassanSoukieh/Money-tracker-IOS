@@ -38,7 +38,7 @@ struct ExtraViews: View {
                     .padding(.vertical, 20)
                     
                     NavigationLink(destination: BudgetList()) {
-                        Label("Edit monthy expenses", systemImage: "pencil.circle")
+                        Label("All Budgets", systemImage: "pencil.circle")
                     }
                     .padding(.vertical, 20)
                     					

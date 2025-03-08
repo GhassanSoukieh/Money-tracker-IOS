@@ -11,7 +11,7 @@ import SwiftData
 @Model
 
 final class Budget : Identifiable {
-    @Attribute(.unique) var id: UUID = UUID()
+    @Attribute(.unique) var id: UUID
     var budgetName:String
     var monthlyIncome : Double
     var currencyString: String
@@ -28,12 +28,16 @@ final class Budget : Identifiable {
     @Relationship(deleteRule: .cascade)
     var otherUsers: [OtherUser] = []
     
+    @Relationship(inverse: \User.Budgets)
+    var user: User?
     
+
     init(budgetName: String, monthlyIncome: Double, currency: Currency, id: UUID = UUID(), isShared: Bool = false) {
         self.budgetName = budgetName
         self.monthlyIncome = monthlyIncome
         self.currencyString = currency.rawValue
         self.fixedMonthlyExpenses = 0
+
 
         self.id = id
         self.isShared = isShared
@@ -45,6 +49,7 @@ final class Budget : Identifiable {
         self.currencyString = ""
         self.fixedMonthlyExpenses = 0
 
+
         self.id = UUID()
         self.isShared = false
     }
@@ -52,5 +57,7 @@ final class Budget : Identifiable {
     func setMonthlyExpenses(fixedMonthlyExpenses: Double) {
         self.fixedMonthlyExpenses = fixedMonthlyExpenses
     }
+    
+    
 }
 

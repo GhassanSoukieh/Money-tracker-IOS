@@ -7,6 +7,7 @@
 
 import Testing
 import SwiftData
+import Firebase
 @testable import MoneyTracker
 
 struct MoneyTrackerTests {
@@ -78,9 +79,20 @@ struct FirebaseTesting {
     @Test("Testing to handle data from the Firebase")
     func firebaseFirestore () async throws {
         await Container.initialize()
-        let descriptor = FetchDescriptor<Budget>()
-        let budgets = try Container.modelContext.fetch(descriptor)
+        let mockBudgets = [
+            Budget(budgetName: "Personal Budget", monthlyIncome: 5000.0, currency: .Dollar),
+            Budget(budgetName: "Family Budget", monthlyIncome: 8000.0, currency: .Euro),
+            Budget(budgetName: "Student Budget", monthlyIncome: 1500.0, currency: .SwedishKrona),
+            Budget(budgetName: "Travel Budget", monthlyIncome: 3000.0, currency: .Pound)
+        ]
+        mockBudgets.forEach{budget in
+            budget.addToSwiftData()
+        }
+        //let descriptor = FetchDescriptor<Budget>()
+        //let budgets = try Container.modelContext.fetch(descriptor)
+        let budgets: [Budget] = Container.fetchItems()
         budgets.forEach{budget in
+            print(budget)
             budget.addToFirebase()
         }
     }

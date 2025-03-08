@@ -15,6 +15,145 @@ class FirestoreDBManager {
     
     private init () {}
     
+    
+    func addUser(user: User){
+        let userData: [String: Any] = [
+            "id": user.id.uuidString,
+            "userName": user.userName,
+            "password": user.password,
+            "token": user.userFBToken ?? ""
+        ]
+        
+        db.collection("Users").document(user.id.uuidString).setData(userData) { error in
+            print("Error adding user to the database", error ?? "")
+        }
+    }
+    
+    func editUser(user: User){
+        let selecteduser = db.collection("Users").document(user.id.uuidString)
+        
+        selecteduser.updateData([
+            "userName": user.userName,
+            "password": user.password
+        ])
+    }
+    
+    func deleteUser(userID: UUID) async throws{
+        let userId = userID.uuidString
+        let snapshot = try await db.collection("Users")
+            .whereField("userId", isEqualTo: userId)
+            .getDocuments()
+        
+        let budgetSnapshot = try await db.collection("Budgets")
+            .whereField("userId", isEqualTo: userId)
+            .getDocuments()
+        
+        let batch = db.batch()
+        
+        let documents = snapshot.documents
+        let budgetDocuments = budgetSnapshot.documents
+        
+        if documents.isEmpty {
+            print("Threre are no users with ID:", userId)
+            return
+        }
+        
+        
+        for document in budgetDocuments {
+            batch.deleteDocument(document.reference)
+        }
+        
+        let userRef = db.collection("Users").document(userId)
+        
+        batch.deleteDocument(userRef)
+        
+        try await batch.commit()
+    }
+    
+    func fetchUser(userName: String, password: String) {
+        db.collection("Users")
+            .whereField("userName", isEqualTo: userName)
+            .whereField("password", isEqualTo: password)
+            .getDocuments{snapshot, error in
+                if error != nil{
+                    print("Error fetching the user:", error ?? "")
+                    return
+                }
+                
+                for user in snapshot?.documents ?? []{
+                     let userData = user.data()
+                          let userId = userData["id"] as? String
+                          let userName = userData["userName"] as? String
+                          let password = userData["password"] as? String
+                    if (userName == nil) || (password == nil) {
+                        return
+                    }
+                    User.shared.configure(userName: userName!, password: password!)
+                    
+                    // ;-;
+                    Mirror(reflecting: User.shared).children.forEach { child in
+                        if child.label == "id" {
+                            (child.value as? NSObject)?.setValue(userId, forKey: "id")
+                        }
+                    }
+                    User.shared.addToSwiftData()
+                    self.db.collection("Budgets")
+                        .whereField("userId", isEqualTo: userId)
+                        .getDocuments{budgets, error in
+                            if error != nil{
+                                print("Error fetching budgets:", error ?? "")
+                                return
+                            }
+                            
+                            for budget in budgets?.documents ?? [] {
+                                let budgetId = budget.documentID
+                                print("budgetId:", budgetId)
+                                FirestoreDBManager.shared.fetchBudget(budgetId: UUID(uuidString: budgetId) ?? UUID())
+                            }
+                            
+                        }
+                }
+            }
+    }
+    
+    func checkForUser(userName: String, password: String, completion: @escaping (Bool) -> Void) {
+        db.collection("Users")
+            .whereField("userName", isEqualTo: userName)
+            .whereField("password", isEqualTo: password)  // Avoid storing plaintext passwords!
+            .getDocuments { (querySnapshot, error) in
+                if let error = error {
+                    print("Error checking for user: \(error)")
+                    completion(false)
+                } else if let querySnapshot = querySnapshot, !querySnapshot.documents.isEmpty {
+                    completion(true)
+                } else {
+                    completion(false)
+                }
+            }
+    }
+    
+    
+    func fetchUsers(completion: @escaping ([OtherUser]) -> Void) {
+        var users: [OtherUser] = []
+
+        db.collection("Users").getDocuments { (querySnapshot, error) in
+            if let error = error {
+                print("Error fetching users: \(error)")
+                completion([])
+                return
+            }
+
+            let documents = querySnapshot?.documents ?? []
+            users = documents.map { document in
+                let data = document.data()
+                let userName = data["userName"] as? String ?? "No name"
+                let id = data["id"] as? String
+                return OtherUser(name: userName, id: UUID(uuidString: id ?? "" ) ?? UUID())
+            }
+
+            completion(users)
+        }
+    }
     func addBudget(budget: Budget){
         let budgetData: [String: Any] = [
             "id": budget.id.uuidString,
@@ -22,9 +161,9 @@ class FirestoreDBManager {
             "monthlyIncome": budget.monthlyIncome,
             "currencyString": budget.currencyString,
             "fixedMonthlyExpenses": budget.fixedMonthlyExpenses,
+
             "userId": budget.user?.id.uuidString ?? "",
             "isShared": budget.isShared
-
         ]
         
         db.collection("Budgets").document(budget.id.uuidString).setData(budgetData) { error in
@@ -68,8 +207,18 @@ class FirestoreDBManager {
         let budgetIdString = budgetId.uuidString
         
         let snapshot = try await db.collection("Budgets")
+            .whereField("id", isEqualTo: budgetIdString)
+            .getDocuments()
+        
+        
+        
+        let expensesSnapshot = try await db.collection("Expenses")
             .whereField("budgetId", isEqualTo: budgetIdString)
             .getDocuments()
+        
+        
+        
+        let batch = db.batch()
         
         let documents = snapshot.documents
         
@@ -77,10 +226,16 @@ class FirestoreDBManager {
             print("No budget found with ID: \(budgetIdString)")
             return
         }
-         
-        let batch = db.batch()
         
-        for expense in documents {
+        let expenseDocuments = expensesSnapshot.documents
+        
+        if (expenseDocuments.isEmpty) {
+            print("No expenses to delete for budget: \(budgetIdString)")
+        }
+        
+        
+        for expense in expenseDocuments {
+            print("Deleting the expense: ", expense.documentID)
             batch.deleteDocument(expense.reference)
         }
         
@@ -92,105 +247,73 @@ class FirestoreDBManager {
         print("Successfully deleted budget and all its expenses")
     }
     
-    func fetchBudgets(){
-        db.collection("Budgets").getDocuments{snapshot, error in
-            var budgets: [Budget] = []
-            let documents = snapshot?.documents
-            for document in documents ?? [] {
-                let data = document.data()
-                
-                guard
-                    let idString = data["id"] as? String,
-                    let id = UUID(uuidString: idString),
-                    let budgetName = data["budgetName"] as? String,
-                    let monthlyIncome = data["monthlyIncome"] as? Double,
-                    let currencyString = data["currencyString"] as? String,
-                    let fixedMonthlyExpenses = data["fixedMonthlyExpenses"] as? Double
-                else {
-                    print("Error fetching budgets from the database")
-                    continue
-                }
-                
-                let budget = Budget()
-                
-                //Using mirror to access the id of the budget and change it with the ID that's presented in the
-                //Database for consistency, this can work only because the UUID is of type NSObject
-                //and I couldn't discover another way to change the id  ;-;
-                Mirror(reflecting: budget).children.forEach { child in
-                    if child.label == "id" {
-                        (child.value as? NSObject)?.setValue(id, forKey: "id")
+    func fetchBudget(budgetId: UUID){
+        db.collection("Budgets").document(budgetId.uuidString).getDocument{budget, error in
+            if error != nil{
+                print("Error fetching the budget: ", error ?? "")
+                return
+            }
+            let batch = self.db.batch()
+            
+            guard
+                let budgetData = budget?.data(),
+                let idString = budgetData["id"] as? String,
+                let id = UUID(uuidString: idString),
+                let budgetName = budgetData["budgetName"] as? String,
+                let monthlyIncome = budgetData["monthlyIncome"] as? Double,
+                let currencyString = budgetData["currencyString"] as? String,
+                let fixedMonthlyExpenses = budgetData["fixedMonthlyExpenses"] as? Double else {
+                print("Error getting the budget data")
+                return
+            }
+            
+            let budget = Budget(budgetName: budgetName, monthlyIncome: monthlyIncome,
+                                currency: Currency.from(string: currencyString) ?? .Dollar, id: id)
+            budget.fixedMonthlyExpenses = fixedMonthlyExpenses
+            budget.user = User.shared
+            
+            
+            self.db.collection("Expenses")
+                .whereField("budgetId", isEqualTo: budgetId.uuidString)
+                .getDocuments{expenses, error in
+                    if error != nil {
+                        print("error getting expenses for budget/ budget has no expenses:", error ?? "")
+                        return
                     }
-                }
-                
-                budget.budgetName = budgetName
-                budget.monthlyIncome = monthlyIncome
-                budget.currencyString = currencyString
-                budget.fixedMonthlyExpenses = fixedMonthlyExpenses
-                
-                
-                //-----------------------------------------------------------------------------------------------//
-                
-                
-                let budgetId = budget.id.uuidString
-                
-                self.db.collection("Expenses")
-                    .whereField("budgetId", isEqualTo: budgetId)
-                    .getDocuments{snapshot, error in
-                        if error != nil {
-                            print ("Error trying to get the expenses", error)
+                    
+                    for expense in expenses?.documents ?? [] {
+                        let expenseData = expense.data()
+                        
+                        guard
+                            let expenseIdString = expenseData["id"] as? String,
+                            let expenseId = UUID(uuidString: expenseIdString),
+                            let name = expenseData["name"] as? String,
+                            let amount = expenseData["amount"] as? Double,
+                            let timestamp = expenseData["date"] as? Timestamp,
+                            let categoryRaw = expenseData["categoryRaw"] as? String else{
+                            print("Expense fetched data is invalie")
                             return
                         }
                         
-                        guard let documents = snapshot?.documents else {
-                            print("Error fetching the documents", error ?? "")
-                            return
-                        }
-                        
-                        var expenses: [Expense] = []
-                        
-                        for document in documents {
-                            let data = document.data()
-                            
-                            guard
-                                let idString = data["id"] as? String,
-                                let id = UUID(uuidString: idString),
-                                let name = data["name"] as? String,
-                                let amount = data["amount"] as? Double,
-                                let categoryRaw = data["categoryRaw"] as? String,
-                                let timestamp = data["date"] as? Timestamp
-                            else {
-                                continue
+                        let currentExpense = Expense(name: name, amount: amount, id: expenseId)
+                        Mirror(reflecting: expense).children.forEach { child in
+                            if child.label == "date" {
+                                (child.value as? NSObject)?.setValue(timestamp.dateValue(), forKey: "date")
                             }
-                            
-                            let category = Categories(rawValue: categoryRaw) ?? .other
-                            let expense = Expense(name: name, amount: amount, category: category)
-                            
-                            //again here, we need the id, and appearently it doesn't work with time either so we have
-                            //do the same with the time for it to work. This has to be done as the creation of these
-                            //objectes of time, UUID have their own init with default value but thankfuly they
-                            //are of type NSObject
-                            Mirror(reflecting: expense).children.forEach { child in
-                                if child.label == "id" {
-                                    (child.value as? NSObject)?.setValue(id, forKey: "id")
-                                }
-                                if child.label == "date" {
-                                    (child.value as? NSObject)?.setValue(timestamp.dateValue(), forKey: "date")
-                                }
-                            }
-                            
-                            expense.setBudget(budget: budget)
-                            expenses.append(expense)
-                            budget.expensesList.append(expense)
-                            
                         }
+                        currentExpense.categoryRaw = categoryRaw
+                        currentExpense.budget = budget
+                        currentExpense.addToSwiftData()
+                        budget.expensesList.append(currentExpense)
                         
                     }
-                budgets.append(budget)
-            }
-            budgets.forEach{budget in
-                budget.addToSwiftData()
-            }
+                    
+                }
+
+            budget.addToSwiftData()
+            
         }
+        
     }
     func addExpense(expense: Expense){
         let newExpenseRef = db.collection("Expenses").document()
@@ -200,6 +323,7 @@ class FirestoreDBManager {
             "amount": expense.amount,
             "date": Timestamp(date: expense.date),
             "categoryRaw": expense.categoryRaw,
+
 
             "budgetId": expense.budget?.id.uuidString ?? "",
             "paidBy": expense.paidBy]
@@ -218,7 +342,7 @@ class FirestoreDBManager {
             "amount": expense.amount,
             "date": Timestamp(date: expense.date),
             "categoryRaw": expense.categoryRaw,
-            "budgetId": expense.budget?.id.uuidString,
+            "budgetId": expense.budget?.id.uuidString ?? "",
         ]) {error in
             print("Error updating expense in Firestore Database:" , error ?? "No error")
         }
@@ -231,6 +355,42 @@ class FirestoreDBManager {
         }
     }
     
+    
+    func fetchExpense(expenseId: UUID, completion: @escaping (Expense?) -> Void) {
+        db.collection("Expenses")
+            .document(expenseId.uuidString)
+            .getDocument { document, error in
+            if let error = error {
+                print("Error fetching expense: \(error)")
+                completion(nil)
+                return
+            }
+            
+            guard
+                let document = document,
+                document.exists,
+                let expenseData = document.data(),
+                let name = expenseData["name"] as? String,
+                let amount = expenseData["amount"] as? Double,
+                let timestamp = expenseData["date"] as? Timestamp,
+                let categoryRaw = expenseData["categoryRaw"] as? String,
+                let budgetIdString = expenseData["budgetId"] as? String,
+                let budgetId = UUID(uuidString: budgetIdString) else {
+                print("Invalid expense data or document doesn't exist")
+                completion(nil)
+                return
+            }
+            
+            let expense = Expense(name: name, amount: amount, id: expenseId)
+            expense.categoryRaw = categoryRaw
+            
+            Mirror(reflecting: expense).children.forEach { child in
+                if child.label == "date" {
+                    (child.value as? NSObject)?.setValue(timestamp.dateValue(), forKey: "date")
+                }
+            }
+        }
+    }
     func updateExpensesForBudget(budget: Budget) {
         let batch = db.batch()
         
@@ -279,5 +439,15 @@ extension Expense {
     
     func deleteFromFirebase() async{
         FirestoreDBManager.shared.deleteExpense(expenseId: self.id)
+    }
+}
+
+extension User {
+    func addToFirebase(){
+        FirestoreDBManager.shared.addUser(user: self)
+    }
+    
+    func deleteFromFirebase() async{
+        try? await FirestoreDBManager.shared.deleteUser(userID: self.id)
     }
 }

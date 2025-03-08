@@ -30,6 +30,7 @@ class DatabaseManager<T: PersistentModel> {
     }
     
     func addItem(item: T) {
+        print("I am being called")
         model?.insert(item)
         try? model?.save()
         print (item)

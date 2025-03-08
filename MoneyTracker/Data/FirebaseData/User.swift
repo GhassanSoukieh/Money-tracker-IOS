@@ -7,15 +7,67 @@
 
 import Foundation
 import SwiftData
+import CryptoKit
+
 
 @Model
 class User {
-    var id = UUID()
+    
+    static let shared = User()
+    
+    
+    var id: UUID
     var userName: String
     var password: String
+    var isLoggedIn: Bool = false
+    @Relationship(deleteRule: .cascade)
+    var Budgets: [Budget] = []
+    var userFBToken: String?
     
-    init(userName: String, password: String) {
+    
+    private init() {
+        
+        let users: [User] = Container.fetchItems()
+        if users.count > 0 {
+            print("The user exists")
+            self.isLoggedIn = true
+            self.userName = users[0].userName
+            self.password = users[0].password
+            self.id = users[0].id
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                User.shared.addToFirebase()
+            }
+        }else{
+            self.userName = ""
+            self.password = ""
+            self.id = UUID()
+        }
+        
+        
+    }
+    
+    func configure(userName: String, password: String) {
         self.userName = userName
-        self.password = password
+        self.password = hashPassword(password: password)
+        self.id = UUID()
+    }
+    
+    //https://tanaschita.com/swift-hash-functions/
+    func hashPassword(password: String) -> String {
+        let data = Data(password.utf8)
+        let hash = SHA256.hash(data: data)
+        return hash.compactMap { String(format: "%02x", $0) }.joined()
+    }
+    //--------------------------------
+    
+    func verifyPassword(password: String) -> Bool {
+        return hashPassword(password: password) == self.password
+    }
+    
+    func reset() {
+        userName = ""
+        password = ""
+        Budgets = []
+        id = UUID()
     }
 }

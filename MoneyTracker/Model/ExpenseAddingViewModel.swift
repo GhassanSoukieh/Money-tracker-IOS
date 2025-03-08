@@ -33,7 +33,11 @@ class ExpenseAddingViewModel{
             if name.isEmpty || amount <= 1 {
                 validation = true
             } else {
+
                 if (expense != nil){
+                    if expense?.category == .income {
+                        expense?.amount = -(expense?.amount ?? 0)
+                    }
                     self.expense?.name = name
                     self.expense?.amount = amount
                     self.expense?.date = selectedDate
@@ -42,8 +46,13 @@ class ExpenseAddingViewModel{
                 }else{
                     let newExpense = Expense(name: self.name, amount: self._amount, category: self.category)
                     newExpense.setBudget(budget: CurrentBudget.currentBudget!)
+                    if newExpense.category == .income {
+                        newExpense.amount = -newExpense.amount
+                    }
+                    //newExpense.addToSwiftData()
                     DataHandlar.expenseHandlar.addItem(item: newExpense)
                     //Container.insertItem(item: newExpense)
+
                     //newExpense.addToSwiftData()
                     if User.shared.isLoggedIn{
                         newExpense.addToFirebase()

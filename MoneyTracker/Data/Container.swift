@@ -9,11 +9,12 @@ import Foundation
 import SwiftData
 
 class Container {
+    
     static let modelContainer: ModelContainer = {
         do{
 
-            return try ModelContainer(for: Budget.self, Expense.self, User.self, OtherUser.self)
 
+            return try ModelContainer(for: Budget.self, Expense.self, User.self, OtherUser.self)
         }catch{
             fatalError("Failed to create model container: \(error)")
         }
@@ -29,6 +30,11 @@ class Container {
     }
     
     static func insertItem <T: PersistentModel>(item: T) {
+        print("I am being called HELLLLLLOOOOO")
+        if (Container.modelContext == nil){
+            print("Model context is nil!!!")
+        }
+        print(Container.modelContext.container)
         Container.modelContext.insert(item)
         try? Container.modelContext.save()
     }
@@ -72,6 +78,16 @@ extension Expense {
          */
         Container.insertItem(item: self)
         //DataHandlar.expenseHandlar.addItem(item: self)
+    }
+    
+    func deleteFromSwiftData() {
+        Container.deleteItem(item: self)
+    }
+}
+
+extension User {
+    func addToSwiftData() {
+        Container.insertItem(item: self)
     }
     
     func deleteFromSwiftData() {
