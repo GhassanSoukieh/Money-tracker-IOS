@@ -10,23 +10,25 @@ import SwiftData
 
 class Container {
     
-    static let modelContainer: ModelContainer = {
+    /*static let modelContainer: ModelContainer = {
         do{
-
-
-            return try ModelContainer(for: Budget.self, Expense.self, User.self, OtherUser.self)
+            return try ModelContainer(for: Budget.self, Expense.self, User.self, OtherUser.self, PaidBy.self)
         }catch{
+            print("SwiftData error details: \(error)")
+            print("Underlying error: \((error as NSError).userInfo)")
             fatalError("Failed to create model container: \(error)")
         }
-    }()
+    }()*/
     
     static var modelContext: ModelContext!
     
-    
-    @MainActor
-    static func initialize(){
+    /*static func initialize(){
         Container.modelContext = Container.modelContainer.mainContext
-        
+    }*/
+    
+    static func initialize(container: ModelContainer){
+        Container.modelContext = ModelContext(container)
+        //Container.modelContext = Container.modelContainer.mainContext
     }
     
     static func insertItem <T: PersistentModel>(item: T) {
@@ -35,7 +37,7 @@ class Container {
             print("Model context is nil!!!")
         }
         print(Container.modelContext.container)
-        Container.modelContext.insert(item)
+        //Container.modelContext.insert(item)
         try? Container.modelContext.save()
     }
     

@@ -28,7 +28,7 @@ struct ItemExpenseDisplay: View {
                     .font(Font.custom(font.fontStyle, size: 16))
                 Spacer()
                 
-                Text(String(format: "%.0f", expense.amount) + " " + budget.currencyString)
+                Text(String(format: "%.0f", abs(expense.amount)) + " " + budget.currencyString)
                     .font(Font.custom(font.fontStyle, size: 16))
                 Spacer()
                 Text (expense.date, style: .date)

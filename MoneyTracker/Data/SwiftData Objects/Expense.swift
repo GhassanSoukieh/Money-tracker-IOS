@@ -22,7 +22,7 @@ final class Expense: Identifiable {
     var budget: Budget?
     
     @Relationship(deleteRule: .cascade)
-    var paidBy: [PaidByEntry] = []
+    var paidBy: [PaidBy] = []
     
     
     var category: Categories {
@@ -30,6 +30,8 @@ final class Expense: Identifiable {
         set { categoryRaw = newValue.rawValue }
     }
     
+    
+    var notes: String?
 
     init(name: String, amount: Double, category: Categories = .other, id: UUID = UUID(), date: Date = Date()) {
         self.name = name
@@ -49,13 +51,15 @@ final class Expense: Identifiable {
 
 
 @Model
-final class PaidByEntry {
+final class PaidBy {
+    @Attribute(.unique) var id: UUID
     var name: String
     var amount: Double
 
-    init(name: String, amount: Double) {
+    init(name: String, amount: Double, id: UUID = UUID()) {
         self.name = name
         self.amount = amount
+        self.id = id
     }
 }
 

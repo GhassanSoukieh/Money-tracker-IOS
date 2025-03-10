@@ -23,14 +23,16 @@ class User {
     @Relationship(deleteRule: .cascade)
     var Budgets: [Budget] = []
     var userFBToken: String?
-    
-    
+    //Budget ID
+    var invites: [String] = []
+    var handledInvites: Bool = false
     private init() {
         
         let users: [User] = Container.fetchItems()
         if users.count > 0 {
+            
             print("The user exists")
-            self.isLoggedIn = true
+            self.isLoggedIn = users[0].isLoggedIn
             self.userName = users[0].userName
             self.password = users[0].password
             self.id = users[0].id
@@ -45,6 +47,7 @@ class User {
         
         
     }
+    
     
     func configure(userName: String, password: String) {
         self.userName = userName
@@ -67,7 +70,13 @@ class User {
     func reset() {
         userName = ""
         password = ""
-        Budgets = []
+        Budgets.removeAll()
         id = UUID()
+        let budgets: [Budget] = Container.fetchItems()
+        budgets.forEach{budget in
+            budget.deleteFromSwiftData()
+        }
+        isLoggedIn = false
+        
     }
 }

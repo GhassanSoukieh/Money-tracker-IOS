@@ -106,6 +106,7 @@ struct BudgetCreator: View {
                         
                         DataHandlar.budgetHandlar.addItem(item: viewModel.newBudget)
                         CurrentBudget.currentBudget = viewModel.newBudget
+                        User.shared.Budgets.append(CurrentBudget.currentBudget!)
                         print ("Before navigation" , CurrentBudget.currentBudget!.budgetName)
                         youCanNavigate = true
                     }

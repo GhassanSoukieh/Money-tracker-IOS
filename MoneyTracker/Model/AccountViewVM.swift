@@ -18,6 +18,7 @@ class AccountViewVM {
     var userLoggedIn: Bool = User.shared.isLoggedIn{
         didSet{
             User.shared.isLoggedIn = userLoggedIn
+            User.shared.deleteFromSwiftData()
             if userLoggedIn == false{
                 User.shared.reset()
             }
@@ -38,13 +39,14 @@ class AccountViewVM {
         }else{
             FirestoreDBManager.shared.checkForUser(userName: self.username, password: User.shared.hashPassword(password: self.password)){exists in
                 if exists{
-                    FirestoreDBManager.shared.fetchUser(userName: self.username, password: self.password)
-                    let budgets: [Budget] = Container.fetchItems()
-                    budgets.forEach {budget in
-                        budget.user = User.shared
-                        budget.addToFirebase()
-                    }
-                    self.userLoggedIn.toggle()
+                    FirestoreDBManager.shared.fetchUser(userName: self.username, password: self.password){_ in 
+                        let budgets: [Budget] = Container.fetchItems()
+                        budgets.forEach {budget in
+                            budget.user = User.shared
+                            budget.addToFirebase()
+                        }
+                        self.userLoggedIn.toggle()
+                    } 
                 }else{
                     self.userNotFound = true
                 }

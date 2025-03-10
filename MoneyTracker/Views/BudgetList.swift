@@ -12,7 +12,7 @@ struct BudgetList: View {
     
     init(){
 
-        Container.initialize()
+        //Container.initialize()
         let budgets: [Budget] = Container.fetchItems()
         isEmpty = budgets.isEmpty
     }
@@ -63,7 +63,7 @@ struct BudgetList: View {
                 Text("There is no budget to display, you will be navigated to the creation menu")
             }
             .onChange(of: budgets){
-                Container.initialize()
+                //Container.initialize()
                 let budgets: [Budget] = Container.fetchItems()
                 isEmpty = budgets.isEmpty
             }

@@ -9,17 +9,44 @@ import SwiftUI
 
 struct Lobby: View {
     @State var viewModel = LobbyVM()
+    @Binding var done: Bool
     var body: some View {
-        ForEach(viewModel.users, id: \.self.id) { user in
+        VStack{
+            ForEach(viewModel.users, id: \.self.id) { user in
+                HStack{
+                    Text(user.name)
+                    Spacer()
+                    Text(viewModel.hasInvitations(user: user) ?"Invitation sent"  : "Invite")
+                        .padding(.horizontal , 30)
+                        .padding(.vertical , 10)
+                        .background(Color.blue)
+                        .foregroundColor(.white)
+                        .cornerRadius(10)
+                        .onTapGesture {
+                            if !viewModel.hasInvitations(user: user){
+                                viewModel.sendInvite(user: user)
+                            }
+                        }
+                }
+            }
             HStack{
-                Text(user.name)
                 Spacer()
-                
+                Text("Done")
+                    .padding(.horizontal , 30)
+                    .padding(.vertical , 10)
+                    .background(Color.blue)
+                    .foregroundColor(.white)
+                    .cornerRadius(10)
+                    .onTapGesture {
+                        print(done)
+                        done.toggle()
+                    }
             }
         }
+        
     }
 }
 
 #Preview {
-    Lobby()
+    //Lobby()
 }

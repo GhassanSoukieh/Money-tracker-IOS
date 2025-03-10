@@ -6,11 +6,24 @@
 //
 
 import SwiftUI
+import SwiftData
+
 @main
 struct MoneyTrackerApp: App {
     
+    let modelContainer: ModelContainer = {
+        do{
+            return try ModelContainer(for: Budget.self, Expense.self, User.self, OtherUser.self, PaidBy.self)
+        }catch{
+            print("SwiftData error details: \(error)")
+            print("Underlying error: \((error as NSError).userInfo)")
+            fatalError("Failed to create model container: \(error)")
+        }
+    }()
+    
     init(){
-        Container.initialize()
+        //Container.initialize()
+        Container.initialize(container: modelContainer)
     }
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
    
@@ -20,7 +33,7 @@ struct MoneyTrackerApp: App {
             ContentView().task{
                 await askForPermission()
             }
-                .modelContainer(for: [Expense.self, Budget.self])
+            .modelContainer(modelContainer)
         }
         
     }

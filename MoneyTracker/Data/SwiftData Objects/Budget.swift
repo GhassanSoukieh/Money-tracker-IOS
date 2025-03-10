@@ -19,10 +19,7 @@ final class Budget : Identifiable {
     
     @Relationship
     var expensesList: [Expense] = []
-    
-    
 
-    
     var isShared: Bool
 
     @Relationship(deleteRule: .cascade)

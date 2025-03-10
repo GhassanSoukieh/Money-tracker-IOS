@@ -10,14 +10,18 @@ import SwiftData
 
 @Model
 final class OtherUser: Identifiable {
-    var id: UUID
+    
+    @Attribute(.unique) var id: UUID
     var name: String
     
     @Relationship(inverse: \Budget.otherUsers)
     var budget: Budget?
     
-    init(name: String, id: UUID) {
+    //Budget ID
+    var invites: [String] = []
+    init(name: String, id: UUID = UUID()) {
         self.name = name
         self.id = id
     }
 }
+

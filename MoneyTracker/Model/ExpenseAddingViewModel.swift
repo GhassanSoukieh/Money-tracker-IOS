@@ -49,8 +49,8 @@ class ExpenseAddingViewModel{
                     if newExpense.category == .income {
                         newExpense.amount = -newExpense.amount
                     }
-                    //newExpense.addToSwiftData()
-                    DataHandlar.expenseHandlar.addItem(item: newExpense)
+                    newExpense.addToSwiftData()
+                    //DataHandlar.expenseHandlar.addItem(item: newExpense)
                     //Container.insertItem(item: newExpense)
 
                     //newExpense.addToSwiftData()

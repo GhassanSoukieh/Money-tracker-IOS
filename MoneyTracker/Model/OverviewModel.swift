@@ -33,6 +33,10 @@ class OverviewModel {
         Double(budgetDisplay - Int(monthlyExpensesTotal))
     }
     
+    var budgetsEmpty: Bool {
+        let budgets: [Budget] = Container.fetchItems()
+        return budgets.isEmpty
+    }
     var isShowingLobby = false
     init() {
         self.targtedBudgt = Budget()

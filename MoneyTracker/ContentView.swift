@@ -19,19 +19,13 @@ struct ContentView: View {
         VStack{
             OverView()
                 .onAppear(){
-                    Container.initialize()
+                    //Container.initialize()
                     if let budget = budgets.first{
                         CurrentBudget.currentBudget = budget
                         //budget.addToFirebase()
                         
                     }
                     
-                }
-            
-                .task {
-                    let budget = budgets.first
-                    
-                    //await budget!.deleteFromFirebase()
                 }
             
         }

@@ -21,7 +21,7 @@ struct OverView: View {
     @State var isEmpty: Bool
     
     init(){
-        Container.initialize()
+        //Container.initialize()
         let budgets2: [Budget] = Container.fetchItems()
         isEmpty = budgets2.isEmpty
     }
@@ -63,8 +63,10 @@ struct OverView: View {
                                 .font(.system(size: 20))
                         }
                         Image(systemName: "plus.circle")
+                            .foregroundColor(.blue)
                             .onTapGesture {
                                 overviewModel.isShowingLobby.toggle()
+                                print("Should be showing the lobby")
                             }
                     }
                     
@@ -154,6 +156,23 @@ struct OverView: View {
                             
                         }
                 }
+                if overviewModel.isShowingLobby {
+                    Lobby(done: $overviewModel.isShowingLobby)
+                        .frame(height: 400)
+                        .padding()
+                        .zIndex(500)
+                        .background(Color.gray)
+                        .cornerRadius(30)
+                }
+                
+                if !User.shared.handledInvites && !User.shared.invites.isEmpty {
+                    BudgetInvitations()
+                        .frame(height: 400)
+                        .padding()
+                        .zIndex(500)
+                        .background(Color.gray)
+                        .cornerRadius(30)
+                }
             }
             
         }
@@ -172,6 +191,10 @@ struct OverView: View {
         
         .onChange(of: expenses){
             overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget ?? Budget())
+        }
+        .onChange(of: budgets){
+            overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget ?? Budget())
+            isEmpty = overviewModel.budgetsEmpty
         }
         .alert("No Budgets", isPresented: $isEmpty) {
             Button("Got it") {

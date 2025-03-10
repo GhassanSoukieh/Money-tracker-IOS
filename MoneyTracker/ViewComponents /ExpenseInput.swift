@@ -40,7 +40,7 @@ struct ExpenseInput: View {
             HStack{
                 Text ("Date")
                     .font(Font.custom(font.fontStyle, size: 18))
-                DatePicker("" , selection : Binding(get: {viewModel.selectedDate}, set: {viewModel.selectedDate = $0}) , displayedComponents: .date )
+                DatePicker("" , selection : $viewModel.selectedDate , displayedComponents: .date )
                     .font(Font.custom(font.fontStyle, size: 18))
                 
             }
