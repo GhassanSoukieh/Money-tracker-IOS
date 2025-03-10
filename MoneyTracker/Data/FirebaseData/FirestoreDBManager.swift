@@ -12,7 +12,7 @@ class FirestoreDBManager {
     let ref = Database.database().reference()
     private let db = Firestore.firestore()
     static let shared = FirestoreDBManager()
-    let dbInvites = Database.database().reference(withPath: "Users/\(User.shared.id.uuidString)/invites")
+    //let dbInvites = Database.database().reference(withPath: "Users/\(User.shared.id.uuidString)/invites")
     //lazy var inviteHandlar = dbInvites.observe(.value)
     private init () {}
     
@@ -152,7 +152,7 @@ class FirestoreDBManager {
                     return
                 }
                 
-
+                
                 User.shared.configure(userName: userName, password: password)
                 
                     Mirror(reflecting: User.shared).children.forEach { child in

@@ -25,7 +25,7 @@ final class Budget : Identifiable {
     @Relationship(deleteRule: .cascade)
     var otherUsers: [OtherUser] = []
     
-    @Relationship(inverse: \User.Budgets)
+    @Relationship(inverse: \User.budgets)
     var user: User?
     
 
@@ -58,3 +58,73 @@ final class Budget : Identifiable {
     
 }
 
+enum BudgetKeys: String {
+    case id
+    case budgetName
+    case monthlyIncome
+    case currencyString
+    case fixedMonthlyExpenses
+    case isShared
+    case userId
+    case otherUsers
+    
+    static func asKeys() -> [BudgetKeys] {
+        return [.id, .budgetName, .monthlyIncome, .currencyString, .fixedMonthlyExpenses, .isShared, .userId, .otherUsers]
+    }
+}
+
+
+
+extension Budget {
+    func toFirestoreDictionary() -> [String: Any] {
+        var dictionary: [String: Any] = [
+            BudgetKeys.id.rawValue: id.uuidString,
+            BudgetKeys.budgetName.rawValue: budgetName,
+            BudgetKeys.monthlyIncome.rawValue: monthlyIncome,
+            BudgetKeys.currencyString.rawValue: currencyString,
+            BudgetKeys.fixedMonthlyExpenses.rawValue: fixedMonthlyExpenses,
+            BudgetKeys.isShared.rawValue: isShared
+        ]
+        
+        // Add user ID if available
+        if let userId = user?.id.uuidString {
+            dictionary[BudgetKeys.userId.rawValue] = userId
+        }
+        
+        // Convert other users to array of IDs if needed
+        if !otherUsers.isEmpty {
+            dictionary[BudgetKeys.otherUsers.rawValue] = otherUsers.map { $0.id.uuidString }
+        }
+        
+        return dictionary
+    }
+    
+    static func fromFirestoreDictionary(_ data: [String: Any]) -> Budget? {
+        guard let idString = data[BudgetKeys.id.rawValue] as? String,
+              let id = UUID(uuidString: idString),
+              let budgetName = data[BudgetKeys.budgetName.rawValue] as? String,
+              let monthlyIncome = data[BudgetKeys.monthlyIncome.rawValue] as? Double,
+              let currencyString = data[BudgetKeys.currencyString.rawValue] as? String else {
+            return nil
+        }
+        
+        // Create currency from string
+        guard let currency = Currency(rawValue: currencyString) else {
+            return nil
+        }
+        
+        let budget = Budget(budgetName: budgetName, monthlyIncome: monthlyIncome, currency: currency, id: id)
+        
+        // Set optional properties if available
+        if let fixedExpenses = data[BudgetKeys.fixedMonthlyExpenses.rawValue] as? Double {
+            budget.fixedMonthlyExpenses = fixedExpenses
+        }
+        
+        if let isShared = data[BudgetKeys.isShared.rawValue] as? Bool {
+            budget.isShared = isShared
+        }
+        
+        
+        return budget
+    }
+}
