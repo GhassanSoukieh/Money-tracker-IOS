@@ -105,11 +105,13 @@ extension Budget {
               let budgetName = data[BudgetKeys.budgetName.rawValue] as? String,
               let monthlyIncome = data[BudgetKeys.monthlyIncome.rawValue] as? Double,
               let currencyString = data[BudgetKeys.currencyString.rawValue] as? String else {
+            print("Couldn't convert data to Budget from firebase")
             return nil
         }
         
         // Create currency from string
         guard let currency = Currency(rawValue: currencyString) else {
+            print("Couldn't convert currency")
             return nil
         }
         

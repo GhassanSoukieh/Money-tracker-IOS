@@ -21,7 +21,8 @@ class User {
     var budgets: [Budget] = []
     
     var userFBToken: String?
-    var invites: [String] = []
+    @Relationship(deleteRule: .cascade)
+    var invites: [Invite] = []
     var handledInvites: Bool = false
     
     init(userName: String = "", password: String = "", id: UUID = UUID()) {
@@ -55,19 +56,36 @@ class User {
     
 }
 
+@Model
+class Invite {
+    var id: UUID
+    
+    @Relationship(inverse: \User.invites)
+    var inviteId: String
+
+    
+    init(id: UUID = UUID(), inviteId: String) {
+        self.id = id
+        self.inviteId = inviteId
+    }
+}
+
+
 enum UserKeys: String {
     case id
     case userName
     case password
     case token = "userFBToken"
     case invites
+    case inviteId
     case isLoggedIn
     case handledInvites
     
     static func asKeys() -> [UserKeys] {
-        return [.id, .userName, .password, .token, .invites, .isLoggedIn, .handledInvites]
+        return [.id, .userName, .password, .token, .invites, .inviteId, .isLoggedIn, .handledInvites]
     }
 }
+
 
 extension User {
     func toFirestoreDictionary() -> [String: Any] {
@@ -76,7 +94,8 @@ extension User {
             UserKeys.userName.rawValue: userName,
             UserKeys.password.rawValue: password,
             UserKeys.token.rawValue: userFBToken ?? "",
-            UserKeys.invites.rawValue: invites,
+            UserKeys.invites.rawValue: invites.map { $0.id.uuidString },
+            UserKeys.inviteId.rawValue: invites.map { $0.inviteId },
             UserKeys.isLoggedIn.rawValue: isLoggedIn,
             UserKeys.handledInvites.rawValue: handledInvites
         ]
@@ -93,12 +112,27 @@ extension User {
         let user = User(userName: userName, password: "", id: id)
         user.password = password
         user.userFBToken = data[UserKeys.token.rawValue] as? String
-        user.invites = data[UserKeys.invites.rawValue] as? [String] ?? []
+        
+        // Handle invites
+        if let inviteIds = data[UserKeys.invites.rawValue] as? [String],
+           let inviteStrings = data[UserKeys.inviteId.rawValue] as? [String],
+           inviteIds.count == inviteStrings.count {
+            for i in 0..<inviteIds.count {
+                if let inviteUUID = UUID(uuidString: inviteIds[i]) {
+                    let invite = Invite(id: inviteUUID, inviteId: inviteStrings[i])
+                    user.invites.append(invite)
+                }
+            }
+        }
+        
         user.isLoggedIn = data[UserKeys.isLoggedIn.rawValue] as? Bool ?? false
         user.handledInvites = data[UserKeys.handledInvites.rawValue] as? Bool ?? false
         
         return user
     }
+    
+    static func currentUser() -> User {
+        return UserManager.shared.user
+    }
 }
-
 

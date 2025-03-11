@@ -13,8 +13,8 @@ struct BudgetInvitations: View {
     
     init() {
         self._isDismissed = Binding(
-            get: { User.shared.handledInvites },
-            set: { User.shared.handledInvites = $0 })
+            get: { User.currentUser().handledInvites },
+            set: { User.currentUser().handledInvites = $0 })
     }
     var body: some View {
         

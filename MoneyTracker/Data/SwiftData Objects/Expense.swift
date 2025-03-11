@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftData
+import FirebaseCore
 
 @Model
 final class Expense: Identifiable {
@@ -118,7 +119,7 @@ extension Expense {
             ExpenseKeys.id.rawValue: id.uuidString,
             ExpenseKeys.name.rawValue: name,
             ExpenseKeys.amount.rawValue: amount,
-            ExpenseKeys.date.rawValue: date,
+            ExpenseKeys.date.rawValue: Timestamp(date: date),
             ExpenseKeys.categoryRaw.rawValue: categoryRaw
         ]
         
@@ -132,40 +133,51 @@ extension Expense {
             dictionary[ExpenseKeys.notes.rawValue] = notes
         }
         
-        // Convert paidBy array to array of dictionaries. This is used structure the data for the firebase to take and work with effectivly 
+        // Convert paidBy array to array of dictionaries. This is used structure the data for the firebase to take and work with effectivly
         if !paidBy.isEmpty {
             dictionary[ExpenseKeys.paidBy.rawValue] = paidBy.map { paidByToFirestoreDictionary($0) }
         }
         
         return dictionary
     }
+    
+    static func expenseFromFirestoreDictionary(_ data: [String: Any]) -> Expense? {
+        guard let idString = data[ExpenseKeys.id.rawValue] as? String,
+              let id = UUID(uuidString: idString),
+              let name = data[ExpenseKeys.name.rawValue] as? String,
+              let amount = data[ExpenseKeys.amount.rawValue] as? Double,
+              let categoryRaw = data[ExpenseKeys.categoryRaw.rawValue] as? String else {
+            return nil
+        }
+        
+        // Handle Firebase timestamp
+        let date: Date
+        if let dateTimestamp = data[ExpenseKeys.date.rawValue] as? Timestamp {
+            date = dateTimestamp.dateValue()
+        } else if let dateTimestamp = data[ExpenseKeys.date.rawValue] as? Date {
+            date = dateTimestamp
+        } else {
+            return nil
+        }
+        
+        let expense = Expense(name: name, amount: amount, id: id, date: date)
+        expense.categoryRaw = categoryRaw
+        
+        
+        if let notes = data[ExpenseKeys.notes.rawValue] as? String {
+            expense.notes = notes
+        }
+        
+        
+        if let paidByArray = data[ExpenseKeys.paidBy.rawValue] as? [[String: Any]] {
+            expense.paidBy = paidByArray.compactMap { paidByFromFirestoreDictionary($0) }
+        }
+        
+        
+        
+        return expense
+    }
 }
 
 
-func expenseFromFirestoreDictionary(_ data: [String: Any]) -> Expense? {
-    guard let idString = data[ExpenseKeys.id.rawValue] as? String,
-          let id = UUID(uuidString: idString),
-          let name = data[ExpenseKeys.name.rawValue] as? String,
-          let amount = data[ExpenseKeys.amount.rawValue] as? Double,
-          let dateTimestamp = data[ExpenseKeys.date.rawValue] as? Date,
-          let categoryRaw = data[ExpenseKeys.categoryRaw.rawValue] as? String else {
-        return nil
-    }
-    
-    let expense = Expense(name: name, amount: amount, id: id, date: dateTimestamp)
-    expense.categoryRaw = categoryRaw
-    
-    
-    if let notes = data[ExpenseKeys.notes.rawValue] as? String {
-        expense.notes = notes
-    }
-    
-    
-    if let paidByArray = data[ExpenseKeys.paidBy.rawValue] as? [[String: Any]] {
-        expense.paidBy = paidByArray.compactMap { paidByFromFirestoreDictionary($0) }
-    }
-    
-    
-    
-    return expense
-}
+

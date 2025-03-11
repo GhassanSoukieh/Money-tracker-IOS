@@ -15,44 +15,32 @@ class AccountViewVM {
     var isSignUp: Bool = false
     var inputIsEmpty = false
     var userNotFound: Bool = false
-    var userLoggedIn: Bool = User.shared.isLoggedIn{
+    var userLoggedIn: Bool = UserManager.shared.user.isLoggedIn{
         didSet{
-            User.shared.isLoggedIn = userLoggedIn
-            User.shared.deleteFromSwiftData()
-            if userLoggedIn == false{
-                User.shared.reset()
-            }
-            User.shared.addToSwiftData()
+            //userLoggedIn = User.currentUser().isLoggedIn
         }
     }
 
     func authenticate() {
         if isSignUp {
-            User.shared.configure(userName: self.username, password: self.password)
-            User.shared.addToFirebase()
-            let budgets: [Budget] = Container.fetchItems()
-            budgets.forEach {budget in
-                budget.user = User.shared
-                budget.addToFirebase()
-            }
-            userLoggedIn.toggle()
+            UserManager.shared.signUp(userName: self.username, password: self.password)
         }else{
-            FirestoreDBManager.shared.checkForUser(userName: self.username, password: User.shared.hashPassword(password: self.password)){exists in
+            let user = User(userName: self.username, password: self.password)
+            FirestoreDBManager.shared.checkForUser(userName: user.userName, password: user.password){exists in
                 if exists{
-                    FirestoreDBManager.shared.fetchUser(userName: self.username, password: self.password){_ in 
-                        let budgets: [Budget] = Container.fetchItems()
-                        budgets.forEach {budget in
-                            budget.user = User.shared
-                            budget.addToFirebase()
-                        }
-                        self.userLoggedIn.toggle()
-                    } 
+                    UserManager.shared.login(user: user)
+                    self.userLoggedIn = true
                 }else{
                     self.userNotFound = true
                 }
             }
             
         }
+    }
+    
+    func logout(){
+        userLoggedIn.toggle()
+        UserManager.shared.logout()
     }
     
     func toggleAuthMode() {

@@ -39,36 +39,7 @@ struct OverView: View {
                     Spacer()
                         .frame(height: 30)
                     
-                    HStack{
-                        Menu {
-                            ForEach(budgets, id: \.self) { budget in
-                                Button(budget.budgetName) {
-                                    CurrentBudget.configure(budget: budget)
-                                    CurrentBudget.currentBudget = budget
-                                    overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
-                                    print ("when selcting" , CurrentBudget.currentBudget!.budgetName)
-                                }
-                                .padding()
-                            }
-                            NavigationLink(destination: BudgetCreator()){
-                                HStack(alignment: .center){
-                                    Spacer()
-                                    Image (systemName: "plus")
-                                    Spacer()
-                                        .foregroundStyle(.blue)
-                                }
-                            }
-                        } label: {
-                            Text(overviewModel.budgetName)
-                                .font(.system(size: 20))
-                        }
-                        Image(systemName: "plus.circle")
-                            .foregroundColor(.blue)
-                            .onTapGesture {
-                                overviewModel.isShowingLobby.toggle()
-                                print("Should be showing the lobby")
-                            }
-                    }
+                    OverViewHeader(overviewModel: $overviewModel)
                     
                     Text("\(overviewModel.currentMonthAsString)")
                         .foregroundColor(.gray)
@@ -95,35 +66,10 @@ struct OverView: View {
                             }
                     }
                     
-                    GeometryReader {geometry in
-                        ZStack(alignment: .leading){
-                            Rectangle()
-                                .frame(height: 30)
-                                .cornerRadius(30)
-                                .padding()
-                                .foregroundColor(.gray)
-                                .overlay{
-                                    HStack{
-                                        Spacer()
-                                            .frame(width: geometry.size.width * CGFloat(overviewModel.progression) * 0.9)
-                                    }.padding(2)
-                                }
-                        }
-                        
-                        Rectangle()
-                            .frame(width: geometry.size.width*0.92*CGFloat(overviewModel.progression), height: 30)
-                            .cornerRadius(30)
-                            .padding()
-                            .foregroundColor(.blue)
-                        
-                        Text("\(Int(overviewModel.restOfBudget)) \(overviewModel.currency)").zIndex(2)
-                            .foregroundColor(.white)
-                            .font(.system(size: 14))
-                            .padding(.trailing, 5)
-                            .position(x: geometry.size.width / 2, y: 30)
-                    }
                     
-                    .frame(height: 40)
+                    ProgressionBar(progression: $overviewModel.progression,
+                                   restOfBudget: Binding(get: {overviewModel.restOfBudget}, set: {_ in}), currency: $overviewModel.currency)
+                        .frame(height: 40)
                     Spacer()
                         .frame(height: 50)
                     
@@ -156,6 +102,7 @@ struct OverView: View {
                             
                         }
                 }
+                
                 if overviewModel.isShowingLobby {
                     Lobby(done: $overviewModel.isShowingLobby)
                         .frame(height: 400)
@@ -165,7 +112,7 @@ struct OverView: View {
                         .cornerRadius(30)
                 }
                 
-                if !User.shared.handledInvites && !User.shared.invites.isEmpty {
+                if !User.currentUser().handledInvites && !User.currentUser().invites.isEmpty {
                     BudgetInvitations()
                         .frame(height: 400)
                         .padding()
@@ -173,6 +120,7 @@ struct OverView: View {
                         .background(Color.gray)
                         .cornerRadius(30)
                 }
+                 
             }
             
         }
@@ -181,7 +129,7 @@ struct OverView: View {
             
             print("I am being called")
             if(CurrentBudget.currentBudget == nil){
-                overviewModel.navigatToBudgetCreation = true
+                //overviewModel.navigatToBudgetCreation = true
             }else {
                 overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
             }

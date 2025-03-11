@@ -46,7 +46,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     }
     
     @objc func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
-        User.shared.userFBToken = fcmToken  
+        UserManager.shared.user.userFBToken = fcmToken
         print("Firebase token: \(String(describing: fcmToken))")
     }
 }

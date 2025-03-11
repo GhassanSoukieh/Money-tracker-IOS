@@ -88,7 +88,7 @@ struct AccountView: View {
                     .fontWeight(.semibold)
                 
                 Button(action: {
-                    viewModel.userLoggedIn.toggle()
+                    viewModel.logout()
                 }) {
                     Text("Sign out")
                         .font(.headline)

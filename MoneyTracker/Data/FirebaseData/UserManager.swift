@@ -11,33 +11,56 @@ import Foundation
 
 class UserManager {
     static let shared = UserManager()
-    var user : User?
-    private init() {}
-    
-    func setUser(){
+    var user : User
+    private init() {
         let fetchedUsers: [User] = Container.fetchItems()
         if let hasUser = fetchedUsers.first {
             self.user = hasUser
+        }else{
+            let user = User()
+            self.user = user
+            user.addToSwiftData()
         }
-        
     }
     
     func login(user: User) {
-        
-        let users: [User] = Container.fetchItems()
-        for item in users {
-            item.deleteFromSwiftData()
+        FirestoreDBManager.shared.fetchUser(userName: user.userName, password: user.password) { fetchedUser in
+            
+            guard let newUser = fetchedUser else {
+                print("Error: User not found or invalid credentials.")
+                return
+            }
+
+            User.currentUser().budgets.forEach { budget in
+                budget.user = newUser
+            }
+            
+
+            let oldUser = UserManager.shared.user
+            UserManager.shared.user = newUser
+            oldUser.deleteFromSwiftData()
+            UserManager.shared.user.isLoggedIn = true
+            newUser.addToSwiftData()
         }
-        let updatedUser = user
-        updatedUser.isLoggedIn = true
-        Container.insertItem(item: user)
-        self.user = updatedUser
+        
     }
     
     
-    func logout(user: User) {
+    func logout() {
         user.isLoggedIn = false
+        let budgets: [Budget] = Container.fetchItems()
+        budgets.forEach{budget in
+            budget.deleteFromSwiftData()
+        }
         Container.insertItem(item: user)
+    }
+    
+    
+    func signUp(userName: String, password: String) {
+        self.user.configure(userName: userName, password: password)
+        self.user.isLoggedIn = true
+        self.user.addToSwiftData()
+        self.user.addToFirebase()
     }
     
     
@@ -51,8 +74,11 @@ extension User {
     }
     
     func logout () {
-        UserManager.shared.logout(user: self)
+        UserManager.shared.logout()
     }
     
+    func signUp () {
+        UserManager.shared.signUp(userName: self.userName, password: self.password)
+    }
     
 }

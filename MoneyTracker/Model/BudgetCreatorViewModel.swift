@@ -33,11 +33,28 @@ class BudgetCreatorViewModel{
     
     
     func setBudget(){
-        self.newBudget.budgetName = budgetName
-        self.newBudget.monthlyIncome = monthlyIncome
-        self.newBudget.currencyString = currency.rawValue
-        self.newBudget.fixedMonthlyExpenses = fixedMonthlyExpenses
-        self.newBudget.addToFirebase()
+        if (budgetName.isEmpty || monthlyIncome.isZero){
+            showError = true
+        }
+        else {
+            self.newBudget.budgetName = budgetName
+            self.newBudget.monthlyIncome = monthlyIncome
+            self.newBudget.currencyString = currency.rawValue
+            self.newBudget.fixedMonthlyExpenses = fixedMonthlyExpenses
+            if User.currentUser().isLoggedIn {
+                self.newBudget.addToFirebase()
+            }
+            for expense in newBudget.expensesList {
+                expense.setBudget(budget: newBudget)
+                DataHandlar.expenseHandlar.addItem(item: expense)
+            }
+            
+            DataHandlar.budgetHandlar.addItem(item: newBudget)
+            CurrentBudget.currentBudget = newBudget
+            User.currentUser().budgets.append(CurrentBudget.currentBudget!)
+            print ("Before navigation" , CurrentBudget.currentBudget!.budgetName)
+            youCanNavigate.toggle()
+        }
     }
     
     func calculateTotal(){

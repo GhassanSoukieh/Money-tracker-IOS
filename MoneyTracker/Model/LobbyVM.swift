@@ -15,7 +15,7 @@ class LobbyVM{
         FirestoreDBManager.shared.fetchUsers {users in
             self.users = users
                 .sorted{$0.name < $1.name}
-                .filter{$0.name != User.shared.userName}
+                .filter{$0.name != User.currentUser().userName}
         }
              
     }

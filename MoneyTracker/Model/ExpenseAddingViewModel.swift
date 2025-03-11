@@ -54,7 +54,7 @@ class ExpenseAddingViewModel{
                     //Container.insertItem(item: newExpense)
 
                     //newExpense.addToSwiftData()
-                    if User.shared.isLoggedIn{
+                    if UserManager.shared.user.isLoggedIn{
                         newExpense.addToFirebase()
                     }
                 }

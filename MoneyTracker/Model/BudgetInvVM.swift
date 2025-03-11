@@ -13,8 +13,8 @@ class BudgetInvVM: ObservableObject {
     
     
     init(){
-        User.shared.invites.forEach { invite in
-            FirestoreDBManager.shared.fetchBudget(budgetId: UUID(uuidString: invite)!){ budget in
+        User.currentUser().invites.forEach { invite in
+            FirestoreDBManager.shared.fetchBudget(budgetId: UUID(uuidString: invite.inviteId)!){ budget in
                 if budget == nil {
                     print("THERE IS NO SUCH BUDGET")
                     return
@@ -27,16 +27,16 @@ class BudgetInvVM: ObservableObject {
     func acceptInvite(budget: Budget) {
         budget.isShared = true
         
-        let currentUser = OtherUser(name: User.shared.userName, id: User.shared.id)
+        let currentUser = OtherUser(name: User.currentUser().userName, id: User.currentUser().id)
         budget.otherUsers.append(currentUser)
         let index = budgets.firstIndex(of: budget)!
         budgets.remove(at: index)
-        User.shared.invites.remove(at: index)
+        User.currentUser().invites.remove(at: index)
         budget.updateToFirebase()
         
     }
     
     func dismiss() {
-        FirestoreDBManager.shared.updateInvites(user: User.shared)
+        FirestoreDBManager.shared.updateInvites(user: User.currentUser())
     }
 }

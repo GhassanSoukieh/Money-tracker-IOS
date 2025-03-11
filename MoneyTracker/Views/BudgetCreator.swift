@@ -20,10 +20,7 @@ struct BudgetCreator: View {
     @Query private var expenses: [Expense]
     //---------------------------------------------
     //TextField components:
-    @State var youCanNavigate : Bool = false
-    @State var showError : Bool = false
     @State var viewModel: BudgetCreatorViewModel
-    @State var currency: Currency = .Dollar
     //---------------------------------------------
     
     let font = FontStyle()
@@ -94,25 +91,10 @@ struct BudgetCreator: View {
                 .foregroundColor(.white)
                 .cornerRadius(10)
                 .onTapGesture {
-                    if (viewModel.budgetName.isEmpty || viewModel.monthlyIncome.isZero){
-                        showError = true
-                    }
-                    else {
-                        viewModel.setBudget()
-                        for expense in viewModel.newBudget.expensesList {
-                            expense.setBudget(budget: viewModel.newBudget)
-                            DataHandlar.expenseHandlar.addItem(item: expense)
-                        }
-                        
-                        DataHandlar.budgetHandlar.addItem(item: viewModel.newBudget)
-                        CurrentBudget.currentBudget = viewModel.newBudget
-                        User.shared.Budgets.append(CurrentBudget.currentBudget!)
-                        print ("Before navigation" , CurrentBudget.currentBudget!.budgetName)
-                        youCanNavigate = true
-                    }
+                    viewModel.setBudget()
                 }
             
-            if showError {
+            if viewModel.showError {
                 Text("Budget Name and Monthly Income are required!")
                     .foregroundColor(.red)
                     .padding(.top, 10)
@@ -130,7 +112,7 @@ struct BudgetCreator: View {
         }
         .navigationBarBackButtonHidden(true)
         
-        .navigationDestination(isPresented: $youCanNavigate) {
+        .navigationDestination(isPresented: $viewModel.youCanNavigate) {
             OverView()
         }
     }
