@@ -16,6 +16,9 @@ class UserManager {
         let fetchedUsers: [User] = Container.fetchItems()
         if let hasUser = fetchedUsers.first {
             self.user = hasUser
+            if self.user.isLoggedIn {
+                self.login(user: self.user)
+            }
         }else{
             let user = User()
             self.user = user
@@ -30,9 +33,12 @@ class UserManager {
                 print("Error: User not found or invalid credentials.")
                 return
             }
+            
+            print(newUser.invites)
 
             User.currentUser().budgets.forEach { budget in
                 budget.user = newUser
+                budget.addToFirebase()
             }
             
 

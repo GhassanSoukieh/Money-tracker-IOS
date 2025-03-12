@@ -16,16 +16,19 @@ class LobbyVM{
             self.users = users
                 .sorted{$0.name < $1.name}
                 .filter{$0.name != User.currentUser().userName}
+            print("Users fetched successfully")
         }
              
     }
     
     func sendInvite(user: OtherUser){
-        guard let budgetId = CurrentBudget.currentBudget?.id.uuidString else {
+        guard let budgetId = CurrentBudget.currentBudget?.id.uuidString
+               else {
             print("Unable to get the id of the current budget")
             return
         }
         if let selectedUser = users.firstIndex(of: user){
+            
             users[selectedUser].invites.append(budgetId)
             FirestoreDBManager.shared.inviteUser(user: users[selectedUser], budgetId: budgetId)
         }

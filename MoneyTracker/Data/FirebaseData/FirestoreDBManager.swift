@@ -41,26 +41,33 @@ class FirestoreDBManager {
 
     }
     
-    func inviteUser(user: OtherUser, budgetId: String){
+    func inviteUser(user: OtherUser, budgetId: String) {
         db.collection("Users").document(user.id.uuidString).getDocument { snapshot, error in
             if error != nil {
-                print ("Error fething user: ", error ?? "")
+                print("Error fetching user: ", error ?? "")
+                return
             }
             
             var currentInvites = snapshot?.data()?["invites"] as? [String] ?? []
+            let currentUser = User.currentUser().id.uuidString
             
-            if !currentInvites.contains(budgetId){
+            // Check if this budget ID isn't already in the invites
+            if !currentInvites.contains(budgetId) {
                 currentInvites.append(budgetId)
                 
+                
+                var currentInviteIds = snapshot?.data()?["inviteId"] as? [String] ?? []
+                
+                currentInviteIds.append(currentUser)
                 let dataChanges: [String: Any] = [
-                    "invites": currentInvites
+                    "invites": currentInvites,
+                    "inviteId": currentInviteIds  
                 ]
                 
-                self.db.collection("Users").document(user.id.uuidString).setData(dataChanges, merge: true){error in
+                self.db.collection("Users").document(user.id.uuidString).setData(dataChanges, merge: true) { error in
                     if error != nil {
                         print("Error sending an invite: ", error ?? "")
                     }
-                    
                 }
             }
         }
@@ -240,6 +247,7 @@ class FirestoreDBManager {
                 let userName = data["userName"] as? String ?? "No name"
                 let id = data["id"] as? String
                 users.append(OtherUser(name: userName, id: UUID(uuidString: id ?? "" ) ?? UUID()))
+                print (userName)
             }
             
             completion(users)

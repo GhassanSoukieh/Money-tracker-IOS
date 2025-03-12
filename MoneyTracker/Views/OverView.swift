@@ -19,11 +19,15 @@ struct OverView: View {
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
     @Query private var budgets : [Budget]
     @State var isEmpty: Bool
+    @Binding var handledInvites: Bool
+    @Binding var hasInvitations: Bool
     
     init(){
         //Container.initialize()
         let budgets2: [Budget] = Container.fetchItems()
         isEmpty = budgets2.isEmpty
+        _handledInvites = Binding( get: {User.currentUser().handledInvites}, set: {User.currentUser().handledInvites = $0})
+        _hasInvitations = Binding(get: {User.currentUser().invites.count > 0}, set: {_ in} )
     }
     
     
@@ -103,6 +107,13 @@ struct OverView: View {
                         }
                 }
                 
+                if overviewModel.isShowingLobby || (!User.currentUser().handledInvites && !User.currentUser().invites.isEmpty) {
+                        Color.black.opacity(0.5)
+                            .ignoresSafeArea()
+                            .zIndex(100)
+                    }
+
+                
                 if overviewModel.isShowingLobby {
                     Lobby(done: $overviewModel.isShowingLobby)
                         .frame(height: 400)
@@ -117,7 +128,7 @@ struct OverView: View {
                         .frame(height: 400)
                         .padding()
                         .zIndex(500)
-                        .background(Color.gray)
+                        .background(Color.white)
                         .cornerRadius(30)
                 }
                  

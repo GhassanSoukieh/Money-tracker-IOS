@@ -30,9 +30,10 @@ enum OtherUserKeys: String {
     case name
     case budgetId
     case invites
+    case inviteId
     
     static func asKeys() -> [OtherUserKeys] {
-        return [.id, .name, .budgetId, .invites]
+        return [.id, .name, .budgetId, .invites, inviteId]
     }
 }
 
