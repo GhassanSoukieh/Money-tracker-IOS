@@ -40,11 +40,10 @@ struct ItemExpenseDisplay: View {
                 }
             }
             if isExpanded {
-                Text("Here is the expanded content with animation!")
-                    .padding()
-                    .background(Color.gray.opacity(0.2))
-                    .cornerRadius(8)
-                    .transition(.move(edge: .top).combined(with: .opacity)) // Smooth transition
+                VStack{
+                    ExpenseDetails(expense: $expense)
+                }
+
             }
         }
         .padding(.vertical, 25)

@@ -15,7 +15,6 @@ struct OverView: View {
     
     
     @State var overviewModel = OverviewModel()
-    @Environment(\.modelContext) private var modelContext
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
     @Query private var budgets : [Budget]
     @State var isEmpty: Bool
@@ -106,7 +105,18 @@ struct OverView: View {
                             
                         }
                 }
-                
+                .alert("No Budgets", isPresented: $isEmpty) {
+                    Button("Got it") {
+                        isEmpty = false
+                        overviewModel.navigatToBudgetCreation = true
+                    }
+                    
+                    Button("Log in"){
+                        
+                    }
+                } message: {
+                    Text("There is no budget to display, you will be navigated to the creation menu")
+                }
                 if overviewModel.isShowingLobby || (!User.currentUser().handledInvites && !User.currentUser().invites.isEmpty) {
                         Color.black.opacity(0.5)
                             .ignoresSafeArea()
@@ -153,16 +163,13 @@ struct OverView: View {
         }
         .onChange(of: budgets){
             overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget ?? Budget())
-            isEmpty = overviewModel.budgetsEmpty
+            
+            if overviewModel.budgetsEmpty {
+                overviewModel.navigatToBudgetCreation = false
+                    isEmpty = true
+                }
         }
-        .alert("No Budgets", isPresented: $isEmpty) {
-            Button("Got it") {
-                isEmpty = false
-                overviewModel.navigatToBudgetCreation = true
-            }
-        } message: {
-            Text("There is no budget to display, you will be navigated to the creation menu")
-        }
+
         
         
         

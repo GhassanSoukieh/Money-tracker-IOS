@@ -17,7 +17,7 @@ final class Budget : Identifiable {
     var currencyString: String
     var fixedMonthlyExpenses: Double
     
-    @Relationship
+    @Relationship(deleteRule: .cascade)
     var expensesList: [Expense] = []
 
     var isShared: Bool
