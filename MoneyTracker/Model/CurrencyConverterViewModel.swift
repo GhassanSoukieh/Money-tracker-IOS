@@ -10,7 +10,7 @@ import Foundation
 
 
 class CurrencyConverterViewModel {
-    let currencyFetcher: CurrencyFetcher?
+    var currencyFetcher: CurrencyFetcher?
     let currentCurrency = CurrentBudget.currentBudget?.currencyString ?? ""
     //lazy var currencyTag = Currency.from(string: currentCurrency)
     

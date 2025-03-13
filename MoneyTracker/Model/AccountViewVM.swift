@@ -20,7 +20,7 @@ class AccountViewVM {
     func authenticate() {
         if isSignUp {
             UserManager.shared.signUp(userName: self.username, password: self.password)
-            self.userLoggedIn = true
+            
         }else{
             let user = User(userName: self.username, password: self.password)
             
@@ -40,7 +40,6 @@ class AccountViewVM {
     }
     
     func logout(){
-        userLoggedIn.toggle()
         self.userLoggedIn = false
         UserManager.shared.logout()
     }

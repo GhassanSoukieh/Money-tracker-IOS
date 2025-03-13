@@ -14,7 +14,7 @@ struct AccountView: View {
     
     var body: some View {
         
-       
+        
         NavigationStack {
             
             
@@ -76,6 +76,8 @@ struct AccountView: View {
                                 .cornerRadius(10)
                                 .shadow(radius: 4)
                         }
+                        
+                        
                         .padding(.top, 10)
                         .alert(isPresented: $viewModel.inputIsEmpty) {  // Use .alert() modifier properly
                             Alert(title: Text("Error"), message: Text("Please fill all the fields"), dismissButton: .default(Text("OK")))
@@ -91,21 +93,33 @@ struct AccountView: View {
                                 .underline()
                         }
                         .padding(.top, 5)
-                    }
-                    .padding()
-                    .alert("Account not found", isPresented: $viewModel.userNotFound) {
-                        Button("Got it") {
-                            viewModel.userNotFound.toggle()
+                        
+                        VStack
+                        {
+                            NavigationLink(destination: OverView()) {
+                                Text ("Skip")
+                            }
+                            
                         }
-                    } message: {
-                        Text("Make sure your username and password are correct")
+                        
+                        .padding()
+                        .alert("Account not found", isPresented: $viewModel.userNotFound) {
+                            Button("Got it") {
+                                viewModel.userNotFound.toggle()
+                            }
+                        } message: {
+                            Text("Make sure your username and password are correct")
+                        }
+                        .navigationBarBackButtonHidden(true)
+                        
+                        
                     }
-                    .navigationBarBackButtonHidden(true)
                 }
             }else{
                 // The interfce when the user is logged in :
-                VStack(spacing: 20) {
+                VStack {
                     Spacer()
+                    
                     Text("You are Logged in")
                         .font(.title2)
                         .fontWeight(.semibold)
@@ -122,17 +136,19 @@ struct AccountView: View {
                             .cornerRadius(10)
                             .shadow(radius: 4)
                     }
+                    
+                    Spacer()
+                    
+                    NavBar()
                 }
-                .padding()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .navigationBarBackButtonHidden(true)
-                Spacer()
-                NavBar()
             }// end of the view of the user logged in
             
             
         }
         
-       
+        
     }
 }
 

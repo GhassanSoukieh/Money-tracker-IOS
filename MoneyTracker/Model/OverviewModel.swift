@@ -14,7 +14,7 @@ class OverviewModel {
     var navigatToBudgetCreation = false
     var targtedBudgt = Budget()
     var budgetName: String
-    var currency : String							
+    var currency : String
     var monthlyExpensesTotal: Double
     var budgetDisplay: Int
     var BudgetDisplayMonthly : Int
@@ -33,10 +33,6 @@ class OverviewModel {
         Double(budgetDisplay - Int(monthlyExpensesTotal))
     }
     
-    var budgetsEmpty: Bool {
-        let budgets: [Budget] = Container.fetchItems()
-        return budgets.isEmpty
-    }
     var isShowingLobby = false
     init() {
         self.targtedBudgt = Budget()
@@ -60,6 +56,10 @@ class OverviewModel {
         (self.listOfTheMonth , self.monthlyExpensesTotal) = getExpensesForCurrentMonth(expenses: targtedBudgt.expensesList , month: currentMonth)
         budgetDisplay = Int(targtedBudgt.monthlyIncome - getTotalMonthly(listOfExpenses: targtedBudgt.expensesList))
         self.progression = calculateProgression(originalBudget: Double(budgetDisplay), currentBudget: restOfBudget)
+        print ("BD" , budgetDisplay)
+        print ("+" , Int(getIncomeForTheCurrentMonth(expenses: self.targtedBudgt.expensesList, month: self.currentMonth)))
+        self.BudgetDisplayMonthly = budgetDisplay - Int(getIncomeForTheCurrentMonth(expenses: self.targtedBudgt.expensesList, month: self.currentMonth))
+        
     }
     
     
@@ -90,7 +90,7 @@ class OverviewModel {
     func getTotalMonthly (listOfExpenses : [Expense]) -> Double {
         var results : Double = 0
         for expense in listOfExpenses {
-            if expense.category.rawValue == Categories.monthly.rawValue || expense.category.rawValue == Categories.income.rawValue {
+            if expense.category.rawValue == Categories.monthly.rawValue /*|| expense.category.rawValue == Categories.income.rawValue*/ {
                 results += expense.amount
             }
         }
@@ -118,15 +118,23 @@ class OverviewModel {
         self.currentMonth = Calendar.current.date(byAdding: .month, value: -1, to: self.currentMonth)!
     }
     
-    func changeToCurrentMonth(){
+    func changToCurrentMonth(){
         self.currentMonth = Date()
     }
     
-    func calculateTheMonthyDisplayBudget (){
-        self.BudgetDisplayMonthly = self.budgetDisplay
+    func getIncomeForTheCurrentMonth(expenses: [Expense], month: Date) -> Double {
+        let calendar = Calendar.current
+
+        let filteredExpenses = expenses.filter { expense in
+            
+            return calendar.isDate(expense.date, equalTo: month, toGranularity: .month) &&
+                expense.category == .income
+        }
+        
+        return filteredExpenses.reduce(0.0) { $0 + $1.amount }
         
     }
-    
+
     
     
     
@@ -135,7 +143,3 @@ class OverviewModel {
     
     
 } //--------------------------------------- end of the class ----------------------------------------------------------------
-
-
-
-

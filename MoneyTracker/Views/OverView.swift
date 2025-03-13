@@ -94,7 +94,7 @@ struct OverView: View {
                             .font(.system(size: 18))
                         
                         Button(action: {
-                            overviewModel.changeToCurrentMonth()
+                            overviewModel.changToCurrentMonth()
                         }) {
                             Image(systemName: "calendar.circle")
                                 .font(.system(size: 20))
@@ -109,7 +109,7 @@ struct OverView: View {
                                     overviewModel.changeToPreviousMonth()
                                 }
                             
-                            Text ("\(overviewModel.budgetDisplay) \(overviewModel.currency)")
+                            Text ("\(overviewModel.BudgetDisplayMonthly) \(overviewModel.currency)")
                                 .font(.system(size: 40))
                             
                             Image(systemName: "triangle.fill")
