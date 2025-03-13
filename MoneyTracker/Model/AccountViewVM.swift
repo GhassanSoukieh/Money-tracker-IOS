@@ -42,6 +42,7 @@ class AccountViewVM {
     func logout(){
         self.userLoggedIn = false
         UserManager.shared.logout()
+        CurrentBudget.currentBudget = nil
     }
     
     func toggleAuthMode() {

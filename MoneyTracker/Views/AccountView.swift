@@ -119,7 +119,7 @@ struct AccountView: View {
                 // The interfce when the user is logged in :
                 VStack {
                     Spacer()
-                    
+                    Text("Hey \(User.currentUser().userName ?? "no name")")
                     Text("You are Logged in")
                         .font(.title2)
                         .fontWeight(.semibold)

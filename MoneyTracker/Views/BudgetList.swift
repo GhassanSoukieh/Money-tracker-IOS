@@ -11,7 +11,7 @@ struct BudgetList: View {
     @State var navigatToBudgetCreation = false
     
     init(){
-
+        
         //Container.initialize()
         let budgets: [Budget] = Container.fetchItems()
         isEmpty = budgets.isEmpty
@@ -24,7 +24,7 @@ struct BudgetList: View {
                 Section(header: Text("Budgets")
                     .font(.headline)
                     .foregroundColor(.primary)) {
-                        ForEach(budgets, id: \.self) { budget in
+                        ForEach(User.currentUser().budgets, id: \.self) { budget in
                             NavigationLink(destination: BudgetCreator(budget: budget)) {
                                 HStack {
                                     Image(systemName: "pencil.circle")
@@ -52,8 +52,8 @@ struct BudgetList: View {
                     }
             }
             NavigationLink(destination: BudgetCreator(), isActive: $navigatToBudgetCreation) {
-                    EmptyView()
-                }
+                EmptyView()
+            }
             .alert("No Budgets", isPresented: $isEmpty) {
                 Button("Got it") {
                     isEmpty = false
@@ -76,7 +76,10 @@ struct BudgetList: View {
                 message: Text("Are you sure you want to delete this budget?"),
                 primaryButton: .destructive(Text("Delete")) {
                     DataHandlar.budgetHandlar.deleteItem(item: budgetToDelete!)
-                    CurrentBudget.currentBudget = budgets.first
+                    Task {
+                        await budgetToDelete!.deleteFromFirebase()
+                    }
+                    CurrentBudget.currentBudget = User.currentUser().budgets.first
                 },
                 secondaryButton: .cancel(Text("Cancel"))
             )

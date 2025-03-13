@@ -205,7 +205,7 @@ class FirestoreDBManager {
 
                         budgetGroup.notify(queue: .main) {
                             print("Succesfuly retrieved all budgets")
-                            
+
                             completion(user)
                         }
                     }

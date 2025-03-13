@@ -81,8 +81,11 @@ struct AllExpenses: View {
         
         ListOfExpenses(expenses: viewModel.expenses, budget: CurrentBudget.currentBudget ?? Budget())
             .onAppear{
-                viewModel.fetchExpenses()
-                viewModel.chartHandlar()
+                if CurrentBudget.currentBudget != nil{
+                    viewModel.fetchExpenses()
+                    viewModel.chartHandlar()
+                }
+                
             }
           
         

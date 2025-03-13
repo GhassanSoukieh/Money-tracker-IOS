@@ -39,7 +39,9 @@ struct CurrencyConverter: View {
             .padding()
         }
         .task {
-             viewModel = await CurrencyConverterViewModel()
+            if (CurrentBudget.currentBudget != nil){
+                viewModel = await CurrencyConverterViewModel()
+            }
         }
         
         NavigationLink(destination: OverView(), isActive: $navigateToOverview) {

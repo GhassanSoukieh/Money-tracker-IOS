@@ -42,13 +42,14 @@ class UserManager {
             if !newUser.budgets.isEmpty {
                 DispatchQueue.main.async {
                     CurrentBudget.currentBudget = newUser.budgets.first
-                    CurrentBudget.configure(budget: newUser.budgets.first!)
+                   // CurrentBudget.configure(budget: newUser.budgets.first!)  we will see
                     
                     UserManager.shared.refreshNeeded = true
                 }
             }
             
             DataHandlar.userHandlar.addItem(item: self.user)
+            print ("This is my test bab" , newUser.budgets.first?.budgetName)
         }
         
         let users: [User] = Container.fetchItems()
@@ -71,10 +72,14 @@ class UserManager {
         }
         user.budgets = []
         let users: [User] = Container.fetchItems()
-        let loggedInUser = self.user
-        self.user = users.first ?? User()
-        loggedInUser.deleteFromSwiftData()
-        FirestoreDBManager.shared.updateUser(user: user)
+        for user in users {
+            user.deleteFromSwiftData()
+        }
+        self.user = User()
+//        let loggedInUser = self.user
+//        self.user = users.first ?? User()
+//        loggedInUser.deleteFromSwiftData()
+//        FirestoreDBManager.shared.updateUser(user: user)
     }
     
     func signUp(userName: String, password: String) {
