@@ -33,21 +33,13 @@ class UserManager {
                 print("Error: User not found or invalid credentials.")
                 return
             }
-
-            /*
-            User.currentUser().budgets.forEach { budget in
-                budget.user = newUser
-                budget.addToFirebase()
-            }
-            */
             
             //let oldUser = UserManager.shared.user
             UserManager.shared.user = newUser
             //oldUser.deleteFromSwiftData()
             UserManager.shared.user.isLoggedIn = true
-            newUser.addToSwiftData()
+            //newUser.addToSwiftData()
         }
-        
     }
     
     
@@ -61,11 +53,6 @@ class UserManager {
         user.budgets = []
         Container.insertItem(item: user)
         FirestoreDBManager.shared.updateUser(user: user)
-         
-        /*
-        let users: [User] = Container.fetchItems()
-        users.last?.deleteFromSwiftData()
-         */
     }
     
     

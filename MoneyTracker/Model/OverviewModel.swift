@@ -118,10 +118,12 @@ class OverviewModel {
         self.currentMonth = Calendar.current.date(byAdding: .month, value: -1, to: self.currentMonth)!
     }
     
+    func changeToCurrentMonth(){
+        self.currentMonth = Date()
+    }
+    
     func calculateTheMonthyDisplayBudget (){
-        var map =
         self.BudgetDisplayMonthly = self.budgetDisplay
-        
         
     }
     

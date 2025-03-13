@@ -15,21 +15,22 @@ class AccountViewVM {
     var isSignUp: Bool = false
     var inputIsEmpty = false
     var userNotFound: Bool = false
-    var userLoggedIn: Bool = UserManager.shared.user.isLoggedIn{
-        didSet{
-            //userLoggedIn = User.currentUser().isLoggedIn
-        }
-    }
+    var userLoggedIn: Bool = false
 
     func authenticate() {
         if isSignUp {
             UserManager.shared.signUp(userName: self.username, password: self.password)
+            self.userLoggedIn = true
         }else{
             let user = User(userName: self.username, password: self.password)
+            
             FirestoreDBManager.shared.checkForUser(userName: user.userName, password: user.password){exists in
                 if exists{
                     UserManager.shared.login(user: user)
+                    UserManager.shared.user.isLoggedIn = true
                     self.userLoggedIn = true
+                    
+                    
                 }else{
                     self.userNotFound = true
                 }
@@ -40,6 +41,7 @@ class AccountViewVM {
     
     func logout(){
         userLoggedIn.toggle()
+        self.userLoggedIn = false
         UserManager.shared.logout()
     }
     

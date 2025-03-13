@@ -51,7 +51,9 @@ class BudgetCreatorViewModel{
             
             DataHandlar.budgetHandlar.addItem(item: newBudget)
             CurrentBudget.currentBudget = newBudget
-            User.currentUser().budgets.append(CurrentBudget.currentBudget!)
+            if(User.currentUser().budgets.contains(CurrentBudget.currentBudget!)){
+                User.currentUser().budgets.append(CurrentBudget.currentBudget!)
+            }
             print ("Before navigation" , CurrentBudget.currentBudget!.budgetName)
             youCanNavigate.toggle()
         }

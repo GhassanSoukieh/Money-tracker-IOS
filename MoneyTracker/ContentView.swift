@@ -16,19 +16,8 @@ struct ContentView: View {
     @Query private var budgets: [Budget]
     let dataHandlar = DataHandlar()
     var body: some View {
-        VStack{
-            OverView()
-                .onAppear(){
-                    //Container.initialize()
-                    if let budget = budgets.first{
-                        CurrentBudget.currentBudget = budget
-                        //budget.addToFirebase()
-                        
-                    }
-                    
-                }
-            
-        }
+        
+        AccountView()
         .onAppear{
             DataHandlar.initialize(modelContext: modelContext)
             dataHandlar.setCurrentBudget()
