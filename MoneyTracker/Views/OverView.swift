@@ -13,15 +13,22 @@ var budgetSample = Budget(budgetName: "Sample", monthlyIncome: 2000, currency: .
 struct OverView: View {
     @State var overviewModel = OverviewModel()
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
-    @Query private var budgets : [Budget]
+    @Query private var budgets: [Budget]
     
     var body: some View {
         
         NavigationStack {
             
             ZStack {
-                if CurrentBudget.currentBudget == nil || budgets.isEmpty {
-                    // No budgets view
+                if overviewModel.isLoading {
+                    VStack {
+                        ProgressView()
+                            .scaleEffect(1.5)
+                            .padding()
+                        Text("Loading your budgets...")
+                            .foregroundColor(.gray)
+                    }
+                } else if CurrentBudget.currentBudget == nil || budgets.isEmpty {
                     VStack(spacing: 20) {
                         Text("No Budgets")
                             .font(.system(size: 40))
@@ -32,7 +39,9 @@ struct OverView: View {
                             .font(.system(size: 18))
                         
                         Button(action: {
-                            overviewModel.navigatToBudgetCreation = true
+                            withAnimation {
+                                overviewModel.navigatToBudgetCreation = true
+                            }
                         }) {
                             HStack {
                                 Image(systemName: "plus.circle.fill")
@@ -53,7 +62,6 @@ struct OverView: View {
                     }
                     .padding()
                 } else {
-                    // Existing budget view
                     VStack {
                         Text("Overview")
                             .font(.system(size: 40))
@@ -63,31 +71,28 @@ struct OverView: View {
                             .frame(height: 30)
                         HStack{
                             Menu {
-                                ForEach(budgets, id: \.self) { budget in
+                                ForEach(User.currentUser().budgets, id: \.self) { budget in
                                     Button(budget.budgetName) {
-                                        CurrentBudget.configure(budget: budget)
-                                        CurrentBudget.currentBudget = budget
-                                        overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
-                                        print ("when selcting" , CurrentBudget.currentBudget!.budgetName)
+                                        overviewModel.selectBudget(budget: budget)
                                     }
                                     .padding()
                                 }
-                                NavigationLink(destination: BudgetCreator()){
+                                Button(action: {
+                                    overviewModel.navigatToBudgetCreation = true
+                                    
+                                }) {
                                     HStack(alignment: .center){
                                         Spacer()
-                                        Image (systemName: "plus")
+                                        Image(systemName: "plus")
                                         Spacer()
-                                            .foregroundStyle(.blue)
                                     }
+                                    .foregroundStyle(.blue)
                                 }
                             } label: {
-                                Text(overviewModel.budgetName)
+                                Text(overviewModel.budgetName.isEmpty ? "Select Budget" : overviewModel.budgetName)
                                     .font(.system(size: 20))
                             }
                         }
-                        
-                        
-                        
                         
                         Text("\(overviewModel.currentMonthAsString)")
                             .foregroundColor(.gray)
@@ -99,7 +104,6 @@ struct OverView: View {
                             Image(systemName: "calendar.circle")
                                 .font(.system(size: 20))
                         }
-                        
                         
                         HStack(spacing: 30) {
                             Image(systemName: "triangle.fill")
@@ -143,14 +147,17 @@ struct OverView: View {
                     }
                 }
                 
-                // Navigation link
-                NavigationLink(destination: BudgetCreator(), isActive: Binding(
-                    get: {overviewModel.navigatToBudgetCreation},
-                    set: {overviewModel.navigatToBudgetCreation = $0})) {
-                        EmptyView()
-                    }
                 
-                // Overlay views
+                NavigationLink(
+                    destination: BudgetCreator(),
+                    isActive: Binding(
+                        get: { overviewModel.navigatToBudgetCreation },
+                        set: { overviewModel.navigatToBudgetCreation = $0 }
+                    )
+                ) {
+                    EmptyView()
+                }
+                
                 if overviewModel.isShowingLobby || (!User.currentUser().handledInvites && !User.currentUser().invites.isEmpty) {
                     Color.black.opacity(0.5)
                         .ignoresSafeArea()
@@ -176,26 +183,21 @@ struct OverView: View {
                 }
             }
         }.navigationBarBackButtonHidden(true)
-            .onAppear(){
-                print("I am being called")
-                if(CurrentBudget.currentBudget != nil) {
-                    overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
+            .onAppear() {
+                overviewModel.startRefreshTimer()
+                
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    overviewModel.performInitialSetup()
                 }
             }
-            .onChange(of: expenses){
-                if(CurrentBudget.currentBudget != nil) {
-                    overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
-                }
+            .onDisappear {
+                overviewModel.stopRefreshTimer()
             }
-            .onChange(of: budgets){
-                if(CurrentBudget.currentBudget != nil) {
-                    overviewModel.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
-                }
+            .onChange(of: expenses) {
+                overviewModel.handleExpensesChange()
+            }
+            .onChange(of: budgets) {
+                overviewModel.handleBudgetsChange()
             }
     }
-    
 }
-
-
-
-

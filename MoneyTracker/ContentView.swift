@@ -20,7 +20,7 @@ struct ContentView: View {
         AccountView()
         .onAppear{
             DataHandlar.initialize(modelContext: modelContext)
-            dataHandlar.setCurrentBudget()
+            //dataHandlar.setCurrentBudget()
         }
     }
 }

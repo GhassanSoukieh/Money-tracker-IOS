@@ -21,7 +21,6 @@ class BudgetCreatorViewModel{
     var showError: Bool = false
     
     init (budget: Budget){
-
         self.budgetName = budget.budgetName
         self.monthlyIncome = budget.monthlyIncome
         self.fixedMonthlyExpenses = budget.fixedMonthlyExpenses
@@ -41,20 +40,30 @@ class BudgetCreatorViewModel{
             self.newBudget.monthlyIncome = monthlyIncome
             self.newBudget.currencyString = currency.rawValue
             self.newBudget.fixedMonthlyExpenses = fixedMonthlyExpenses
-            if User.currentUser().isLoggedIn {
-                self.newBudget.addToFirebase()
-            }
+            
+            self.newBudget.user = User.currentUser()
+            
+            DataHandlar.budgetHandlar.addItem(item: newBudget)
+            
             for expense in newBudget.expensesList {
                 expense.setBudget(budget: newBudget)
                 DataHandlar.expenseHandlar.addItem(item: expense)
             }
             
-            DataHandlar.budgetHandlar.addItem(item: newBudget)
-            CurrentBudget.currentBudget = newBudget
-            if(User.currentUser().budgets.contains(CurrentBudget.currentBudget!)){
-                User.currentUser().budgets.append(CurrentBudget.currentBudget!)
+            if User.currentUser().isLoggedIn {
+                self.newBudget.addToFirebase()
             }
-            print ("Before navigation" , CurrentBudget.currentBudget!.budgetName)
+            
+            if !User.currentUser().budgets.contains(where: { $0.id == newBudget.id }) {
+                User.currentUser().budgets.append(newBudget)
+            }
+            
+            CurrentBudget.currentBudget = newBudget
+            CurrentBudget.configure(budget: newBudget)
+            
+            UserManager.shared.refreshNeeded = true
+            
+            print("Budget created:", newBudget.budgetName)
             youCanNavigate.toggle()
         }
     }
@@ -65,10 +74,6 @@ class BudgetCreatorViewModel{
             self.totalMonthly += expense.amount
         }
     }
-    
-    
-    
-    
 }
 
 

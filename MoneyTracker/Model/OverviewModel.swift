@@ -14,17 +14,22 @@ class OverviewModel {
     var navigatToBudgetCreation = false
     var targtedBudgt = Budget()
     var budgetName: String
-    var currency : String
+    var currency: String
     var monthlyExpensesTotal: Double
     var budgetDisplay: Int
-    var BudgetDisplayMonthly : Int
-    var currentMonth = Date(){
-        didSet{
-            setBudgetToTheModel(budget: self.targtedBudgt)
+    var BudgetDisplayMonthly: Int
+    var isLoading = true
+    var timer: Timer?
+    
+    var currentMonth = Date() {
+        didSet {
+            if !targtedBudgt.budgetName.isEmpty {
+                setBudgetToTheModel(budget: self.targtedBudgt)
+            }
         }
     }
     
-    var listOfTheMonth : [Expense]
+    var listOfTheMonth: [Expense]
     var progression: Double = 0.0
     var currentMonthAsString: String {
         currentMonth.formatted(.dateTime.month())
@@ -33,7 +38,12 @@ class OverviewModel {
         Double(budgetDisplay - Int(monthlyExpensesTotal))
     }
     
+    var budgets: [Budget] = {
+        return User.currentUser().budgets
+    }()
+    
     var isShowingLobby = false
+    
     init() {
         self.targtedBudgt = Budget()
         self.budgetName = ""
@@ -46,24 +56,119 @@ class OverviewModel {
         self.BudgetDisplayMonthly = 0
     }
     
-    //Functions for the overView screen :
+
+    func startRefreshTimer() {
+        timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
+            guard let self = self else { return }
+            
+            if UserManager.shared.refreshNeeded {
+
+                UserManager.shared.refreshNeeded = false
+                
+
+                self.refreshUI()
+            }
+        }
+    }
     
+
+    func stopRefreshTimer() {
+        timer?.invalidate()
+        timer = nil
+    }
     
-    func setBudgetToTheModel (budget : Budget) {
+
+    func performInitialSetup() {
+        self.budgets = User.currentUser().budgets
+
+        if CurrentBudget.currentBudget == nil && !User.currentUser().budgets.isEmpty {
+            CurrentBudget.currentBudget = User.currentUser().budgets.first
+            CurrentBudget.configure(budget: User.currentUser().budgets.first!)
+        }
+        
+
+        if let currentBudget = CurrentBudget.currentBudget {
+            self.setBudgetToTheModel(budget: currentBudget)
+        }
+        
+        self.isLoading = false
+    }
+    
+
+    func refreshUI() {
+
+        if CurrentBudget.currentBudget == nil && !User.currentUser().budgets.isEmpty {
+            CurrentBudget.currentBudget = User.currentUser().budgets.first
+            CurrentBudget.configure(budget: User.currentUser().budgets.first!)
+        }
+
+        self.budgets = User.currentUser().budgets
+        
+
+        if let currentBudget = CurrentBudget.currentBudget {
+            self.setBudgetToTheModel(budget: currentBudget)
+        }
+        
+
+        self.isLoading = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            self.isLoading = false
+        }
+    }
+
+    func handleExpensesChange() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            if CurrentBudget.currentBudget != nil {
+                self.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
+            }
+        }
+    }
+
+    func handleBudgetsChange() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            if CurrentBudget.currentBudget != nil {
+                self.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
+            }
+
+            self.budgets = User.currentUser().budgets
+        }
+    }
+    
+
+    func selectBudget(budget: Budget) {
+        withAnimation {
+            CurrentBudget.configure(budget: budget)
+            CurrentBudget.currentBudget = budget
+            self.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
+        }
+    }
+    
+
+    
+    func setBudgetToTheModel(budget: Budget) {
+        guard !budget.budgetName.isEmpty else { return }
+        
         self.targtedBudgt = budget
         self.budgetName = budget.budgetName
         self.currency = budget.currencyString
-        (self.listOfTheMonth , self.monthlyExpensesTotal) = getExpensesForCurrentMonth(expenses: targtedBudgt.expensesList , month: currentMonth)
-        budgetDisplay = Int(targtedBudgt.monthlyIncome - getTotalMonthly(listOfExpenses: targtedBudgt.expensesList))
-        self.progression = calculateProgression(originalBudget: Double(budgetDisplay), currentBudget: restOfBudget)
-        print ("BD" , budgetDisplay)
-        print ("+" , Int(getIncomeForTheCurrentMonth(expenses: self.targtedBudgt.expensesList, month: self.currentMonth)))
-        self.BudgetDisplayMonthly = budgetDisplay - Int(getIncomeForTheCurrentMonth(expenses: self.targtedBudgt.expensesList, month: self.currentMonth))
         
+        do {
+            (self.listOfTheMonth, self.monthlyExpensesTotal) = getExpensesForCurrentMonth(expenses: targtedBudgt.expensesList, month: currentMonth)
+            
+            let totalMonthly = getTotalMonthly(listOfExpenses: targtedBudgt.expensesList)
+            budgetDisplay = Int(max(0, targtedBudgt.monthlyIncome - totalMonthly))
+            
+            let calculatedProgression = calculateProgression(originalBudget: Double(budgetDisplay), currentBudget: restOfBudget)
+            self.progression = calculatedProgression
+            
+            let currentIncome = getIncomeForTheCurrentMonth(expenses: self.targtedBudgt.expensesList, month: self.currentMonth)
+            self.BudgetDisplayMonthly = budgetDisplay - Int(currentIncome)
+        } catch {
+            print("Error setting budget to model: \(error)")
+        }
     }
     
-    
-    func budgetCalculator(budget : Budget) -> Double {
+    func budgetCalculator(budget: Budget) -> Double {
         return (budget.monthlyIncome - getTotalMonthly(listOfExpenses: budget.expensesList))
     }
     
@@ -73,8 +178,8 @@ class OverviewModel {
         return max(0, min(1, progression))
     }
     
-    func getNonMonthy(listOfExpenses : [Expense]) -> ([Expense], Double) {
-        var results : [Expense] = []
+    func getNonMonthy(listOfExpenses: [Expense]) -> ([Expense], Double) {
+        var results: [Expense] = []
         var totalCost: Double = 0.0
         
         for expense in listOfExpenses {
@@ -86,18 +191,16 @@ class OverviewModel {
         return (results, totalCost)
     }
     
-
-    func getTotalMonthly (listOfExpenses : [Expense]) -> Double {
-        var results : Double = 0
+    func getTotalMonthly(listOfExpenses: [Expense]) -> Double {
+        var results: Double = 0
         for expense in listOfExpenses {
-            if expense.category.rawValue == Categories.monthly.rawValue /*|| expense.category.rawValue == Categories.income.rawValue*/ {
+            if expense.category.rawValue == Categories.monthly.rawValue {
                 results += expense.amount
             }
         }
         return results
     }
     
-
     func getExpensesForCurrentMonth(expenses: [Expense], month: Date) -> ([Expense], Double) {
         let calendar = Calendar.current
         
@@ -110,36 +213,26 @@ class OverviewModel {
         return (filteredExpenses, total)
     }
     
-    func changeToNextMonth(){
+    func changeToNextMonth() {
         self.currentMonth = Calendar.current.date(byAdding: .month, value: 1, to: self.currentMonth)!
     }
     
-    func changeToPreviousMonth(){
+    func changeToPreviousMonth() {
         self.currentMonth = Calendar.current.date(byAdding: .month, value: -1, to: self.currentMonth)!
     }
     
-    func changToCurrentMonth(){
+    func changToCurrentMonth() {
         self.currentMonth = Date()
     }
     
     func getIncomeForTheCurrentMonth(expenses: [Expense], month: Date) -> Double {
         let calendar = Calendar.current
-
+        
         let filteredExpenses = expenses.filter { expense in
-            
             return calendar.isDate(expense.date, equalTo: month, toGranularity: .month) &&
                 expense.category == .income
         }
         
         return filteredExpenses.reduce(0.0) { $0 + $1.amount }
-        
     }
-
-    
-    
-    
-    
-    
-    
-    
 } //--------------------------------------- end of the class ----------------------------------------------------------------

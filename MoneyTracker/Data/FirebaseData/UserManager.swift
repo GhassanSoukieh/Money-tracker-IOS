@@ -7,11 +7,12 @@
 
 import Foundation
 
-
-
 class UserManager {
     static let shared = UserManager()
     var user : User
+    
+    var refreshNeeded = false
+    
     private init() {
         let fetchedUsers: [User] = Container.fetchItems()
         if let hasUser = fetchedUsers.first {
@@ -19,7 +20,7 @@ class UserManager {
             if self.user.isLoggedIn {
                 self.login(user: self.user)
             }
-        }else{
+        } else {
             let user = User()
             self.user = user
             user.addToSwiftData()
@@ -34,27 +35,47 @@ class UserManager {
                 return
             }
             
-            //let oldUser = UserManager.shared.user
+            print(newUser.userName)
             UserManager.shared.user = newUser
-            //oldUser.deleteFromSwiftData()
             UserManager.shared.user.isLoggedIn = true
-            //newUser.addToSwiftData()
+            
+            if !newUser.budgets.isEmpty {
+                DispatchQueue.main.async {
+                    CurrentBudget.currentBudget = newUser.budgets.first
+                    CurrentBudget.configure(budget: newUser.budgets.first!)
+                    
+                    UserManager.shared.refreshNeeded = true
+                }
+            }
+            
+            DataHandlar.userHandlar.addItem(item: self.user)
+        }
+        
+        let users: [User] = Container.fetchItems()
+        
+        users.forEach{ user in
+            print(user.userName)
+        }
+        
+        user.budgets.forEach{ budget in
+            print(budget.budgetName)
         }
     }
-    
     
     func logout() {
         user.isLoggedIn = false
         
         let budgets: [Budget] = Container.fetchItems()
-        budgets.forEach{budget in
-            budget.deleteFromSwiftData()
+        User.currentUser().budgets.forEach{ budget in
+            DataHandlar.budgetHandlar.deleteItem(item: budget)
         }
         user.budgets = []
-        Container.insertItem(item: user)
+        let users: [User] = Container.fetchItems()
+        let loggedInUser = self.user
+        self.user = users.first ?? User()
+        loggedInUser.deleteFromSwiftData()
         FirestoreDBManager.shared.updateUser(user: user)
     }
-    
     
     func signUp(userName: String, password: String) {
         self.user.configure(userName: userName, password: password)
@@ -62,23 +83,18 @@ class UserManager {
         self.user.addToSwiftData()
         self.user.addToFirebase()
     }
-    
-    
 }
 
-
-
 extension User {
-    func login () {
+    func login() {
         UserManager.shared.login(user: self)
     }
     
-    func logout () {
+    func logout() {
         UserManager.shared.logout()
     }
     
-    func signUp () {
+    func signUp() {
         UserManager.shared.signUp(userName: self.userName, password: self.password)
     }
-    
 }

@@ -51,7 +51,6 @@ class FirestoreDBManager {
             var currentInvites = snapshot?.data()?["invites"] as? [String] ?? []
             let currentUser = User.currentUser().id.uuidString
             
-            // Check if this budget ID isn't already in the invites
             if !currentInvites.contains(budgetId) {
                 currentInvites.append(budgetId)
                 
@@ -73,7 +72,6 @@ class FirestoreDBManager {
         }
     }
     
-    //Don't know if  this has to be called anymore...
     func updateInvites(user: User) {
         db.collection("Users").document(user.id.uuidString).getDocument { snapshot, error in
             if error != nil {
@@ -81,7 +79,6 @@ class FirestoreDBManager {
                 return
             }
             
-            // Convert invites to the format used in Firestore
             let inviteIds = user.invites.map { $0.id.uuidString }
             let inviteStrings = user.invites.map { $0.inviteId }
             
@@ -155,8 +152,7 @@ class FirestoreDBManager {
                     completion(nil)
                     return
                 }
-                
-                //UserManager.shared.login(user: user)
+                user.addToSwiftData()
 
 
                 let budgetGroup = DispatchGroup()
@@ -198,7 +194,8 @@ class FirestoreDBManager {
                             
                             FirestoreDBManager.shared.fetchBudget(budgetId: uuid) { budget in
                                 if let budget = budget {
-                                    User.currentUser().budgets.append(budget)
+                                    user.budgets.append(budget)
+                                    budget.user = user
                                 } else {
                                     print("Failed to fetch budget with ID: \(budgetId)")
                                 }
@@ -207,7 +204,8 @@ class FirestoreDBManager {
                         }
 
                         budgetGroup.notify(queue: .main) {
-                            User.currentUser().addToSwiftData()
+                            print("Succesfuly retrieved all budgets")
+                            
                             completion(user)
                         }
                     }
@@ -341,13 +339,11 @@ class FirestoreDBManager {
                 return
             }
             
-            // Fetch all expenses for this budget
             self.db.collection("Expenses")
                 .whereField("budgetId", isEqualTo: budgetId.uuidString)
                 .getDocuments { expensesSnapshot, error in
                     if let error = error {
                         print("Error getting expenses for budget:", error)
-                        // Still return the budget without expenses
                         completion(budget)
                         return
                     }
@@ -369,8 +365,9 @@ class FirestoreDBManager {
                                 print("Failed to retrieve expense")
                                 return
                             }
-                            
+                            DataHandlar.budgetHandlar.addItem(item: budget)
                             expense.budget = budget
+                            
                             budget.expensesList.append(expense)
                         }
                     }
@@ -450,6 +447,7 @@ class FirestoreDBManager {
                 }
                 
                 DispatchQueue.main.async {
+                    DataHandlar.expenseHandlar.addItem(item: expense)
                     completion(expense)
                 }
             }

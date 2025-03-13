@@ -24,8 +24,10 @@ class DataHandlar {
     
     static var budgetHandlar: DatabaseManager <Budget> = DatabaseManager(model: modelContext)
     
+    static var userHandlar: DatabaseManager <User> = DatabaseManager(model: modelContext)
+    
     func setCurrentBudget (){
-        DataHandlar.budgetHandlar.fetchAllItems()
-        CurrentBudget.configure(budget: DataHandlar.budgetHandlar.allItems.first ?? Budget())
+        
+        CurrentBudget.configure(budget: User.currentUser().budgets.first!)
     }
 }
