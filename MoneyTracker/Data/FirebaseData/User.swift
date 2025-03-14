@@ -11,7 +11,7 @@ import SwiftData
 import CryptoKit
 
 @Model
-class User {
+final class User {
     var id: UUID
     var userName: String
     var password: String
@@ -57,7 +57,7 @@ class User {
 }
 
 @Model
-class Invite {
+final class Invite {
     var id: UUID
     
     @Relationship(inverse: \User.invites)

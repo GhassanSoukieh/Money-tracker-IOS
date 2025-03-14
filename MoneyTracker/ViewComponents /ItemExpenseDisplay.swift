@@ -23,28 +23,31 @@ struct ItemExpenseDisplay: View {
         let model = DatabaseManager<Expense>(model: modelContext)
         
         VStack{
-            HStack{
-                Text (expense.name)
-                    .font(Font.custom(font.fontStyle, size: 16))
-                Spacer()
-                
-                Text(String(format: "%.0f", abs(expense.amount)) + " " + budget.currencyString)
-                    .font(Font.custom(font.fontStyle, size: 16))
-                Spacer()
-                Text (expense.date, style: .date)
-                    .font(Font.custom(font.fontStyle, size: 16))
-            }
-            .onTapGesture {
-                withAnimation(.easeInOut) {
-                    isExpanded.toggle()
+            HStack {
+                    Text(expense.name)
+                        .font(Font.custom(font.fontStyle, size: 16))
+                    Spacer()
+                    
+                    Text(String(format: "%.0f", abs(expense.amount)) + " " + budget.currencyString)
+                        .font(Font.custom(font.fontStyle, size: 16))
+                    Spacer()
+                    Text(expense.date, style: .date)
+                        .font(Font.custom(font.fontStyle, size: 16))
                 }
-            }
+                .contentShape(Rectangle())  // This ensures the entire HStack is tappable
+                .onTapGesture {
+                    withAnimation(.easeInOut) {
+                        isExpanded.toggle()
+                    }
+                }
+            /*
             if isExpanded {
                 VStack{
                     ExpenseDetails(expense: $expense)
                 }
 
             }
+             */
         }
         .padding(.vertical, 25)
         .padding(.horizontal, 20)
@@ -89,6 +92,10 @@ struct ItemExpenseDisplay: View {
             
             
             
+        }
+        
+        .sheet(isPresented: $isExpanded){
+            ExpenseDetails(expense: $expense, isShowing: $isExpanded)
         }
         
     }

@@ -20,7 +20,11 @@ struct OverView: View {
         NavigationStack {
             
             ZStack {
-                if overviewModel.isLoading {
+                
+                if overviewModel.budgetIsShared ?? false{
+                    SharedBudget()
+                }
+                else if overviewModel.isLoading {
                     VStack {
                         ProgressView()
                             .scaleEffect(1.5)
@@ -78,13 +82,14 @@ struct OverView: View {
                                     .padding()
                                 }
                                 Button(action: {
-                                    overviewModel.navigatToBudgetCreation = true
+                                    withAnimation{
+                                        overviewModel.navigatToBudgetCreation = true
+                                    }
+                                    
                                     
                                 }) {
                                     HStack(alignment: .center){
-                                        Spacer()
                                         Image(systemName: "plus")
-                                        Spacer()
                                     }
                                     .foregroundStyle(.blue)
                                 }
@@ -92,6 +97,13 @@ struct OverView: View {
                                 Text(overviewModel.budgetName.isEmpty ? "Select Budget" : overviewModel.budgetName)
                                     .font(.system(size: 20))
                             }
+                            
+                            Image(systemName: "plus.circle")
+                                .foregroundColor(.blue)
+                                .onTapGesture {
+                                    overviewModel.isShowingLobby.toggle()
+                                    print("Should be showing the lobby")
+                                }
                         }
                         
                         Text("\(overviewModel.currentMonthAsString)")
@@ -169,7 +181,7 @@ struct OverView: View {
                         .frame(height: 400)
                         .padding()
                         .zIndex(500)
-                        .background(Color.gray)
+                        .background(Color.white)
                         .cornerRadius(30)
                 }
                 

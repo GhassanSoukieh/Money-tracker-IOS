@@ -9,9 +9,10 @@ import SwiftUI
 
 struct ExpenseDetails: View {
     @Binding var expense: Expense
-    
-    init(expense: Binding<Expense>) {
+    @Binding var isShowing: Bool
+    init(expense: Binding<Expense>, isShowing: Binding<Bool>) {
         _expense = expense
+        _isShowing = isShowing
     }
     var body: some View {
         VStack{
@@ -54,6 +55,12 @@ struct ExpenseDetails: View {
                     .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.gray, lineWidth: 1))
             }
             .padding()
+            
+            Button(action: {
+                isShowing.toggle()
+            }, label: {
+                Text("Dismiss")
+            })
 
         }
         

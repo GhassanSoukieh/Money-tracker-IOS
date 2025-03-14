@@ -9,7 +9,8 @@ import Foundation
 
 class UserManager {
     static let shared = UserManager()
-    var user : User
+    var user: User
+    
     
     var refreshNeeded = false
     
@@ -66,11 +67,13 @@ class UserManager {
             UserManager.shared.user = newUser
             UserManager.shared.user.isLoggedIn = true
             
+        
             if !newUser.budgets.isEmpty {
                 DispatchQueue.main.async {
                     CurrentBudget.currentBudget = newUser.budgets.first
                     // CurrentBudget.configure(budget: newUser.budgets.first!)  we will see
                     
+        
                     UserManager.shared.refreshNeeded = true
                 }
             }
@@ -82,11 +85,32 @@ class UserManager {
     
     
     func logout() {
+        
+        let newUser = User()
+        
+        
+        let currentBudgets = User.currentUser().budgets
+        
+        
+        if user.isLoggedIn {
+            FirestoreDBManager.shared.updateUser(user: user)
+        }
+        
+
         user.isLoggedIn = false
         
-        let budgets: [Budget] = Container.fetchItems()
-        User.currentUser().budgets.forEach{ budget in
-            DataHandlar.budgetHandlar.deleteItem(item: budget)
+
+        CurrentBudget.currentBudget = nil
+        
+
+        if !user.isLoggedIn {
+
+            newUser.budgets = currentBudgets
+            
+
+            for budget in newUser.budgets {
+                budget.user = newUser
+            }
         }
         user.budgets = []
         let users: [User] = Container.fetchItems()
@@ -98,6 +122,7 @@ class UserManager {
         //        self.user = users.first ?? User()
         //        loggedInUser.deleteFromSwiftData()
         //        FirestoreDBManager.shared.updateUser(user: user)
+
     }
     
     func signUp(userName: String, password: String) {

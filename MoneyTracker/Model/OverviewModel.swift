@@ -42,6 +42,7 @@ class OverviewModel {
         return User.currentUser().budgets
     }()
     
+    var budgetIsShared = CurrentBudget.currentBudget?.isShared
     var isShowingLobby = false
     
     init() {
@@ -88,6 +89,7 @@ class OverviewModel {
         
 
         if let currentBudget = CurrentBudget.currentBudget {
+            self.budgetIsShared = currentBudget.isShared
             self.setBudgetToTheModel(budget: currentBudget)
         }
         
@@ -129,7 +131,9 @@ class OverviewModel {
             if CurrentBudget.currentBudget != nil {
                 self.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
             }
-
+            if ((CurrentBudget.currentBudget?.isShared) != nil && (CurrentBudget.currentBudget?.isShared)!){
+                self.budgetIsShared = true
+            }
             self.budgets = User.currentUser().budgets
         }
     }
