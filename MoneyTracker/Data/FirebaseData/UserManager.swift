@@ -15,53 +15,71 @@ class UserManager {
     
     private init() {
         let fetchedUsers: [User] = Container.fetchItems()
-        if let hasUser = fetchedUsers.first {
+        if let hasUser = fetchedUsers.last {
             self.user = hasUser
             if self.user.isLoggedIn {
+                print ("am going to log in")
                 self.login(user: self.user)
+                
             }
         } else {
             let user = User()
             self.user = user
             user.addToSwiftData()
         }
+        let budgets : [Budget] = Container.fetchItems()
+        for budget in budgets {
+            print(budget.budgetName , budget.user?.userName)
+        }
     }
     
     func login(user: User) {
+        print ("I got called baby ")
         FirestoreDBManager.shared.fetchUser(userName: user.userName, password: user.password) { fetchedUser in
-            
             guard let newUser = fetchedUser else {
                 print("Error: User not found or invalid credentials.")
                 return
             }
             
-            print(newUser.userName)
+            print ("new user is : ", newUser.userName , "Current user is : " , User.currentUser().userName)
+            let offlineBudgets = User.currentUser().budgets
+            
+            if (newUser.id != User.currentUser().id && !offlineBudgets.isEmpty) {
+                
+                print("Transferring \(offlineBudgets.count) offline budgets")
+                
+                for budget in offlineBudgets {
+                    // Create a copy or ensure proper ownership transfer
+                    budget.user = newUser
+                    newUser.budgets.append(budget)
+                    
+                    // Add to Firebase
+                    budget.addToFirebase()
+                    
+                    // Then remove from local storage
+                    budget.deleteFromSwiftData()
+                    print("Transferred budget: \(budget.budgetName ?? "unnamed")")
+                }
+            }
+            
+            print("check who is the new user ",newUser.userName)
             UserManager.shared.user = newUser
             UserManager.shared.user.isLoggedIn = true
             
             if !newUser.budgets.isEmpty {
                 DispatchQueue.main.async {
                     CurrentBudget.currentBudget = newUser.budgets.first
-                   // CurrentBudget.configure(budget: newUser.budgets.first!)  we will see
+                    // CurrentBudget.configure(budget: newUser.budgets.first!)  we will see
                     
                     UserManager.shared.refreshNeeded = true
                 }
             }
-            
             DataHandlar.userHandlar.addItem(item: self.user)
+            print ("Check this out " , UserManager.shared.user.isLoggedIn)
             print ("This is my test bab" , newUser.budgets.first?.budgetName)
         }
-        
-        let users: [User] = Container.fetchItems()
-        
-        users.forEach{ user in
-            print(user.userName)
-        }
-        
-        user.budgets.forEach{ budget in
-            print(budget.budgetName)
-        }
     }
+    
     
     func logout() {
         user.isLoggedIn = false
@@ -76,10 +94,10 @@ class UserManager {
             user.deleteFromSwiftData()
         }
         self.user = User()
-//        let loggedInUser = self.user
-//        self.user = users.first ?? User()
-//        loggedInUser.deleteFromSwiftData()
-//        FirestoreDBManager.shared.updateUser(user: user)
+        //        let loggedInUser = self.user
+        //        self.user = users.first ?? User()
+        //        loggedInUser.deleteFromSwiftData()
+        //        FirestoreDBManager.shared.updateUser(user: user)
     }
     
     func signUp(userName: String, password: String) {

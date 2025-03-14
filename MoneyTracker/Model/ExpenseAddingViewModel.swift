@@ -46,10 +46,12 @@ class ExpenseAddingViewModel{
                 }else{
                     let newExpense = Expense(name: self.name, amount: self._amount, category: self.category)
                     newExpense.setBudget(budget: CurrentBudget.currentBudget!)
+                    CurrentBudget.currentBudget?.expensesList.append(newExpense)  // ?????
                     if newExpense.category == .income {
                         newExpense.amount = -newExpense.amount
                     }
-                    newExpense.addToSwiftData()
+                    print ("expense belong to :" , newExpense.budget?.budgetName)
+                    DataHandlar.expenseHandlar.addItem(item: newExpense)
                     //DataHandlar.expenseHandlar.addItem(item: newExpense)
                     //Container.insertItem(item: newExpense)
 

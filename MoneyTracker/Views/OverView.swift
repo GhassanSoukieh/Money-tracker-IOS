@@ -185,6 +185,7 @@ struct OverView: View {
         }.navigationBarBackButtonHidden(true)
             .onAppear() {
                 overviewModel.startRefreshTimer()
+                print (User.currentUser().userName)
                 
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                     overviewModel.performInitialSetup()
