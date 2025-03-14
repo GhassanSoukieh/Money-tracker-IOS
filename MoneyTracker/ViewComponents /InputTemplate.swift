@@ -8,7 +8,7 @@
 import SwiftUI
 
 
-
+//LosslessStringConvertible has to be used otherwise the compiler would start bitching
 struct InputTemplate <T: LosslessStringConvertible>: View {
     var title: String
     let font = FontStyle()

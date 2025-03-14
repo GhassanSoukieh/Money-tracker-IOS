@@ -12,7 +12,7 @@ struct ExpenseChartView: View {
     
     var body: some View {
         ZStack {
-         
+            // Gray background circle representing total expense
             Circle()
                 .fill(Color.gray.opacity(0.3))
                 .frame(width: 150, height: 150)

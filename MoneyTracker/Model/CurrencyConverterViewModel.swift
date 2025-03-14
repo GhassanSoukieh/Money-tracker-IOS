@@ -22,8 +22,8 @@ class CurrencyConverterViewModel {
     
     func convertCurrency(to: String){
         print("converting ",to)
-      
-
+        //print("The current currency is ", Currency.from(string: self.currentCurrency))
+        //currencyFetcher?.fetchRates()
         let rating = currencyFetcher?.currencyRates[Currency.from(string: to) ?? .Dollar] ?? 1
         print("Rating is ", rating)
         CurrentBudget.currentBudget?.monthlyIncome = CurrentBudget.currentBudget!.monthlyIncome * rating
@@ -33,7 +33,7 @@ class CurrencyConverterViewModel {
             expense.amount = expense.amount * rating
         }
         
-     
+        //CurrencyFetcher(ratingFrom: CurrentBudget.currentBudget?.currencyString ?? "")
     }
 }
 
