@@ -29,7 +29,7 @@ struct AccountView: View {
             }
             
             
-            if (User.currentUser().isLoggedIn == false){
+            if (UserManager.shared.user.isLoggedIn == false){
                 
                 
                 

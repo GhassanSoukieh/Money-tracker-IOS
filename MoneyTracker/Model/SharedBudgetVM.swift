@@ -107,37 +107,72 @@ class SharedBudgetVM {
     }
     
     func chartHandler() {
+        // Clear existing chart data
         chartInfo.removeAll()
-        chartInfo.append(ChartInfo(category: .all, count: 0, propotion: 1, rotation: 0, indexer: 0))
         
-        listOfTheMonth.enumerated().forEach { (index, expense) in
-            chartInfo[0].count += 1
-            if let index = chartInfo.firstIndex(where: {$0.category == expense.category}) {
-                chartInfo[index].count += 1
+        // Track payment totals by user and total expense amount
+        var userPayments: [String: Double] = [:]
+        var totalExpenseAmount: Double = 0.0
+        
+        // Process all expenses in the current month
+        for expense in listOfTheMonth {
+            totalExpenseAmount += expense.amount
+            
+            if !expense.paidBy.isEmpty {
+                // Add each payment to the user's total
+                for payment in expense.paidBy {
+                    userPayments[payment.name] = (userPayments[payment.name] ?? 0.0) + payment.amount
+                }
             } else {
-                chartInfo.append(ChartInfo(category: expense.category, count: 1, propotion: 1 / chartInfo[0].count, rotation: 0, indexer: 0))
+                // If no paidBy entries, assign to default user
+                let defaultUser = "Owner"
+                userPayments[defaultUser] = (userPayments[defaultUser] ?? 0.0) + expense.amount
             }
         }
         
-        var totalRotation: Float = 0
-        chartInfo.enumerated().forEach { (index, category) in
-            chartInfo[index].propotion = chartInfo[index].count / chartInfo[0].count
-            print(chartInfo[index].propotion)
+        // Create a special "all" entry to track total
+        chartInfo.append(ChartInfo(category: .all, count: Float(totalExpenseAmount), propotion: 1, rotation: 0, indexer: 0))
+        
+        // Get sorted users based on payment amounts
+        let sortedUsers = userPayments.sorted { $0.value > $1.value }
+        
+        // Variables for tracking rotation
+        var totalRotation: CGFloat = 0.0
+        
+        // Create chart info entries for each user
+        for (index, (userName, paymentAmount)) in sortedUsers.enumerated() {
+            // Calculate proportion based on payment amount
+            let proportion = paymentAmount / totalExpenseAmount
             
-            switch index {
-            case 0:
-                return
-            case 1:
-                chartInfo[index].rotation = 0
-                chartInfo[index].indexer = CGFloat((chartInfo[index].propotion * 360) / 2)
-                totalRotation = Float(chartInfo[index].propotion * 360)
-            default:
-                chartInfo[index].rotation = CGFloat(totalRotation)
-                print(chartInfo[index].rotation)
-                let previousRotation = chartInfo[index].rotation
-                let nextRotation = chartInfo[index].propotion * 360
-                totalRotation += Float(nextRotation)
-                chartInfo[index].indexer = CGFloat((CGFloat(nextRotation)/2) + previousRotation)
+            // Calculate rotation angle for this segment
+            let segmentDegrees = proportion * 360.0
+            let midpointDegrees = totalRotation + (segmentDegrees / 2.0)
+            
+            // Create chart info entry
+            let info = ChartInfo(
+                category: .other,
+                count: Float(paymentAmount),
+                propotion: Float(proportion),
+                rotation: totalRotation,
+                indexer: midpointDegrees
+            )
+            
+            // Add to chart info array
+            chartInfo.append(info)
+            
+            // Update total rotation for next segment
+            totalRotation += CGFloat(segmentDegrees)
+        }
+        
+        // Print debug information
+        print("Total expense amount: \(totalExpenseAmount)")
+        print("User payments: \(userPayments)")
+        for (index, info) in chartInfo.enumerated().filter({ $0.0 > 0 }) {
+            let userIndex = index - 1
+            if userIndex < sortedUsers.count {
+                let userName = sortedUsers[userIndex].key
+                let amount = sortedUsers[userIndex].value
+                print("User: \(userName), amount: \(amount), proportion: \(info.propotion), rotation: \(info.rotation)")
             }
         }
     }

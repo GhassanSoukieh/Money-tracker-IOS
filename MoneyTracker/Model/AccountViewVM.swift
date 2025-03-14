@@ -19,7 +19,7 @@ class AccountViewVM {
     
     init() {
 
-        userLoggedIn = User.currentUser().isLoggedIn
+        userLoggedIn = UserManager.shared.user.isLoggedIn
     }
 
     func authenticate() {

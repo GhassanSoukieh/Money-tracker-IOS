@@ -9,8 +9,15 @@ import SwiftUI
 
 struct SharedBudget: View {
     @State var viewModel = SharedBudgetVM()
+    @Binding var isShowing: Bool
+    
+    init(viewModel: SharedBudgetVM = SharedBudgetVM(), isShowing: Binding <Bool>) {
+        self.viewModel = viewModel
+        self._isShowing = isShowing
+    }
     var body: some View {
         ZStack {
+            // Main content
             VStack {
                 HStack{
                     VStack{
@@ -89,16 +96,23 @@ struct SharedBudget: View {
                         }
                     }
                     
+                    
+                    
+                    ExpenseChartView(viewModel: $viewModel)
+                    /*
                     ZStack {
                         ForEach(Array(viewModel.chartInfo.dropFirst().enumerated()), id: \.offset) { (index,chart) in
                             let color = Colors.allCases[index%(Colors.allCases.count-1)]
                             expenseChartComponent(progress: CGFloat(chart.propotion), color: color, text: chart.category.rawValue, rotation: chart.rotation, textRotation: chart.indexer)
                         }
+                        .padding
                         .onAppear{
                             viewModel.chartHandler()
                         }
                     }
                     .frame(width: 150)
+                     */
+                     
                 }
                 .padding(.leading)
                 
@@ -111,18 +125,22 @@ struct SharedBudget: View {
                 
                 VStack {
                     plusExpense()
-                    ListOfExpenses(expenses: viewModel.listOfTheMonth, budget: CurrentBudget.currentBudget ?? Budget()).zIndex(1)
+                        .zIndex(10)
+                    ListOfExpenses(expenses: viewModel.listOfTheMonth, budget: CurrentBudget.currentBudget ?? Budget())
                 }
-
+                
                 NavBar()
-
             }
-
+        } .onChange(of: CurrentBudget.currentBudget ){
+            guard let budgetIsshared = CurrentBudget.currentBudget?.isShared else { return }
+            isShowing = budgetIsshared
         }
         
     }
 }
 
+/*
 #Preview {
     SharedBudget()
 }
+*/

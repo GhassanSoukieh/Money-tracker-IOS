@@ -20,7 +20,7 @@ class UserManager {
             self.user = hasUser
             if self.user.isLoggedIn {
                 print ("am going to log in")
-                self.login(user: self.user)
+                //self.login(user: self.user)
                 
             }
         } else {
@@ -28,10 +28,15 @@ class UserManager {
             self.user = user
             user.addToSwiftData()
         }
+        
+        /*
         let budgets : [Budget] = Container.fetchItems()
         for budget in budgets {
-            print(budget.budgetName , budget.user?.userName)
+            budget.user = self.user
         }
+        */ 
+        print(fetchedUsers.count)
+        CurrentBudget.configure(budget: self.user.budgets.first ?? Budget())
     }
     
     func login(user: User) {
@@ -43,7 +48,7 @@ class UserManager {
             }
             
             print ("new user is : ", newUser.userName , "Current user is : " , User.currentUser().userName)
-            let offlineBudgets = User.currentUser().budgets
+            let offlineBudgets = self.user.budgets
             
             if (newUser.id != User.currentUser().id && !offlineBudgets.isEmpty) {
                 
@@ -89,7 +94,7 @@ class UserManager {
         let newUser = User()
         
         
-        let currentBudgets = User.currentUser().budgets
+        let currentBudgets = UserManager.shared.user.budgets
         
         
         if user.isLoggedIn {

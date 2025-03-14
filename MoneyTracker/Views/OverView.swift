@@ -21,8 +21,8 @@ struct OverView: View {
             
             ZStack {
                 
-                if overviewModel.budgetIsShared ?? false{
-                    SharedBudget()
+                if overviewModel.isSowiingSharedBudget{
+                    SharedBudget(isShowing: $overviewModel.isSowiingSharedBudget)
                 }
                 else if overviewModel.isLoading {
                     VStack {
@@ -75,7 +75,7 @@ struct OverView: View {
                             .frame(height: 30)
                         HStack{
                             Menu {
-                                ForEach(User.currentUser().budgets, id: \.self) { budget in
+                                ForEach(UserManager.shared.user.budgets, id: \.self) { budget in
                                     Button(budget.budgetName) {
                                         overviewModel.selectBudget(budget: budget)
                                     }
@@ -211,6 +211,11 @@ struct OverView: View {
             }
             .onChange(of: budgets) {
                 overviewModel.handleBudgetsChange()
+                
+            }
+            .onChange(of: CurrentBudget.currentBudget){
+                overviewModel.isSowiingSharedBudget = CurrentBudget.currentBudget?.isShared ?? false
+                overviewModel.budgetName = CurrentBudget.currentBudget?.budgetName ?? ""
             }
     }
 }

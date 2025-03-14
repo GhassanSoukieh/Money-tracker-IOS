@@ -41,9 +41,10 @@ class ExpenseAddingViewModel {
                 self.expense?.categoryRaw = category.rawValue
                 
                 // Ensure budget relationship is maintained
-                if let currentBudget = CurrentBudget.currentBudget, self.expense?.budget == nil {
-                    self.expense?.budget = currentBudget
+                guard let currentBudget = CurrentBudget.currentBudget, self.expense?.budget == nil else {
+                    return
                 }
+
                 
                 DataHandlar.expenseHandlar.addItem(item: self.expense!)
                 
@@ -59,14 +60,14 @@ class ExpenseAddingViewModel {
                     print("Error: Current budget is nil")
                     return
                 }
-                
+                currentBudget.user = UserManager.shared.user
                 // Set bidirectional relationship
-                newExpense.setBudget(budget: currentBudget)
-                currentBudget.expensesList.append(newExpense)
+                newExpense.setBudget(budget: CurrentBudget.currentBudget!)
+                CurrentBudget.currentBudget!.expensesList.append(newExpense)
                 
                 // Ensure the budget-user relationship is maintained
                 if currentBudget.user == nil {
-                    currentBudget.user = User.currentUser()
+                    currentBudget.user = UserManager.shared.user
                 }
                 
                 if newExpense.category == .income {
@@ -78,7 +79,7 @@ class ExpenseAddingViewModel {
                 
                 // Save all relationships to the database
                 DataHandlar.expenseHandlar.addItem(item: newExpense)
-                DataHandlar.budgetHandlar.addItem(item: currentBudget)
+                DataHandlar.budgetHandlar.addItem(item: CurrentBudget.currentBudget!)
                 
                 // Update Firebase if logged in
                 if UserManager.shared.user.isLoggedIn {
