@@ -32,14 +32,7 @@ class DatabaseManager<T: PersistentModel> {
     func addItem(item: T) {
         print("I am being called")
         model?.insert(item)
-        do{
-            try model?.save()
-            print("Added correctly")
-        }catch{
-            print("Error try to save while trying to add: ", item)
-            print(error)
-        }
-        
+        try? model?.save()
         print (item)
         print ("added correctly")
     }

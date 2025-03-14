@@ -20,7 +20,6 @@ class OverviewModel {
     var BudgetDisplayMonthly: Int
     var isLoading = true
     var timer: Timer?
-    var isSowiingSharedBudget: Bool
     
     var currentMonth = Date() {
         didSet {
@@ -40,11 +39,9 @@ class OverviewModel {
     }
     
     var budgets: [Budget] = {
-        return UserManager.shared.user.budgets
+        return User.currentUser().budgets
     }()
     
-    var budgetIsShared = CurrentBudget.currentBudget?.isShared
-
     var isShowingLobby = false
     
     init() {
@@ -57,7 +54,6 @@ class OverviewModel {
         self.listOfTheMonth = []
         self.progression = 0.0
         self.BudgetDisplayMonthly = 0
-        isSowiingSharedBudget = false
     }
     
 
@@ -83,17 +79,15 @@ class OverviewModel {
     
 
     func performInitialSetup() {
-        self.budgets = UserManager.shared.user.budgets
+        self.budgets = User.currentUser().budgets
 
-        if CurrentBudget.currentBudget == nil && !UserManager.shared.user.budgets.isEmpty {
-            CurrentBudget.currentBudget = UserManager.shared.user.budgets.first
-            CurrentBudget.configure(budget: UserManager.shared.user.budgets.first!)
+        if CurrentBudget.currentBudget == nil && !User.currentUser().budgets.isEmpty {
+            CurrentBudget.currentBudget = User.currentUser().budgets.first
+            CurrentBudget.configure(budget: User.currentUser().budgets.first!)
         }
         
 
         if let currentBudget = CurrentBudget.currentBudget {
-            self.budgetIsShared = currentBudget.isShared
-            self.isSowiingSharedBudget = budgetIsShared ?? false 
             self.setBudgetToTheModel(budget: currentBudget)
         }
         
@@ -103,12 +97,12 @@ class OverviewModel {
 
     func refreshUI() {
 
-        if CurrentBudget.currentBudget == nil && !UserManager.shared.user.budgets.isEmpty {
-            CurrentBudget.currentBudget = UserManager.shared.user.budgets.first
-            CurrentBudget.configure(budget: UserManager.shared.user.budgets.first!)
+        if CurrentBudget.currentBudget == nil && !User.currentUser().budgets.isEmpty {
+            CurrentBudget.currentBudget = User.currentUser().budgets.first
+            CurrentBudget.configure(budget: User.currentUser().budgets.first!)
         }
 
-        self.budgets = UserManager.shared.user.budgets
+        self.budgets = User.currentUser().budgets
         
 
         if let currentBudget = CurrentBudget.currentBudget {
@@ -135,10 +129,8 @@ class OverviewModel {
             if CurrentBudget.currentBudget != nil {
                 self.setBudgetToTheModel(budget: CurrentBudget.currentBudget!)
             }
-            if ((CurrentBudget.currentBudget?.isShared) != nil && (CurrentBudget.currentBudget?.isShared)!){
-                self.budgetIsShared = true
-            }
-            self.budgets = UserManager.shared.user.budgets
+
+            self.budgets = User.currentUser().budgets
         }
     }
     

@@ -28,6 +28,6 @@ class DataHandlar {
     
     func setCurrentBudget (){
         
-        CurrentBudget.configure(budget: UserManager.shared.user.budgets.first!)
+        CurrentBudget.configure(budget: User.currentUser().budgets.first!)
     }
 }

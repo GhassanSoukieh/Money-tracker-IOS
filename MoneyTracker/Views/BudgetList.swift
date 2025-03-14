@@ -24,7 +24,7 @@ struct BudgetList: View {
                 Section(header: Text("Budgets")
                     .font(.headline)
                     .foregroundColor(.primary)) {
-                        ForEach(UserManager.shared.user.budgets, id: \.self) { budget in
+                        ForEach(User.currentUser().budgets, id: \.self) { budget in
                             NavigationLink(destination: BudgetCreator(budget: budget)) {
                                 HStack {
                                     Image(systemName: "pencil.circle")
@@ -79,7 +79,7 @@ struct BudgetList: View {
                     Task {
                         await budgetToDelete!.deleteFromFirebase()
                     }
-                    CurrentBudget.currentBudget = UserManager.shared.user.budgets.first
+                    CurrentBudget.currentBudget = User.currentUser().budgets.first
                 },
                 secondaryButton: .cancel(Text("Cancel"))
             )

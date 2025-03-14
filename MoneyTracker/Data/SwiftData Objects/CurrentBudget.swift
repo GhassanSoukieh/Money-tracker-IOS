@@ -18,15 +18,15 @@ class CurrentBudget{
     }
     
     static func getAllBudgets() -> [Budget] {
-        return UserManager.shared.user.budgets
+        return User.currentUser().budgets
     }
     
     static func addBudget(budget: Budget) {
-        if !UserManager.shared.user.budgets.contains(where: { $0.id == budget.id }) {
-            UserManager.shared.user.budgets.append(budget)
+        if !User.currentUser().budgets.contains(where: { $0.id == budget.id }) {
+            User.currentUser().budgets.append(budget)
         }
         
-        budget.user = UserManager.shared.user
+        budget.user = User.currentUser()
         
         if currentBudget == nil {
             currentBudget = budget

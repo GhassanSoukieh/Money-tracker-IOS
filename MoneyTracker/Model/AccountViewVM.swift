@@ -7,6 +7,7 @@
 
 import Foundation
 
+
 @Observable
 class AccountViewVM {
     var username: String = ""
@@ -15,43 +16,33 @@ class AccountViewVM {
     var inputIsEmpty = false
     var userNotFound: Bool = false
     var userLoggedIn: Bool = false
-    var isLoggingOut = false
-    
-    init() {
-
-        userLoggedIn = UserManager.shared.user.isLoggedIn
-    }
 
     func authenticate() {
         if isSignUp {
             UserManager.shared.signUp(userName: self.username, password: self.password)
-            self.userLoggedIn = true
-        } else {
+            
+        }else{
             let user = User(userName: self.username, password: self.password)
             
-            FirestoreDBManager.shared.checkForUser(userName: user.userName, password: user.password) { exists in
-                if exists {
+            FirestoreDBManager.shared.checkForUser(userName: user.userName, password: user.password){exists in
+                if exists{
                     UserManager.shared.login(user: user)
+                    UserManager.shared.user.isLoggedIn = true
                     self.userLoggedIn = true
-                } else {
+                    
+                    
+                }else{
                     self.userNotFound = true
                 }
             }
+            
         }
     }
     
-    func logout() {
-
-        if isLoggingOut {
-            return
-        }
-        
-        isLoggingOut = true
-        
-
+    func logout(){
+        self.userLoggedIn = false
         UserManager.shared.logout()
         CurrentBudget.currentBudget = nil
-
     }
     
     func toggleAuthMode() {
