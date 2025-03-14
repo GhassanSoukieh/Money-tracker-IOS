@@ -17,7 +17,7 @@ class BudgetInvVM: ObservableObject {
         }
         
         func loadBudgets() {
-            // Clear current budgets to avoid duplicates if this is called multiple times
+     
             budgets = []
             
             UserManager.shared.user.invites.forEach { invite in
