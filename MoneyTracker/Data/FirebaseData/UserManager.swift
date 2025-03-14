@@ -9,7 +9,8 @@ import Foundation
 
 class UserManager {
     static let shared = UserManager()
-    var user : User
+    var user: User
+    
     
     var refreshNeeded = false
     
@@ -19,7 +20,7 @@ class UserManager {
             self.user = hasUser
             if self.user.isLoggedIn {
                 print ("am going to log in")
-                self.login(user: self.user)
+                //self.login(user: self.user)
                 
             }
         } else {
@@ -27,10 +28,15 @@ class UserManager {
             self.user = user
             user.addToSwiftData()
         }
+        
+        /*
         let budgets : [Budget] = Container.fetchItems()
         for budget in budgets {
-            print(budget.budgetName , budget.user?.userName)
+            budget.user = self.user
         }
+        */ 
+        print(fetchedUsers.count)
+        CurrentBudget.configure(budget: self.user.budgets.first ?? Budget())
     }
     
     func login(user: User) {
@@ -42,7 +48,7 @@ class UserManager {
             }
             
             print ("new user is : ", newUser.userName , "Current user is : " , User.currentUser().userName)
-            let offlineBudgets = User.currentUser().budgets
+            let offlineBudgets = self.user.budgets
             
             if (newUser.id != User.currentUser().id && !offlineBudgets.isEmpty) {
                 
@@ -66,11 +72,13 @@ class UserManager {
             UserManager.shared.user = newUser
             UserManager.shared.user.isLoggedIn = true
             
+        
             if !newUser.budgets.isEmpty {
                 DispatchQueue.main.async {
                     CurrentBudget.currentBudget = newUser.budgets.first
                     // CurrentBudget.configure(budget: newUser.budgets.first!)  we will see
                     
+        
                     UserManager.shared.refreshNeeded = true
                 }
             }
@@ -82,11 +90,32 @@ class UserManager {
     
     
     func logout() {
+        
+        let newUser = User()
+        
+        
+        let currentBudgets = UserManager.shared.user.budgets
+        
+        
+        if user.isLoggedIn {
+            FirestoreDBManager.shared.updateUser(user: user)
+        }
+        
+
         user.isLoggedIn = false
         
-        let budgets: [Budget] = Container.fetchItems()
-        User.currentUser().budgets.forEach{ budget in
-            DataHandlar.budgetHandlar.deleteItem(item: budget)
+
+        CurrentBudget.currentBudget = nil
+        
+
+        if !user.isLoggedIn {
+
+            newUser.budgets = currentBudgets
+            
+
+            for budget in newUser.budgets {
+                budget.user = newUser
+            }
         }
         user.budgets = []
         let users: [User] = Container.fetchItems()
@@ -98,6 +127,7 @@ class UserManager {
         //        self.user = users.first ?? User()
         //        loggedInUser.deleteFromSwiftData()
         //        FirestoreDBManager.shared.updateUser(user: user)
+
     }
     
     func signUp(userName: String, password: String) {

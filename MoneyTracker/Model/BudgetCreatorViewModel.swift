@@ -41,7 +41,7 @@ class BudgetCreatorViewModel{
             self.newBudget.currencyString = currency.rawValue
             self.newBudget.fixedMonthlyExpenses = fixedMonthlyExpenses
             
-            self.newBudget.user = User.currentUser()
+            self.newBudget.user = UserManager.shared.user
             
             DataHandlar.budgetHandlar.addItem(item: newBudget)
             
@@ -55,7 +55,7 @@ class BudgetCreatorViewModel{
             }
             
             if !User.currentUser().budgets.contains(where: { $0.id == newBudget.id }) {
-                User.currentUser().budgets.append(newBudget)
+                UserManager.shared.user.budgets.append(newBudget)
             }
             
             CurrentBudget.currentBudget = newBudget
